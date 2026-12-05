@@ -71,7 +71,29 @@
 <script src="gzoff.js"></script>
 <script>
 (function() {
-  var $ = function(i) { return document.getElementById(i); }, M = $('main'), O = window.GZOFF, ST = null, TRIES = 0;
+  var $ = function(i) { return document.getElementById(i); }, M = $('main'), O = window.GZOFF, ST = null, TRIES = 0, IN_READ = false, LIST_Y = 0, EXITING = false;
+  function armOffGuard() { try { if (!EXITING && (!history.state || !history.state.gzoGuard)) history.pushState({ gzoGuard: 1 }, ''); } catch (e) {} }
+  armOffGuard();
+  ['pointerdown', 'touchstart', 'click'].forEach(function(ev) { window.addEventListener(ev, armOffGuard, { passive: true }); });
+  function showOffExit() {
+    var d = $('gzoExit');
+    if (!d) {
+      d = document.createElement('div'); d.id = 'gzoExit';
+      d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.68);backdrop-filter:blur(6px)';
+      d.innerHTML = '<div style="width:min(330px,100%);background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)"><div style="font-size:32px;margin-bottom:6px">🚪</div><h3 style="margin:0 0 6px;font-size:17px">অ্যাপ থেকে বের হতে চান?</h3><p style="margin:0 0 16px;font-size:13px;opacity:.8">অফলাইন পাঠ চালিয়ে যেতে "না, থাকুন" চাপুন।</p><div style="display:flex;gap:10px"><button id="gzoNo" type="button" style="flex:1;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:700 14px inherit;cursor:pointer">না, থাকুন</button><button id="gzoYes" type="button" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#ef4444;color:#fff;font:700 14px inherit;cursor:pointer">হ্যাঁ, বের হোন</button></div></div>';
+      document.body.appendChild(d);
+      d.onclick = function(e) { if (e.target === d) d.remove(); };
+      $('gzoNo').onclick = function() { d.remove(); };
+      $('gzoYes').onclick = function() { EXITING = true; d.remove(); try { history.go(-2); } catch (e) {} setTimeout(function() { try { window.close(); } catch (e) {} }, 180); };
+    }
+  }
+  window.addEventListener('popstate', function() {
+    if (EXITING) return;
+    try { history.pushState({ gzoGuard: 1 }, ''); } catch (e) {}
+    var d = $('gzoExit'); if (d) { d.remove(); return; }
+    if (IN_READ) { list(); return; }
+    showOffExit();
+  });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function bn(n) { return String(n).replace(/\d/g, function(d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
   function fmt(s) { var t = esc(s); t = t.replace(/__AR__([\s\S]+?)__AR__/g, '<span class="ar">$1</span>'); t = t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); return t; }
@@ -115,14 +137,16 @@
   }
   /* ---- তালিকা ---- */
   function list() {
+    IN_READ = false;
     $('back').style.display = 'none'; $('rd') && $('rd').remove(); $('ttl').textContent = '📴 সেভ করা থিওরি'; $('left').textContent = 'আর ' + bn(ST.leftDays) + ' দিন';
     O.list().then(function(a) {
       var h = '<p class="sub">ইন্টারনেট ছাড়াই পড়ছেন। নতুন লেকচার সেভ করতে বা MCQ/এক্সামের জন্য অনলাইনে অ্যাপ খুলুন। <b>অনলাইনে অ্যাপ খুললেই মেয়াদ নতুন করে শুরু হয়।</b></p>';
       h += a.map(function(x) { return '<button class="lec" data-id="' + esc(x.id) + '"><div><b>' + esc(x.title) + '</b><small>' + esc(x.subject || '') + ' · সেভ ' + esc(new Date(x.savedAt).toLocaleDateString('bn-BD')) + '</small></div><span class="go">›</span></button>'; }).join('');
       h += online() + '<button class="btn g" id="lo" style="margin-top:8px">🚪 এই ডিভাইস থেকে সব সেভ মুছুন</button>';
       M.innerHTML = h;
-      [].forEach.call(M.querySelectorAll('.lec'), function(b) { b.onclick = function() { read(b.getAttribute('data-id')); }; });
+      [].forEach.call(M.querySelectorAll('.lec'), function(b) { b.onclick = function() { LIST_Y = window.scrollY || 0; read(b.getAttribute('data-id')); }; });
       $('lo').onclick = function() { if (confirm('এই ডিভাইসের সব অফলাইন-সেভ ও পিন মুছে যাবে। নিশ্চিত?')) O.purge(false).then(function() { sessionStorage.removeItem('gzo_in'); box('✅', 'মুছে ফেলা হয়েছে', 'অনলাইনে লগইন করে আবার সেভ করতে পারবেন।'); }); };
+      if (LIST_Y) setTimeout(function() { window.scrollTo(0, LIST_Y); }, 20);
     });
   }
   /* ---- পাঠ ---- */
@@ -149,6 +173,7 @@
   function read(id) {
     O.get(id).then(function(d) {
       if (!d) { toast('এই লেকচার পাওয়া যায়নি'); return list(); }
+      IN_READ = true;
       var tabs = d.tabs || [], n = 0, h = '<div id="rd" style="display:block">';
       tabs.forEach(function(t) {
         h += '<h2 class="tt">' + esc(t.title) + '</h2>';

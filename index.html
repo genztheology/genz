@@ -14,8 +14,9 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@500;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -39,6 +40,15 @@
   #retry { display: none; border: 0; border-radius: 12px; padding: 11px 22px; font-family: 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; font-weight: 700; font-size: 14.5px; background: #fbbf24; color: #1a1205; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(251,191,36,.6); }
   #off { display: none; position: fixed; inset: 0; z-index: 3; align-items: center; justify-content: center; flex-direction: column; gap: 12px; background: var(--bg); color: var(--fg); font: 600 16px 'Noto Sans Bengali', system-ui, sans-serif; text-align: center; padding: 24px; }
   #off button { border: 0; border-radius: 12px; padding: 12px 20px; font-family: 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; font-weight: 700; font-size: 15px; background: #fbbf24; color: #1a1205; }
+  #gzExitDlg { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(2,6,23,.68); backdrop-filter: blur(6px); font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
+  #gzExitDlg.on { display: flex; }
+  #gzExitDlg .box { width: min(340px, 100%); background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: center; }
+  #gzExitDlg h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  #gzExitDlg p { margin: 0 0 18px; font-size: 13.5px; color: rgba(248,250,252,.78); line-height: 1.5; }
+  #gzExitDlg .acts { display: flex; gap: 10px; }
+  #gzExitDlg .acts button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; font: 700 14.5px 'Noto Sans Bengali', system-ui, sans-serif; cursor: pointer; }
+  #gzExitNo { background: rgba(255,255,255,.12); color: #f8fafc; }
+  #gzExitYes { background: #ef4444; color: #fff; }
   @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .bar i, #splash img { animation: none; } }
@@ -53,6 +63,7 @@
 <body>
 <div id="splash"><img src="icon-192.png" alt=""><h1>Gen Z Theology</h1><p>চবি বি২ ও ইবি ধর্মতত্ত্ব প্রস্তুতি</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
 <div id="off"><div style="font-size:42px">📶</div><div>ইন্টারনেট সংযোগ নেই</div><button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button><button type="button" id="offgo" style="display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)" onclick="location.href='offline.html'">📖 সেভ করা থিওরি পড়ুন</button></div>
+<div id="gzExitDlg" role="dialog" aria-modal="true" aria-labelledby="gzExitTitle"><div class="box"><div style="font-size:34px;margin-bottom:6px">🚪</div><h2 id="gzExitTitle">অ্যাপ থেকে বের হতে চান?</h2><p id="gzExitMsg">আপনার পড়ার অবস্থান সংরক্ষিত থাকবে। বের হতে "হ্যাঁ, বের হোন" চাপুন।</p><div class="acts"><button type="button" id="gzExitNo">না, থাকুন</button><button type="button" id="gzExitYes">হ্যাঁ, বের হোন</button></div></div></div>
 <script>
   (function() {
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
@@ -61,28 +72,78 @@
     var APP = String(window.GZ_APP_URL || '');
     var $ = function(id) { return document.getElementById(id); };
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(APP)) { $('splash').innerHTML = '<div>⚠️ কনফিগারেশনে সমস্যা — অ্যাডমিনকে জানান</div>'; return; }
+    /* v5.19 — নির্ভরযোগ্য অ্যান্ড্রয়েড ব্যাক গার্ড + এক্সিট কনফার্মেশন */
+    var exiting = false, guardArmed = false, portalWin = null, portalOrigin = '', backWait = null, frameMounted = false;
+    function armGuard() {
+      if (exiting) return;
+      try {
+        if (!history.state || !history.state.gzTopGuard) history.pushState({ gzTopGuard: 1 }, '');
+        guardArmed = true;
+      } catch (e) {}
+    }
+    armGuard();
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(ev) {
+      window.addEventListener(ev, function() { if (!guardArmed) armGuard(); }, { passive: true });
+    });
+    function openExitDlg(msg) {
+      if (msg) $('gzExitMsg').textContent = msg;
+      $('gzExitDlg').classList.add('on');
+    }
+    function closeExitDlg() { $('gzExitDlg').classList.remove('on'); }
+    function doExit() {
+      exiting = true; closeExitDlg();
+      try { history.go(-2); } catch (e) {}
+      setTimeout(function() { try { window.close(); } catch (e) {} }, 180);
+    }
+    $('gzExitNo').onclick = closeExitDlg;
+    $('gzExitYes').onclick = doExit;
+    $('gzExitDlg').onclick = function(e) { if (e.target === $('gzExitDlg')) closeExitDlg(); };
+    window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && $('gzExitDlg').classList.contains('on')) closeExitDlg(); });
+    window.addEventListener('popstate', function() {
+      if (exiting) return;
+      try { history.pushState({ gzTopGuard: 1 }, ''); } catch (e) {}
+      if ($('gzExitDlg').classList.contains('on')) { closeExitDlg(); return; }
+      if (shown && portalWin && portalOrigin) {
+        clearTimeout(backWait);
+        try { portalWin.postMessage({ gz: 'back' }, portalOrigin); } catch (e) { openExitDlg(); return; }
+        backWait = setTimeout(function() { openExitDlg(); }, 350);
+      } else {
+        openExitDlg();
+      }
+    });
     /* v5 — ইন্টারনেট না থাকলেও অ্যাপ খোলে: সেভ করা থিওরি থাকলে সরাসরি অফলাইন-রিডার */
     var OFFHAS = false;
     function offlineGo() { location.replace('offline.html'); }
-    if (!navigator.onLine) {
-      $('off').style.display = 'flex';
-      if (window.GZOFF && GZOFF.supported) GZOFF.list().then(function(a) { if (a.length) { OFFHAS = true; offlineGo(); } }).catch(function() {});
-    }
     var ref = (location.search.match(/[?&]ref=([A-Za-z0-9]{4,12})/) || [])[1];   /* রেফার লিংক পোর্টালে পৌঁছে দেয় */
-    var f = document.createElement('iframe'), shown = false, t0 = Date.now();
-    f.src = APP + (ref ? '?ref=' + ref : '');
+    var f = document.createElement('iframe'), shown = false, t0 = Date.now(), tHint = null, tRetry = null, tForce = null, loaded = false;
     f.title = 'Gen Z Theology';
     f.allow = 'clipboard-write; fullscreen; encrypted-media; picture-in-picture';
     f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'no-referrer';
+    f.onload = function() { loaded = true; };
     function show() {
       if (shown) return; shown = true;
+      clearTimeout(tHint); clearTimeout(tRetry); clearTimeout(tForce);
       f.classList.add('on'); $('splash').classList.add('hide');
+    }
+    function mountFrame() {
+      if (frameMounted) return; frameMounted = true;
+      f.src = APP + (ref ? '?ref=' + ref : '');
+      document.body.appendChild(f);
+      tHint = setTimeout(function() { if (!shown) { $('hint').textContent = 'ইন্টারনেট একটু ধীর — আরেকটু অপেক্ষা করুন…'; $('hint').classList.add('on'); } }, 6000);
+      tRetry = setTimeout(function() { if (!shown) { $('hint').textContent = 'অনেক সময় লাগছে।'; $('retry').style.display = 'inline-block'; } }, 20000);
+      tForce = setTimeout(function() { if (!shown && navigator.onLine && loaded) show(); }, 40000);
+    }
+    if (!navigator.onLine) {
+      $('off').style.display = 'flex';
+      if (window.GZOFF && GZOFF.supported) GZOFF.list().then(function(a) { if (a.length) { OFFHAS = true; $('offgo').style.display = 'inline-block'; offlineGo(); } }).catch(function() {});
+    } else {
+      mountFrame();
     }
     /* পোর্টাল নিজে "তৈরি" জানালে তবেই পর্দা সরে (Google-এর বাইরের পেজ লোড হলেই নয়) */
     var PORTAL_OK = /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/;
     /* পোর্টাল (Google-এর ভেতরের ফ্রেম) "hiq" পাঠায়; আমরা সরাসরি ওই ফ্রেমকেই e.source দিয়ে উত্তর দিই */
     function hello(e) {
-      var send = function(ids, who) { try { e.source.postMessage({ gz: 'hello', have: ids, auth: who ? who.code : '' }, e.origin); } catch (x) {} };
+      var send = function(ids, who) { try { e.source.postMessage({ gz: 'hello', have: ids, auth: who ? who.code : '', pwaBack: true }, e.origin); } catch (x) {} };
       if (!(window.GZOFF && GZOFF.supported)) return send([], null);
       Promise.all([GZOFF.ids(), GZOFF.who()]).then(function(r) { send(r[0], r[1]); }).catch(function() { send([], null); });
     }
@@ -94,12 +155,21 @@
     window.addEventListener('message', function(e) {
       if (!PORTAL_OK.test(e.origin)) return;
       var d = e.data; if (!d || typeof d !== 'object') return;
-      if (d.gz === 'ready') show();
+      if (e.source) { portalWin = e.source; portalOrigin = e.origin; }
+      if (d.gz === 'ready') { show(); armGuard(); try { e.source.postMessage({ gz: 'pwa_bridge', ok: true }, e.origin); } catch (x) {} }
+      if (d.gz === 'arm_back') armGuard();
+      if (d.gz === 'back_handled') { clearTimeout(backWait); return; }
+      if (d.gz === 'exit_ask') { clearTimeout(backWait); openExitDlg(d.msg || ''); return; }
+      if (d.gz === 'exit_confirm') { clearTimeout(backWait); doExit(); return; }
       if (d.gz === 'hiq') hello(e);
       if (d.gz === 'reload') { location.reload(); return; }        /* v4.0.1: পোর্টালের "রিফ্রেশ" — পুরো অ্যাপ নতুন করে, সাদা স্ক্রিন ছাড়া */
       if (d.gz === 'theme' && /^#[0-9a-f]{3,8}$/i.test(d.bg || '')) {
         try { localStorage.setItem('gzw_theme', JSON.stringify({ bg: d.bg, bg2: d.bg2 || '', fg: d.fg || '' })); } catch (x) {}
-        document.documentElement.style.setProperty('--bg', d.bg); $('tc').setAttribute('content', d.bg);
+        var rs = document.documentElement.style;
+        rs.setProperty('--bg', d.bg);
+        if (/^#[0-9a-f]{3,8}$/i.test(d.bg2 || '')) rs.setProperty('--bg2', d.bg2);
+        if (/^#[0-9a-f]{3,8}$/i.test(d.fg || '')) rs.setProperty('--fg', d.fg);
+        $('tc').setAttribute('content', d.bg);
       }
       if (d.gz === 'badge') { try { var n = Math.max(0, Math.min(99, Number(d.n) || 0)); if (n && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (x) {} }
       if (d.gz === 'swkill') swKill();
@@ -127,14 +197,16 @@
         else if (op === 'purge') GZOFF.purge(false).catch(bad);
       }
     });
-    document.body.appendChild(f);
-    setTimeout(function() { if (!shown) { $('hint').textContent = 'ইন্টারনেট একটু ধীর — আরেকটু অপেক্ষা করুন…'; $('hint').classList.add('on'); } }, 6000);
-    setTimeout(function() { if (!shown) { $('hint').textContent = 'অনেক সময় লাগছে।'; $('retry').style.display = 'inline-block'; } }, 22000);
-    setTimeout(show, 40000);                                         /* পুরনো পোর্টাল সংকেত না দিলেও শেষে দেখায় */
     $('retry').onclick = function() { location.reload(); };
-    window.addEventListener('online', function() { $('off').style.display = 'none'; if (!shown) location.reload(); });
+    window.addEventListener('online', function() {
+      $('off').style.display = 'none';
+      if (!frameMounted) mountFrame();
+      else if (!shown) location.reload();
+      else if (portalWin && portalOrigin) { try { portalWin.postMessage({ gz: 'net', online: true }, portalOrigin); } catch (e) {} }
+    });
     window.addEventListener('offline', function() {
       if (!shown) $('off').style.display = 'flex';
+      else if (portalWin && portalOrigin) { try { portalWin.postMessage({ gz: 'net', online: false }, portalOrigin); } catch (e) {} }
       if (window.GZOFF && GZOFF.supported) GZOFF.list().then(function(a) { if (a.length) { $('offgo').style.display = 'inline-block'; if (!shown) offlineGo(); } }).catch(function() {});
     });
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
