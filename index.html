@@ -42,20 +42,25 @@
   #off button { border: 0; border-radius: 12px; padding: 12px 20px; font-family: 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; font-weight: 700; font-size: 15px; background: #fbbf24; color: #1a1205; }
   #gzExitDlg { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(2,6,23,.68); backdrop-filter: blur(6px); font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
   #gzExitDlg.on { display: flex; }
-  #gzExitDlg .box { width: min(340px, 100%); background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: center; }
-  #gzExitDlg h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
-  #gzExitDlg p { margin: 0 0 18px; font-size: 13.5px; color: rgba(248,250,252,.78); line-height: 1.5; }
+  #gzExitDlg .box { width: min(340px, 100%); background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
+  #gzExitDlg h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: #0f172a; }
+  #gzExitDlg p { margin: 0 0 18px; font-size: 14px; color: #334155; line-height: 1.55; }
   #gzExitDlg .acts { display: flex; gap: 10px; }
-  #gzExitDlg .acts button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; font: 700 14.5px 'Noto Sans Bengali', system-ui, sans-serif; cursor: pointer; }
-  #gzExitNo { background: rgba(255,255,255,.12); color: #f8fafc; }
-  #gzExitYes { background: #ef4444; color: #fff; }
+  #gzExitDlg .acts button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; font-weight: 700; font-size: 14.5px; font-family: 'Noto Sans Bengali', system-ui, sans-serif; cursor: pointer; }
+  #gzExitNo { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1 !important; }
+  #gzExitYes { background: #dc2626; color: #ffffff; }
+  html.gz-dark #gzExitDlg .box { background: #0f172a; color: #ffffff; border-color: #334155; }
+  html.gz-dark #gzExitDlg h2 { color: #ffffff; }
+  html.gz-dark #gzExitDlg p { color: #e2e8f0; }
+  html.gz-dark #gzExitNo { background: #1e293b; color: #f8fafc; border-color: #475569 !important; }
   @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .bar i, #splash img { animation: none; } }
 </style>
 <script>
   /* শেষবার যে থিম ছিল সেই রঙে লোডিং-পর্দা — চোখে ধাক্কা লাগে না */
-  try { var t = JSON.parse(localStorage.getItem('gzw_theme') || 'null'); if (t && /^#[0-9a-f]{3,8}$/i.test(t.bg)) { var r = document.documentElement.style; r.setProperty('--bg', t.bg); if (/^#[0-9a-f]{3,8}$/i.test(t.bg2 || '')) r.setProperty('--bg2', t.bg2); if (/^#[0-9a-f]{3,8}$/i.test(t.fg || '')) r.setProperty('--fg', t.fg); document.getElementById('tc') && document.getElementById('tc').setAttribute('content', t.bg); } } catch (e) {}
+  function gzIsDarkHex(h) { if (!h || h[0] !== '#') return false; var c = h.slice(1); if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2]; var n = parseInt(c.slice(0, 6), 16); return isNaN(n) ? false : (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 140; }
+  try { var t = JSON.parse(localStorage.getItem('gzw_theme') || 'null'); if (t && /^#[0-9a-f]{3,8}$/i.test(t.bg)) { var r = document.documentElement.style; r.setProperty('--bg', t.bg); if (/^#[0-9a-f]{3,8}$/i.test(t.bg2 || '')) r.setProperty('--bg2', t.bg2); if (/^#[0-9a-f]{3,8}$/i.test(t.fg || '')) r.setProperty('--fg', t.fg); document.documentElement.classList.toggle('gz-dark', gzIsDarkHex(t.bg)); document.getElementById('tc') && document.getElementById('tc').setAttribute('content', t.bg); } } catch (e) {}
 </script>
 <script src="config.js"></script>
 <script src="gzoff.js"></script>
@@ -169,6 +174,7 @@
         rs.setProperty('--bg', d.bg);
         if (/^#[0-9a-f]{3,8}$/i.test(d.bg2 || '')) rs.setProperty('--bg2', d.bg2);
         if (/^#[0-9a-f]{3,8}$/i.test(d.fg || '')) rs.setProperty('--fg', d.fg);
+        document.documentElement.classList.toggle('gz-dark', gzIsDarkHex(d.bg));
         $('tc').setAttribute('content', d.bg);
       }
       if (d.gz === 'badge') { try { var n = Math.max(0, Math.min(99, Number(d.n) || 0)); if (n && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (x) {} }

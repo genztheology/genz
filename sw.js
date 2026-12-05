@@ -1,6 +1,6 @@
 /* শুধু অ্যাপের খোলস (ছোট ফাইলগুলো) ফোনে রাখে — পড়ার কন্টেন্ট বা ব্যক্তিগত তথ্য কিছুই এখানে জমা হয় না।
    দ্রুত খোলা: আগে ফোনে রাখা কপি সাথে সাথে দেখায়, পেছনে নতুনটা এনে রাখে (config.js নেটওয়ার্ক-প্রথম)। */
-var C = 'gzt-shell-v8';
+var C = 'gzt-shell-v9';
 var FILES = ['./', './index.html', './admin.html', './slide.html', './offline.html', './gzoff.js', './config.js', './manifest.json', './admin.webmanifest', './icon-192.png', './icon-512.png', './admin-192.png', './admin-512.png'];
 self.addEventListener('install', function(e) {
   e.waitUntil(
