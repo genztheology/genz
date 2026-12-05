@@ -38,6 +38,15 @@
   #retry { display: none; border: 0; border-radius: 12px; padding: 11px 22px; font: 700 14.5px inherit; background: #fbbf24; color: #1a1205; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(251,191,36,.6); }
   #off { display: none; position: fixed; inset: 0; z-index: 3; align-items: center; justify-content: center; flex-direction: column; gap: 12px; background: var(--bg); color: var(--fg); font: 600 16px 'Noto Sans Bengali', system-ui, sans-serif; text-align: center; padding: 24px; }
   #off button { border: 0; border-radius: 12px; padding: 12px 20px; font: 700 15px inherit; background: #fbbf24; color: #1a1205; }
+  #admExitDlg { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(2,6,23,.68); backdrop-filter: blur(6px); font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
+  #admExitDlg.on { display: flex; }
+  #admExitDlg .box { width: min(340px, 100%); background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: center; }
+  #admExitDlg h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  #admExitDlg p { margin: 0 0 18px; font-size: 13.5px; color: rgba(248,250,252,.78); line-height: 1.5; }
+  #admExitDlg .acts { display: flex; gap: 10px; }
+  #admExitDlg .acts button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; font: 700 14.5px 'Noto Sans Bengali', system-ui, sans-serif; cursor: pointer; }
+  #admExitNo { background: rgba(255,255,255,.12); color: #f8fafc; }
+  #admExitYes { background: #ef4444; color: #fff; }
   @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .bar i, #splash img { animation: none; } }
@@ -51,6 +60,7 @@
 <body>
 <div id="splash"><img src="admin-192.png" alt=""><h1>Gen Z Theology</h1><p>অ্যাডমিন প্যানেল</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
 <div id="off"><div style="font-size:42px">📶</div><div>ইন্টারনেট সংযোগ নেই</div><button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button></div>
+<div id="admExitDlg" role="dialog" aria-modal="true" aria-labelledby="admExitTitle"><div class="box"><div style="font-size:34px;margin-bottom:6px">🚪</div><h2 id="admExitTitle">অ্যাডমিন প্যানেল থেকে বের হতে চান?</h2><p id="admExitMsg">ড্যাশবোর্ডে ফিরে যেতে "না, থাকুন" চাপুন।</p><div class="acts"><button type="button" id="admExitNo">না, থাকুন</button><button type="button" id="admExitYes">হ্যাঁ, বের হোন</button></div></div></div>
 <script>
   (function() {
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
@@ -59,34 +69,96 @@
     var APP = String(window.GZ_APP_URL || '');
     var $ = function(id) { return document.getElementById(id); };
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(APP)) { $('splash').innerHTML = '<div>⚠️ কনফিগারেশনে সমস্যা — অ্যাডমিনকে জানান</div>'; return; }
-    if (!navigator.onLine) { $('off').style.display = 'flex'; }
-    var f = document.createElement('iframe'), shown = false, t0 = Date.now();
-    f.src = APP + '?admin=1';
+    /* v5.19 — নির্ভরযোগ্য অ্যান্ড্রয়েড ব্যাক গার্ড + অসংরক্ষিত পরিবর্তন সতর্কতা + এক্সিট কনফার্মেশন */
+    var exiting = false, guardArmed = false, portalWin = null, portalOrigin = '', backWait = null, frameMounted = false, hasDirty = false;
+    function armGuard() {
+      if (exiting) return;
+      try {
+        if (!history.state || !history.state.gzTopGuard) history.pushState({ gzTopGuard: 1 }, '');
+        guardArmed = true;
+      } catch (e) {}
+    }
+    armGuard();
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(ev) {
+      window.addEventListener(ev, function() { if (!guardArmed) armGuard(); }, { passive: true });
+    });
+    function openExitDlg(msg) {
+      $('admExitMsg').textContent = msg || (hasDirty ? '⚠️ ফর্মে অসংরক্ষিত পরিবর্তন আছে! বের হলে তা হারিয়ে যাবে।' : 'ড্যাশবোর্ডে ফিরে যেতে "না, থাকুন" চাপুন।');
+      $('admExitDlg').classList.add('on');
+    }
+    function closeExitDlg() { $('admExitDlg').classList.remove('on'); }
+    function doExit() {
+      exiting = true; closeExitDlg();
+      try { history.go(-2); } catch (e) {}
+      setTimeout(function() { try { window.close(); } catch (e) {} }, 180);
+    }
+    $('admExitNo').onclick = closeExitDlg;
+    $('admExitYes').onclick = doExit;
+    $('admExitDlg').onclick = function(e) { if (e.target === $('admExitDlg')) closeExitDlg(); };
+    window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && $('admExitDlg').classList.contains('on')) closeExitDlg(); });
+    window.addEventListener('popstate', function() {
+      if (exiting) return;
+      try { history.pushState({ gzTopGuard: 1 }, ''); } catch (e) {}
+      if ($('admExitDlg').classList.contains('on')) { closeExitDlg(); return; }
+      if (shown && portalWin && portalOrigin) {
+        clearTimeout(backWait);
+        try { portalWin.postMessage({ gz: 'back' }, portalOrigin); } catch (e) { openExitDlg(); return; }
+        backWait = setTimeout(function() { openExitDlg(); }, 350);
+      } else {
+        openExitDlg();
+      }
+    });
+    var f = document.createElement('iframe'), shown = false, t0 = Date.now(), tHint = null, tRetry = null, tForce = null, loaded = false;
     f.title = 'অ্যাডমিন প্যানেল';
     f.allow = 'clipboard-write; fullscreen; encrypted-media; picture-in-picture';
     f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'no-referrer';
+    f.onload = function() { loaded = true; };
     function show() {
       if (shown) return; shown = true;
+      clearTimeout(tHint); clearTimeout(tRetry); clearTimeout(tForce);
       f.classList.add('on'); $('splash').classList.add('hide');
     }
+    function mountFrame() {
+      if (frameMounted) return; frameMounted = true;
+      f.src = APP + '?admin=1';
+      document.body.appendChild(f);
+      tHint = setTimeout(function() { if (!shown) { $('hint').textContent = 'ইন্টারনেট একটু ধীর — আরেকটু অপেক্ষা করুন…'; $('hint').classList.add('on'); } }, 6000);
+      tRetry = setTimeout(function() { if (!shown) { $('hint').textContent = 'অনেক সময় লাগছে।'; $('retry').style.display = 'inline-block'; } }, 20000);
+      tForce = setTimeout(function() { if (!shown && navigator.onLine && loaded) show(); }, 40000);
+    }
+    if (!navigator.onLine) { $('off').style.display = 'flex'; } else { mountFrame(); }
     /* পোর্টাল নিজে "তৈরি" জানালে তবেই পর্দা সরে (Google-এর বাইরের পেজ লোড হলেই নয়) */
     window.addEventListener('message', function(e) {
       if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
       var d = e.data; if (!d || typeof d !== 'object') return;
-      if (d.gz === 'ready') show();
+      if (e.source) { portalWin = e.source; portalOrigin = e.origin; }
+      if (d.gz === 'ready') { show(); armGuard(); try { e.source.postMessage({ gz: 'pwa_bridge', ok: true }, e.origin); } catch (x) {} }
+      if (d.gz === 'arm_back') armGuard();
+      if (d.gz === 'dirty') hasDirty = !!d.dirty;
+      if (d.gz === 'back_handled') { clearTimeout(backWait); return; }
+      if (d.gz === 'exit_ask') { clearTimeout(backWait); openExitDlg(d.msg || ''); return; }
+      if (d.gz === 'exit_confirm') { clearTimeout(backWait); doExit(); return; }
       if (d.gz === 'reload') { location.reload(); return; }        /* v4.0.1: পোর্টালের "রিফ্রেশ" — পুরো অ্যাপ নতুন করে, সাদা স্ক্রিন ছাড়া */
       if (d.gz === 'theme' && /^#[0-9a-f]{3,8}$/i.test(d.bg || '')) {
         try { localStorage.setItem('gzw_theme_admin', JSON.stringify({ bg: d.bg, bg2: d.bg2 || '', fg: d.fg || '' })); } catch (x) {}
-        document.documentElement.style.setProperty('--bg', d.bg); $('tc').setAttribute('content', d.bg);
+        var rs = document.documentElement.style;
+        rs.setProperty('--bg', d.bg);
+        if (/^#[0-9a-f]{3,8}$/i.test(d.bg2 || '')) rs.setProperty('--bg2', d.bg2);
+        if (/^#[0-9a-f]{3,8}$/i.test(d.fg || '')) rs.setProperty('--fg', d.fg);
+        $('tc').setAttribute('content', d.bg);
       }
     });
-    document.body.appendChild(f);
-    setTimeout(function() { if (!shown) { $('hint').textContent = 'ইন্টারনেট একটু ধীর — আরেকটু অপেক্ষা করুন…'; $('hint').classList.add('on'); } }, 6000);
-    setTimeout(function() { if (!shown) { $('hint').textContent = 'অনেক সময় লাগছে।'; $('retry').style.display = 'inline-block'; } }, 22000);
-    setTimeout(show, 40000);                                         /* পুরনো পোর্টাল সংকেত না দিলেও শেষে দেখায় */
     $('retry').onclick = function() { location.reload(); };
-    window.addEventListener('online', function() { $('off').style.display = 'none'; if (!shown) location.reload(); });
-    window.addEventListener('offline', function() { if (!shown) $('off').style.display = 'flex'; });
+    window.addEventListener('online', function() {
+      $('off').style.display = 'none';
+      if (!frameMounted) mountFrame();
+      else if (!shown) location.reload();
+      else if (portalWin && portalOrigin) { try { portalWin.postMessage({ gz: 'net', online: true }, portalOrigin); } catch (e) {} }
+    });
+    window.addEventListener('offline', function() {
+      if (!shown) $('off').style.display = 'flex';
+      else if (portalWin && portalOrigin) { try { portalWin.postMessage({ gz: 'net', online: false }, portalOrigin); } catch (e) {} }
+    });
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function() {});
   })();
 </script>
