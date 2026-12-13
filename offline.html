@@ -13,8 +13,10 @@
   :root { --bg:#0b1224; --card:#131c33; --ink:#eef2ff; --mut:#93a0c0; --line:#243052; --gold:#fbbf24; --brand:#3b82f6; --ok:#34d399; --bad:#f87171; --fs:1.06rem; --lh:1.9; }
   html[data-t="light"] { --bg:#f5f7fb; --card:#ffffff; --ink:#0f172a; --mut:#5b6b88; --line:#e2e8f0; --gold:#b45309; --brand:#1d4ed8; --ok:#059669; --bad:#dc2626; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-  html, body { background:var(--bg); color:var(--ink); min-height:100%; }
+  html, body { background:var(--bg); color:var(--ink); min-height:100%; overscroll-behavior-y:none; }
   body { font-family:'Plus Jakarta Sans','Noto Sans Bengali','Hind Siliguri','Kalpurush','Nirmala UI',system-ui,sans-serif;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased; padding-bottom:calc(30px + env(safe-area-inset-bottom)); }
+  .top, .box, .btn, .lec, #gzoExit, #gzoPurgeDlg { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  input { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
   button { font:inherit; cursor:pointer; }
   .top { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:10px; padding:calc(10px + env(safe-area-inset-top)) 14px 10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
   .top h1 { font-size:1rem; font-weight:800; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -145,7 +147,16 @@
       h += online() + '<button class="btn g" id="lo" style="margin-top:8px">🚪 এই ডিভাইস থেকে সব সেভ মুছুন</button>';
       M.innerHTML = h;
       [].forEach.call(M.querySelectorAll('.lec'), function(b) { b.onclick = function() { LIST_Y = window.scrollY || 0; read(b.getAttribute('data-id')); }; });
-      $('lo').onclick = function() { if (confirm('এই ডিভাইসের সব অফলাইন-সেভ ও পিন মুছে যাবে। নিশ্চিত?')) O.purge(false).then(function() { sessionStorage.removeItem('gzo_in'); box('✅', 'মুছে ফেলা হয়েছে', 'অনলাইনে লগইন করে আবার সেভ করতে পারবেন।'); }); };
+      $('lo').onclick = function() {
+        var pd = $('gzoPurgeDlg'); if (pd) pd.remove();
+        pd = document.createElement('div'); pd.id = 'gzoPurgeDlg';
+        pd.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.68);backdrop-filter:blur(6px)';
+        pd.innerHTML = '<div style="width:min(330px,100%);background:var(--card,#131c33);color:var(--ink,#eef2ff);border:1px solid var(--line,#243052);border-radius:18px;padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)"><div style="font-size:32px;margin-bottom:6px">🗑️</div><h3 style="margin:0 0 8px;font-size:17px;font-weight:800;color:var(--ink,#eef2ff)">সব অফলাইন-সেভ মুছবেন?</h3><p style="margin:0 0 16px;font-size:13.5px;color:var(--mut,#93a0c0);line-height:1.5">এই ডিভাইসের সব সেভ করা থিওরি ও পিন মুছে যাবে।</p><div style="display:flex;gap:10px"><button id="gzoPNo" type="button" style="flex:1;min-height:44px;border:1px solid var(--line,#334155);border-radius:12px;background:var(--bg,#0b1224);color:var(--ink,#eef2ff);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">বাতিল</button><button id="gzoPYes" type="button" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#dc2626;color:#ffffff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">হ্যাঁ, মুছুন</button></div></div>';
+        document.body.appendChild(pd);
+        pd.onclick = function(e) { if (e.target === pd) pd.remove(); };
+        $('gzoPNo').onclick = function() { pd.remove(); };
+        $('gzoPYes').onclick = function() { pd.remove(); O.purge(false).then(function() { sessionStorage.removeItem('gzo_in'); box('✅', 'মুছে ফেলা হয়েছে', 'অনলাইনে লগইন করে আবার সেভ করতে পারবেন।'); }); };
+      };
       if (LIST_Y) setTimeout(function() { window.scrollTo(0, LIST_Y); }, 20);
     });
   }
