@@ -22,15 +22,16 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root { --bg: #0b1224; --bg2: #1d4ed8; --fg: #ffffff; }
-  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   /* পোর্টাল পুরো তৈরি না হওয়া পর্যন্ত লুকানো — তাই আর সাদা স্ক্রিন দেখা যায় না */
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .35s ease; }
   iframe.on { opacity: 1; }
   #splash { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;
     color: var(--fg); font: 600 15px/1.5 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif; text-align: center;
-    background: radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg) 62%); transition: opacity .4s ease, visibility .4s; }
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg) 62%); transition: opacity .4s ease, visibility .4s;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  #splash img { width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 14px 40px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+  #splash img { width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 14px 40px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   #splash h1 { margin: 6px 0 0; font-size: 21px; font-weight: 800; letter-spacing: .02em; }
   #splash p { margin: 0; opacity: .72; font-weight: 500; font-size: 13.5px; }
   .bar { width: min(220px, 60vw); height: 4px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 10px; }
@@ -66,13 +67,16 @@
 <script src="gzoff.js"></script>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><h1>Gen Z Theology</h1><p>চবি বি২ ও ইবি ধর্মতত্ত্ব প্রস্তুতি</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
+<div id="splash"><img src="icon-192.png" alt="" draggable="false"><h1>Gen Z Theology</h1><p>চবি বি২ ও ইবি ধর্মতত্ত্ব প্রস্তুতি</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
 <div id="off"><div style="font-size:42px">📶</div><div>ইন্টারনেট সংযোগ নেই</div><button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button><button type="button" id="offgo" style="display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)" onclick="location.href='offline.html'">📖 সেভ করা থিওরি পড়ুন</button></div>
 <div id="gzExitDlg" role="dialog" aria-modal="true" aria-labelledby="gzExitTitle"><div class="box"><div style="font-size:34px;margin-bottom:6px">🚪</div><h2 id="gzExitTitle">অ্যাপ থেকে বের হতে চান?</h2><p id="gzExitMsg">আপনার পড়ার অবস্থান সংরক্ষিত থাকবে। বের হতে "হ্যাঁ, বের হোন" চাপুন।</p><div class="acts"><button type="button" id="gzExitNo">না, থাকুন</button><button type="button" id="gzExitYes">হ্যাঁ, বের হোন</button></div></div></div>
 <script>
   (function() {
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
     if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) {} document.documentElement.innerHTML = ''; return; }
+    ['contextmenu', 'dragstart', 'copy', 'cut', 'selectstart'].forEach(function(ev) {
+      document.addEventListener(ev, function(e) { e.preventDefault(); }, { passive: false });
+    });
     /* config.js-এ শুধু আসল Apps Script লিংক চলবে — অন্য কোনো সাইটের লিংক বসালে পেজ খুলবেই না */
     var APP = String(window.GZ_APP_URL || '');
     var $ = function(id) { return document.getElementById(id); };

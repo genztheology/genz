@@ -9,35 +9,38 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="অ্যাডমিন প্যানেল">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://script.google.com https://*.googleusercontent.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://script.google.com https://*.googleusercontent.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>অ্যাডমিন প্যানেল</title>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="admin.webmanifest">
 <link rel="icon" href="admin-192.png">
 <link rel="apple-touch-icon" href="admin-192.png">
 <style>
   :root { --bg: #0b1224; --bg2: #1d4ed8; --fg: #ffffff; }
-  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   /* পোর্টাল পুরো তৈরি না হওয়া পর্যন্ত লুকানো — তাই আর সাদা স্ক্রিন দেখা যায় না */
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .35s ease; }
   iframe.on { opacity: 1; }
   #splash { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;
     color: var(--fg); font: 600 15px/1.5 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif; text-align: center;
-    background: radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg) 62%); transition: opacity .4s ease, visibility .4s; }
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg) 62%); transition: opacity .4s ease, visibility .4s;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  #splash img { width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 14px 40px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; }
+  #splash img { width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 14px 40px -8px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   #splash h1 { margin: 6px 0 0; font-size: 21px; font-weight: 800; letter-spacing: .02em; }
   #splash p { margin: 0; opacity: .72; font-weight: 500; font-size: 13.5px; }
   .bar { width: min(220px, 60vw); height: 4px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 10px; }
   .bar i { display: block; height: 100%; width: 40%; border-radius: inherit; background: linear-gradient(90deg, #fbbf24, #fde68a); animation: slide 1.2s ease-in-out infinite; }
   #hint { min-height: 22px; font-size: 13px; opacity: 0; transition: opacity .4s; }
   #hint.on { opacity: .85; }
-  #retry { display: none; border: 0; border-radius: 12px; padding: 11px 22px; font: 700 14.5px inherit; background: #fbbf24; color: #1a1205; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(251,191,36,.6); }
+  #retry { display: none; border: 0; border-radius: 12px; padding: 11px 22px; font-family: 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; font-weight: 700; font-size: 14.5px; background: #fbbf24; color: #1a1205; cursor: pointer; box-shadow: 0 8px 20px -6px rgba(251,191,36,.6); }
   #off { display: none; position: fixed; inset: 0; z-index: 3; align-items: center; justify-content: center; flex-direction: column; gap: 12px; background: var(--bg); color: var(--fg); font: 600 16px 'Noto Sans Bengali', system-ui, sans-serif; text-align: center; padding: 24px; }
-  #off button { border: 0; border-radius: 12px; padding: 12px 20px; font: 700 15px inherit; background: #fbbf24; color: #1a1205; }
+  #off button { border: 0; border-radius: 12px; padding: 12px 20px; font-family: 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif; font-weight: 700; font-size: 15px; background: #fbbf24; color: #1a1205; cursor: pointer; }
   #admExitDlg { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 20px; background: rgba(2,6,23,.68); backdrop-filter: blur(6px); font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
   #admExitDlg.on { display: flex; }
   #admExitDlg .box { width: min(340px, 100%); background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center; }
@@ -63,13 +66,16 @@
 <script src="config.js"></script>
 </head>
 <body>
-<div id="splash"><img src="admin-192.png" alt=""><h1>Gen Z Theology</h1><p>অ্যাডমিন প্যানেল</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
+<div id="splash"><img src="admin-192.png" alt="" draggable="false"><h1>Gen Z Theology</h1><p>অ্যাডমিন প্যানেল</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
 <div id="off"><div style="font-size:42px">📶</div><div>ইন্টারনেট সংযোগ নেই</div><button type="button" onclick="location.reload()">আবার চেষ্টা করুন</button></div>
 <div id="admExitDlg" role="dialog" aria-modal="true" aria-labelledby="admExitTitle"><div class="box"><div style="font-size:34px;margin-bottom:6px">🚪</div><h2 id="admExitTitle">অ্যাডমিন প্যানেল থেকে বের হতে চান?</h2><p id="admExitMsg">ড্যাশবোর্ডে ফিরে যেতে "না, থাকুন" চাপুন।</p><div class="acts"><button type="button" id="admExitNo">না, থাকুন</button><button type="button" id="admExitYes">হ্যাঁ, বের হোন</button></div></div></div>
 <script>
   (function() {
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
     if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) {} document.documentElement.innerHTML = ''; return; }
+    ['contextmenu', 'dragstart', 'copy', 'cut', 'selectstart'].forEach(function(ev) {
+      document.addEventListener(ev, function(e) { e.preventDefault(); }, { passive: false });
+    });
     /* config.js-এ শুধু আসল Apps Script লিংক চলবে — অন্য কোনো সাইটের লিংক বসালে পেজ খুলবেই না */
     var APP = String(window.GZ_APP_URL || '');
     var $ = function(id) { return document.getElementById(id); };
