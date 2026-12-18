@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
@@ -8,10 +8,10 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none';">
 <title>চবি B2 স্মার্ট অ্যাডমিশন প্রোগ্রাম (২০২৬-২৭) | Gen Z Theology</title>
-<meta name="description" content="চট্টগ্রাম বিশ্ববিদ্যালয় (CU) B2 ইউনিট (আরবি ও ইসলামিক স্টাডিজ) ২০২৬-২৭ ভর্তি প্রস্তুতি — Gen Z Madrasah। ৩৫+ স্মার্ট শিট, ৫০টি প্রিমিয়াম এক্সাম ও ২০০৭–০৮ থেকে ২০২৫–২৬ পূর্ণাঙ্গ প্রশ্নব্যাংক।">
+<meta name="description" content="চট্টগ্রাম বিশ্ববিদ্যালয় (CU) B2 ইউনিট (আরবি ও ইসলামিক স্টাডিজ) ২০২৬-২৭ ভর্তি প্রস্তুতি — Gen Z Madrasah। ৩৫+ স্মার্ট শিট, ৫০+ প্রিমিয়াম এক্সাম ও ২০০৭–০৮ থেকে ২০২৫–২৬ পূর্ণাঙ্গ প্রশ্নব্যাংক।">
 <meta property="og:type" content="website">
 <meta property="og:title" content="চবি B2 স্মার্ট অ্যাডমিশন প্রোগ্রাম | Gen Z Theology">
-<meta property="og:description" content="মাত্র ৳১৯৯ থেকে শুরু! ৫০টি এক্সাম, ৩৫+ স্মার্ট শিট ও ২০০৭–২৬ চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক। মাত্র ১ মিনিটে ভর্তি নিশ্চিত করো।">
+<meta property="og:description" content="মাত্র ৳১৯৯ থেকে শুরু! ৫০+ এক্সাম, ৩৫+ স্মার্ট শিট ও ২০০৭–২৬ চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক। মাত্র ১ মিনিটে ভর্তি নিশ্চিত করো।">
 <meta property="og:image" content="icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -430,10 +430,18 @@ fbq('track', 'ViewContent', {
     margin-bottom: 16px;
   }
   .hc-m {
+    display: block;
+    text-decoration: none;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--line-soft);
     border-radius: 14px;
     padding: 12px;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+  .hc-m:hover {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.32);
+    transform: translateY(-2px);
   }
   .hc-m strong { display: block; font-size: 19px; color: var(--gold-2); line-height: 1.2; }
   .hc-m span { font-size: 12.2px; color: var(--muted); }
@@ -448,6 +456,7 @@ fbq('track', 'ViewContent', {
   .hc-quick b { color: var(--fg-bright); font-weight: 600; }
 
   /* ===== Alternating Website Sections ===== */
+  header[id], section[id] { scroll-margin-top: 76px; }
   .section { padding: 54px 0; }
   .section.alt {
     background: var(--bg-alt);
@@ -655,7 +664,8 @@ fbq('track', 'ViewContent', {
     padding: 16px 20px;
   }
   .pay-num-box .label { font-size: 13px; color: var(--gold-1); font-weight: 600; margin-bottom: 2px; }
-  .pay-num-box .num { font-size: 24px; font-weight: 700; letter-spacing: 0.04em; color: var(--fg-bright); }
+  .pay-num-box .num { font-size: 24px; font-weight: 700; letter-spacing: 0.04em; color: var(--fg-bright); cursor: pointer; }
+  .copy-btn:active, .btn-primary:active, .btn-ghost:active, .pkg-cta:active, .btn-wa-channel:active, .btn-fb:active, .wa-btn:active { transform: scale(0.97); }
   .copy-btn {
     min-height: 44px;
     padding: 0 20px;
@@ -929,10 +939,10 @@ fbq('track', 'ViewContent', {
           <span class="hc-tag">● সেশন ২০২৬-২৭</span>
         </div>
         <div class="hc-metrics">
-          <div class="hc-m"><strong>৫০টি</strong><span>প্রিমিয়াম এক্সাম</span></div>
-          <div class="hc-m"><strong>৩৫+</strong><span>স্মার্ট শিট</span></div>
-          <div class="hc-m"><strong>২০০৭–২৬</strong><span>পূর্ণাঙ্গ প্রশ্নব্যাংক</span></div>
-          <div class="hc-m"><strong>৳১৯৯+</strong><span>সাশ্রয়ী প্যাকেজ</span></div>
+          <a class="hc-m" href="#packages"><strong>৫০+</strong><span>প্রিমিয়াম এক্সাম</span></a>
+          <a class="hc-m" href="#packages"><strong>৩৫+</strong><span>স্মার্ট শিট</span></a>
+          <a class="hc-m" href="#features"><strong>২০০৭–২৬</strong><span>পূর্ণাঙ্গ প্রশ্নব্যাংক</span></a>
+          <a class="hc-m" href="#packages"><strong>৳১৯৯+</strong><span>সাশ্রয়ী প্যাকেজ</span></a>
         </div>
         <div class="hc-quick">
           <div>✓ <span>নিজস্ব <b>Gen Z Theology অ্যাপ</b> ও অফলাইন পড়া</span></div>
@@ -1007,7 +1017,7 @@ fbq('track', 'ViewContent', {
           <ul class="feat-list">
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি ও GK — পুরো সিলেবাস)</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>অধ্যায়ভিত্তিক প্র্যাকটিস MCQ + ক্লাসের এক্সক্লুসিভ নতুন MCQ</span></li>
-            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> (১৬ টপিক + ৪ সাপ্তাহিক + ৪ হাফ + ৫ সাবজেক্ট ফাইনাল + ১০ মডেল + ৩ গ্র্যান্ড ফাইনাল + ৭ PYQ মক)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০+ প্রিমিয়াম এক্সাম মডিউল</strong> (১৬+ টপিক + ৪+ সাপ্তাহিক + ৪+ হাফ + ৫+ সাবজেক্ট ফাইনাল + ১০+ মডেল + ৩+ গ্র্যান্ড ফাইনাল + ৭+ PYQ মক)</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (টাইমার, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ যতবার খুশি রিয়েল এক্সাম)</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>স্মার্ট অ্যাপে ভুল-প্রশ্ন রিভিশন বক্স, অগ্রগতি গ্রাফ ও ডার্ক/লাইট থিম</span></li>
             <li class="no"><span class="ic">–</span><span>লাইভ/রেকর্ডেড ক্লাস ও স্লাইড এতে থাকছে না</span></li>
@@ -1023,8 +1033,8 @@ fbq('track', 'ViewContent', {
             <span class="price-note">এককালীন · সাশ্রয়ী এক্সাম ব্যাচ</span>
           </div>
           <ul class="feat-list">
-            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউলের</strong> পূর্ণ অ্যাক্সেস (১৬ টপিক, ৪ সাপ্তাহিক, নাইট, ৪ হাফ মডেল, ৫ সাবজেক্ট ফাইনাল, ১০ পূর্ণাঙ্গ মডেল ও ৩ গ্র্যান্ড ফাইনাল)</span></li>
-            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>৭টি বিগত বছরের স্পেশাল লাইভ মক এক্সাম</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০+ প্রিমিয়াম এক্সাম মডিউলের</strong> পূর্ণ অ্যাক্সেস (১৬+ টপিক, ৪+ সাপ্তাহিক, নাইট, ৪+ হাফ মডেল, ৫+ সাবজেক্ট ফাইনাল, ১০+ পূর্ণাঙ্গ মডেল ও ৩+ গ্র্যান্ড ফাইনাল)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>৭+ বিগত বছরের স্পেশাল লাইভ মক এক্সাম</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (আলাদাভাবে রিয়েল এক্সাম ও ব্যাখ্যাসহ সমাধান)</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>তাৎক্ষণিক রেজাল্ট, মেরিট র‍্যাংক, লিডারবোর্ড ও ভুল-প্রশ্ন অনুশীলন</span></li>
             <li class="no"><span class="ic">–</span><span>স্মার্ট শিট, ক্লাস ও স্লাইড থাকছে না</span></li>
@@ -1040,10 +1050,10 @@ fbq('track', 'ViewContent', {
             <span class="price-note">এককালীন · পূর্ণাঙ্গ ক্লাসসহ</span>
           </div>
           <ul class="feat-list">
-            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫টি পূর্ণাঙ্গ লাইভ ও রেকর্ডেড ক্লাস</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি, GK)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ পূর্ণাঙ্গ লাইভ ও রেকর্ডেড ক্লাস</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি, GK)</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>প্রতিটি ক্লাসের প্রিমিয়াম স্লাইড ও এক্সাম সলিউশন ক্লাস</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> + অধ্যায়ভিত্তিক ও ক্লাস MCQ</span></li>
-            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> ও ২০০৭–২৬ সব সালের রিয়েল প্রশ্নব্যাংক</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০+ প্রিমিয়াম এক্সাম মডিউল</strong> ও ২০০৭–২৬ সব সালের রিয়েল প্রশ্নব্যাংক</span></li>
             <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Gen Z Theology স্মার্ট অ্যাপের সব প্রিমিয়াম ফিচারের পূর্ণ অ্যাক্সেস</span></li>
           </ul>
           <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU ALPHA FULL BATCH" data-val="899">৳৮৯৯ ফুল ব্যাচে ভর্তি হও →</a>
@@ -1116,7 +1126,7 @@ fbq('track', 'ViewContent', {
       <div class="faq-list">
         <details class="faq" open>
           <summary>আমার জন্য কোন প্যাকেজটি সবচেয়ে ভালো হবে?</summary>
-          <div class="ans">৮০%+ শিক্ষার্থী <strong>CU SMART SHEET &amp; EXAM (৳৩৯৯)</strong> বেছে নেয় — এতে ৩৫+ স্মার্ট শিট, ৫০টি এক্সাম ও ২০০৭–২৬ পূর্ণাঙ্গ প্রশ্নব্যাংক সবই আছে। বাজেট কম থাকলে <strong>৳১৯৯ (CU STRIKER)</strong> এবং লাইভ/রেকর্ডেড ক্লাসসহ চাইলে <strong>৳৮৯৯ (CU ALPHA)</strong> নিতে পারো।</div>
+          <div class="ans">৮০%+ শিক্ষার্থী <strong>CU SMART SHEET &amp; EXAM (৳৩৯৯)</strong> বেছে নেয় — এতে ৩৫+ স্মার্ট শিট, ৫০+ এক্সাম ও ২০০৭–২৬ পূর্ণাঙ্গ প্রশ্নব্যাংক সবই আছে। বাজেট কম থাকলে <strong>৳১৯৯ (CU STRIKER)</strong> এবং লাইভ/রেকর্ডেড ক্লাসসহ চাইলে <strong>৳৮৯৯ (CU ALPHA)</strong> নিতে পারো।</div>
         </details>
         <details class="faq">
           <summary>ব্যাচ তো শুরু হয়ে গেছে — এখন ভর্তি হলে আগের এক্সাম কি দিতে পারব?</summary>
@@ -1259,24 +1269,25 @@ fbq('track', 'ViewContent', {
     trackClick('.js-fb-page', 'ViewContent', 'Gen Z Madrasah Facebook Page');
     trackClick('.js-wa', 'Contact', 'WhatsApp Helpline');
 
-    // 1-click Copy ONLY for Payment Number
+    // 1-click Copy ONLY for Payment Number (both button & number itself are clickable)
     var copyBtn = document.getElementById('copyBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        var num = '01886262313';
-        allowCopyOnce = true;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(num).then(done, fallback);
-        } else { fallback(); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = num; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(ta); done();
-        }
-        function done() {
-          allowCopyOnce = false;
+    var payNumEl = document.getElementById('payNum');
+    function copyPaymentNumber() {
+      var num = '01886262313';
+      allowCopyOnce = true;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = num; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta); done();
+      }
+      function done() {
+        allowCopyOnce = false;
+        if (copyBtn) {
           copyBtn.textContent = '✓ কপি হয়েছে (01886262313)';
           copyBtn.classList.add('copied');
           setTimeout(function () {
@@ -1284,8 +1295,10 @@ fbq('track', 'ViewContent', {
             copyBtn.classList.remove('copied');
           }, 2200);
         }
-      });
+      }
     }
+    if (copyBtn) copyBtn.addEventListener('click', copyPaymentNumber);
+    if (payNumEl) payNumEl.addEventListener('click', copyPaymentNumber);
   })();
 </script>
 </body>
