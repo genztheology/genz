@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060b18">
+<meta name="theme-color" content="#050a16">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none';">
@@ -41,20 +41,22 @@ fbq('track', 'ViewContent', {
 
 <style>
   :root {
-    --bg: #060b18;
-    --card: #0c1428;
-    --card-2: #101b36;
-    --line: rgba(255, 255, 255, 0.08);
+    --bg: #050a16;
+    --bg-alt: #081022;
+    --card: #0c152a;
+    --card-hi: #111d3a;
+    --line: rgba(255, 255, 255, 0.09);
     --line-soft: rgba(255, 255, 255, 0.05);
-    --fg: #f1f5f9;
+    --fg: #eef2f7;
     --fg-bright: #ffffff;
     --muted: #cbd5e1;
     --dim: #94a3b8;
     --gold-1: #fef3c7;
     --gold-2: #fbbf24;
     --gold-3: #d97706;
-    --fb-1: #3b82f6;
-    --fb-2: #1877f2;
+    --blue-1: #60a5fa;
+    --blue-2: #2563eb;
+    --fb: #1877f2;
     --wa-1: #34d399;
     --wa-2: #10b981;
   }
@@ -69,10 +71,7 @@ fbq('track', 'ViewContent', {
     -webkit-touch-callout: none !important;
     -webkit-tap-highlight-color: transparent;
   }
-  img, svg {
-    -webkit-user-drag: none !important;
-    user-drag: none !important;
-  }
+  img, svg { -webkit-user-drag: none !important; user-drag: none !important; }
   img { pointer-events: none; }
 
   html {
@@ -84,39 +83,35 @@ fbq('track', 'ViewContent', {
   }
   body {
     margin: 0;
-    background:
-      radial-gradient(900px 480px at 85% 20%, rgba(37, 99, 235, 0.12), transparent 68%),
-      radial-gradient(800px 440px at 10% 58%, rgba(251, 191, 36, 0.06), transparent 68%),
-      var(--bg);
+    background: var(--bg);
     color: var(--fg);
     font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 15.5px;
     font-weight: 400;
     line-height: 1.72;
-    letter-spacing: 0;
-    padding-bottom: 88px;
+    padding-bottom: 84px;
     overflow-x: hidden;
   }
   a { color: inherit; }
 
   .container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
     padding: 0 18px;
   }
 
-  /* Sleek Sticky Navbar */
+  /* ===== Sticky Website Navbar ===== */
   .nav-wrap {
     position: sticky;
     top: 0;
-    z-index: 40;
-    padding: 11px 0;
-    background: rgba(6, 11, 24, 0.86);
+    z-index: 60;
+    background: rgba(5, 10, 22, 0.88);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
   .navbar {
+    height: 66px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -134,20 +129,20 @@ fbq('track', 'ViewContent', {
     height: 40px;
     border-radius: 12px;
     flex-shrink: 0;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(251, 191, 36, 0.28);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(251, 191, 36, 0.3);
   }
   .brand-text strong {
     display: block;
     font-size: 16px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.18;
     color: var(--fg-bright);
   }
   .brand-text span {
     display: block;
     font-size: 11.5px;
     color: var(--gold-1);
-    opacity: 0.85;
+    opacity: 0.86;
   }
   .nav-links {
     display: none;
@@ -157,24 +152,28 @@ fbq('track', 'ViewContent', {
     font-weight: 500;
     color: var(--muted);
   }
-  .nav-links a { text-decoration: none; transition: color 0.15s ease; }
-  .nav-links a:hover { color: var(--gold-1); }
+  .nav-links a {
+    text-decoration: none;
+    padding: 6px 2px;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--gold-2); }
 
-  .nav-right {
+  .nav-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
   }
   .cu-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 4px 11px 4px 5px;
+    gap: 6px;
+    padding: 4px 10px 4px 5px;
     border-radius: 99px;
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(251, 191, 36, 0.26);
-    font-size: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    font-size: 11.8px;
     font-weight: 600;
     color: var(--gold-1);
     white-space: nowrap;
@@ -195,46 +194,133 @@ fbq('track', 'ViewContent', {
     padding: 0 18px;
     border-radius: 99px;
     background: linear-gradient(135deg, #fde047, #f59e0b);
-    color: #0b1120;
-    font-size: 13.5px;
+    color: #090d16;
+    font-size: 13.8px;
     font-weight: 700;
     text-decoration: none;
   }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--fg-bright);
+    cursor: pointer;
+  }
 
-  /* Cinematic Hero (instant gradient paint + lightweight CU backdrop) */
+  /* ===== Mobile Slide-Out Side Drawer ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(2, 6, 16, 0.72);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; visibility: visible; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    width: min(310px, 84vw);
+    background: #0a1224;
+    border-left: 1px solid var(--line);
+    padding: 18px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer-head strong { font-size: 16px; color: var(--fg-bright); }
+  .drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--fg-bright);
+    font-size: 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .drawer-nav {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .drawer-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+  }
+  .drawer-nav a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--line);
+    color: var(--gold-1);
+  }
+  .drawer-foot {
+    margin-top: auto;
+    display: grid;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ===== Flagship 2-Column Hero ===== */
   .hero {
     position: relative;
-    overflow: hidden;
-    padding: 42px 0 54px;
+    padding: 36px 0 52px;
     background:
-      radial-gradient(85% 65% at 50% 0%, rgba(37, 99, 235, 0.34) 0%, transparent 66%),
-      linear-gradient(180deg, rgba(6, 11, 24, 0.72) 0%, rgba(9, 17, 38, 0.86) 58%, #060b18 100%),
+      radial-gradient(80% 60% at 25% 0%, rgba(37, 99, 235, 0.32) 0%, transparent 68%),
+      linear-gradient(180deg, rgba(5, 10, 22, 0.74) 0%, rgba(8, 16, 36, 0.9) 60%, #050a16 100%),
       url('cu-campus.jpg') center 38%/cover no-repeat;
+    border-bottom: 1px solid var(--line);
   }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.35), transparent);
-  }
-  .hero-body {
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
   }
   .live-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px;
+    padding: 6px 15px;
     border-radius: 99px;
     background: rgba(251, 191, 36, 0.12);
     border: 1px solid rgba(251, 191, 36, 0.34);
     color: var(--gold-1);
-    font-size: 13px;
+    font-size: 12.8px;
     font-weight: 600;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .dot {
     width: 8px;
@@ -246,117 +332,136 @@ fbq('track', 'ViewContent', {
   }
   .hero h1 {
     margin: 0 0 14px;
-    font-size: clamp(27px, 4.8vw, 44px);
+    font-size: clamp(27px, 4.6vw, 44px);
     font-weight: 700;
-    line-height: 1.28;
+    line-height: 1.26;
     color: var(--fg-bright);
   }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--gold-2);
-  }
+  .hero h1 em { font-style: normal; color: var(--gold-2); }
   .hero .lead {
-    margin: 0 auto 28px;
-    max-width: 610px;
-    font-size: clamp(14.8px, 2vw, 17px);
+    margin: 0 0 24px;
+    max-width: 580px;
+    font-size: clamp(14.8px, 1.9vw, 16.5px);
     color: #dbeafe;
-    font-weight: 400;
   }
   .hero .lead strong { color: var(--fg-bright); font-weight: 600; }
 
-  /* Pill Buttons */
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
     gap: 12px;
-    margin-bottom: 36px;
+    margin-bottom: 24px;
   }
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 52px;
-    padding: 0 28px;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 26px;
     border: 0;
     border-radius: 99px;
     background: linear-gradient(135deg, #fde047 0%, #fbbf24 52%, #f59e0b 100%);
     color: #090d16;
     font-family: inherit;
-    font-size: 15.8px;
+    font-size: 15.5px;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 12px 28px -6px rgba(251, 191, 36, 0.5);
+    box-shadow: 0 12px 28px -6px rgba(251, 191, 36, 0.48);
     transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
   .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 16px 34px -6px rgba(251, 191, 36, 0.65);
   }
-  .btn-primary:active { transform: scale(0.98); }
-
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 52px;
-    padding: 0 24px;
+    min-height: 50px;
+    padding: 0 22px;
     border-radius: 99px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--fg-bright);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.8px;
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.16s ease, border-color 0.16s ease;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
   .btn-ghost:hover {
     background: rgba(255, 255, 255, 0.14);
     border-color: rgba(251, 191, 36, 0.45);
   }
 
-  /* Unified Metric Strip */
-  .metrics-bar {
+  /* Quick Hero Spotlight Card (Right column on PC, clean summary on mobile) */
+  .hero-card {
+    background: rgba(12, 21, 42, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.72);
+  }
+  .hc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hc-top strong { font-size: 16px; color: var(--fg-bright); }
+  .hc-tag {
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+  }
+  .hc-metrics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    max-width: 800px;
-    margin: 0 auto;
-    border-radius: 20px;
-    background: rgba(12, 20, 40, 0.88);
-    border: 1px solid var(--line);
-    overflow: hidden;
+    gap: 10px;
+    margin-bottom: 16px;
   }
-  .metric {
-    padding: 15px 12px;
-    border-bottom: 1px solid var(--line-soft);
-    border-right: 1px solid var(--line-soft);
+  .hc-m {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    padding: 12px;
   }
-  .metric:nth-child(2n) { border-right: 0; }
-  .metric:nth-last-child(-n+2) { border-bottom: 0; }
-  .metric strong {
-    display: block;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--gold-2);
-    line-height: 1.25;
+  .hc-m strong { display: block; font-size: 19px; color: var(--gold-2); line-height: 1.2; }
+  .hc-m span { font-size: 12.2px; color: var(--muted); }
+  .hc-quick {
+    display: grid;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
   }
-  .metric span { font-size: 12.6px; color: var(--muted); }
+  .hc-quick div { display: flex; align-items: center; gap: 8px; }
+  .hc-quick b { color: var(--fg-bright); font-weight: 600; }
 
-  /* Sections */
-  section { padding: 52px 0 0; }
+  /* ===== Alternating Website Sections ===== */
+  .section { padding: 54px 0; }
+  .section.alt {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
   .sec-head {
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 30px;
+    margin: 0 auto 32px;
   }
   .sec-kicker {
     display: inline-block;
-    font-size: 11.8px;
+    font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -365,14 +470,14 @@ fbq('track', 'ViewContent', {
   }
   .sec-head h2 {
     margin: 0 0 8px;
-    font-size: clamp(22px, 3.4vw, 31px);
+    font-size: clamp(22px, 3.2vw, 31px);
     font-weight: 700;
     line-height: 1.32;
     color: var(--fg-bright);
   }
   .sec-head p { margin: 0; font-size: 14.8px; color: var(--dim); }
 
-  /* Feature Highlights */
+  /* Features */
   .trust-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -382,14 +487,14 @@ fbq('track', 'ViewContent', {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 20px 18px;
+    padding: 20px;
     border-radius: 20px;
     background: var(--card);
     border: 1px solid var(--line-soft);
   }
   .trust-icon {
-    flex: 0 0 42px;
-    height: 42px;
+    flex: 0 0 44px;
+    height: 44px;
     border-radius: 13px;
     background: rgba(37, 99, 235, 0.18);
     color: #fde68a;
@@ -397,16 +502,10 @@ fbq('track', 'ViewContent', {
     align-items: center;
     justify-content: center;
   }
-  .trust-item strong {
-    display: block;
-    font-size: 15.8px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: var(--fg-bright);
-  }
+  .trust-item strong { display: block; font-size: 15.8px; font-weight: 600; margin-bottom: 4px; color: var(--fg-bright); }
   .trust-item span { font-size: 13.8px; color: var(--muted); }
 
-  /* Responsive Package Cards (ZERO badge overlap on any screen!) */
+  /* Packages */
   .pkg-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -420,21 +519,15 @@ fbq('track', 'ViewContent', {
     border: 1px solid var(--line);
     border-radius: 24px;
     padding: 24px 22px;
-    box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.65);
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
-  .pkg:hover {
-    transform: translateY(-3px);
-    border-color: rgba(147, 197, 253, 0.28);
-  }
+  .pkg:hover { transform: translateY(-3px); border-color: rgba(147, 197, 253, 0.28); }
   .pkg.featured {
     border: 1.5px solid rgba(251, 191, 36, 0.65);
     background:
-      radial-gradient(120% 50% at 50% 0%, rgba(37, 99, 235, 0.24) 0%, transparent 65%),
-      var(--card-2);
-    box-shadow: 0 22px 48px -20px rgba(251, 191, 36, 0.2);
+      radial-gradient(120% 48% at 50% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 65%),
+      var(--card-hi);
   }
-  /* In-flow Popular Pill — NEVER overlaps borders, headers, or titles! */
   .pop-tag {
     display: inline-flex;
     align-items: center;
@@ -447,7 +540,6 @@ fbq('track', 'ViewContent', {
     color: #090d16;
     font-size: 12px;
     font-weight: 700;
-    line-height: 1.3;
   }
   .pkg-code {
     font-size: 11.5px;
@@ -456,13 +548,7 @@ fbq('track', 'ViewContent', {
     letter-spacing: 0.06em;
     margin-bottom: 4px;
   }
-  .pkg h3 {
-    margin: 0 0 10px;
-    font-size: 19.5px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--fg-bright);
-  }
+  .pkg h3 { margin: 0 0 10px; font-size: 19.5px; font-weight: 700; color: var(--fg-bright); }
   .price-row {
     display: flex;
     align-items: baseline;
@@ -472,12 +558,7 @@ fbq('track', 'ViewContent', {
     padding-bottom: 15px;
     border-bottom: 1px solid var(--line);
   }
-  .price {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--gold-2);
-    line-height: 1.1;
-  }
+  .price { font-size: 32px; font-weight: 700; color: var(--gold-2); line-height: 1.1; }
   .price-note { font-size: 13px; color: var(--dim); }
 
   .feat-list {
@@ -488,14 +569,7 @@ fbq('track', 'ViewContent', {
     gap: 11px;
     flex: 1;
   }
-  .feat-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
-    line-height: 1.62;
-    color: #e2e8f0;
-  }
+  .feat-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #e2e8f0; }
   .feat-list .ic {
     flex: 0 0 18px;
     height: 18px;
@@ -524,23 +598,19 @@ fbq('track', 'ViewContent', {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: var(--fg-bright);
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition: background 0.15s ease, transform 0.15s ease;
   }
-  .pkg-cta:hover {
-    background: rgba(37, 99, 235, 0.36);
-    transform: translateY(-1px);
-  }
+  .pkg-cta:hover { background: rgba(37, 99, 235, 0.36); transform: translateY(-1px); }
   .pkg.featured .pkg-cta {
     background: linear-gradient(135deg, #fde047, #fbbf24 50%, #f59e0b);
     border: 0;
     color: #090d16;
     box-shadow: 0 10px 24px -6px rgba(251, 191, 36, 0.5);
   }
-
   .tip-banner {
-    margin-top: 20px;
+    margin-top: 22px;
     padding: 14px 20px;
-    border-radius: 18px;
+    border-radius: 16px;
     background: rgba(251, 191, 36, 0.07);
     border: 1px solid rgba(251, 191, 36, 0.22);
     text-align: center;
@@ -548,24 +618,15 @@ fbq('track', 'ViewContent', {
     color: var(--gold-1);
   }
 
-  /* Enrollment Panel */
+  /* Enrollment Steps */
   .pay-panel {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 26px;
-    padding: 30px 22px;
+    padding: 28px 22px;
   }
-  .steps {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-    margin-bottom: 24px;
-  }
-  .step {
-    display: flex;
-    gap: 13px;
-    align-items: flex-start;
-  }
+  .steps { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
+  .step { display: flex; gap: 13px; align-items: flex-start; }
   .step-num {
     flex: 0 0 32px;
     height: 32px;
@@ -588,8 +649,8 @@ fbq('track', 'ViewContent', {
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    background: rgba(6, 11, 24, 0.78);
-    border: 1px solid rgba(251, 191, 36, 0.3);
+    background: rgba(5, 10, 22, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.32);
     border-radius: 18px;
     padding: 16px 20px;
   }
@@ -606,21 +667,55 @@ fbq('track', 'ViewContent', {
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.15s ease;
   }
   .copy-btn:hover { background: rgba(251, 191, 36, 0.28); }
-  .copy-btn.copied {
-    background: rgba(16, 185, 129, 0.22);
-    border-color: rgba(52, 211, 153, 0.55);
-    color: #a7f3d0;
+  .copy-btn.copied { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+
+  /* Interactive FAQ Accordion */
+  .faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    gap: 10px;
+  }
+  details.faq {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+  }
+  details.faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    font-size: 15.2px;
+    font-weight: 600;
+    color: var(--fg-bright);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--gold-2);
+    line-height: 1;
+    transition: transform 0.18s ease;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq .ans {
+    padding: 0 20px 16px;
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--line-soft);
+    padding-top: 12px;
   }
 
-  /* Community Cards */
-  .comm-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+  /* Community & Social */
+  .comm-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
   .comm-card {
     display: flex;
     flex-direction: column;
@@ -633,12 +728,7 @@ fbq('track', 'ViewContent', {
   }
   .comm-card.channel { border-color: rgba(52, 211, 153, 0.28); }
   .comm-card.fb { border-color: rgba(59, 130, 246, 0.3); }
-  .comm-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
+  .comm-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
   .comm-badge-ic {
     width: 42px;
     height: 42px;
@@ -650,7 +740,7 @@ fbq('track', 'ViewContent', {
   }
   .comm-card.channel .comm-badge-ic { background: rgba(16, 185, 129, 0.16); color: #34d399; }
   .comm-card.fb .comm-badge-ic { background: rgba(24, 119, 242, 0.18); color: #60a5fa; }
-  .comm-card h3 { margin: 0; font-size: 18.5px; font-weight: 700; line-height: 1.3; color: var(--fg-bright); }
+  .comm-card h3 { margin: 0; font-size: 18.5px; font-weight: 700; color: var(--fg-bright); }
   .comm-card p { margin: 0; font-size: 14px; color: var(--muted); }
 
   .btn-wa-channel, .btn-fb {
@@ -664,19 +754,10 @@ fbq('track', 'ViewContent', {
     font-size: 14.8px;
     font-weight: 700;
     text-decoration: none;
-    transition: transform 0.15s ease;
   }
-  .btn-wa-channel {
-    background: linear-gradient(135deg, var(--wa-1), var(--wa-2));
-    color: #022c22;
-  }
-  .btn-fb {
-    background: linear-gradient(135deg, var(--fb-1), var(--fb-2));
-    color: #ffffff;
-  }
-  .btn-wa-channel:hover, .btn-fb:hover { transform: translateY(-1px); }
+  .btn-wa-channel { background: linear-gradient(135deg, var(--wa-1), var(--wa-2)); color: #022c22; }
+  .btn-fb { background: linear-gradient(135deg, #3b82f6, var(--fb)); color: #ffffff; }
 
-  /* Direct Helpline */
   .help-bar {
     margin-top: 18px;
     padding: 22px 18px;
@@ -687,12 +768,7 @@ fbq('track', 'ViewContent', {
   }
   .help-bar h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--fg-bright); }
   .help-bar p { margin: 0 0 14px; font-size: 13.8px; color: var(--dim); }
-  .wa-btns {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
+  .wa-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .wa-btn {
     display: inline-flex;
     align-items: center;
@@ -710,15 +786,14 @@ fbq('track', 'ViewContent', {
   .wa-btn:hover { background: rgba(16, 185, 129, 0.24); }
 
   footer {
-    margin-top: 44px;
     border-top: 1px solid var(--line-soft);
     text-align: center;
-    padding: 24px 16px 12px;
+    padding: 26px 16px 14px;
     font-size: 13px;
     color: var(--dim);
   }
 
-  /* Sticky Mobile CTA */
+  /* Sticky Mobile Bottom Bar */
   .sticky-cta {
     position: fixed;
     left: 0;
@@ -726,8 +801,8 @@ fbq('track', 'ViewContent', {
     bottom: 0;
     z-index: 50;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(6, 11, 24, 0.95);
-    border-top: 1px solid rgba(251, 191, 36, 0.2);
+    background: rgba(5, 10, 22, 0.96);
+    border-top: 1px solid rgba(251, 191, 36, 0.22);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -735,39 +810,30 @@ fbq('track', 'ViewContent', {
   }
   .sticky-cta .info strong { display: block; font-size: 14.5px; color: var(--gold-1); }
   .sticky-cta .info span { font-size: 12px; color: var(--muted); }
-  .sticky-cta .btn-primary {
-    min-height: 44px;
-    padding: 0 18px;
-    font-size: 14.5px;
-    white-space: nowrap;
-  }
+  .sticky-cta .btn-primary { min-height: 44px; padding: 0 18px; font-size: 14.2px; white-space: nowrap; }
 
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
     70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
     100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .dot { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 
-  /* Tablet Breakpoint (640px – 1023px): Clean 2-col with spacious featured card */
+  /* Tablet (>= 640px) */
   @media (min-width: 640px) {
-    .metrics-bar { grid-template-columns: repeat(4, 1fr); }
-    .metric { border-bottom: 0; }
-    .metric:nth-child(2n) { border-right: 1px solid var(--line-soft); }
-    .metric:last-child { border-right: 0; }
     .pkg-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .pkg.featured { grid-column: 1 / -1; }
     .comm-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   }
 
-  /* Desktop / Laptop Breakpoint (>= 1024px): Balanced 3-col flagship layout */
+  /* Desktop / Laptop (>= 1024px) */
   @media (min-width: 1024px) {
-    body { padding-bottom: 24px; }
+    body { padding-bottom: 20px; }
     .nav-links { display: flex; }
     .nav-cta { display: inline-flex; }
-    .hero { padding: 54px 0 68px; }
+    .menu-btn { display: none; }
+    .hero { padding: 56px 0 68px; }
+    .hero-grid { grid-template-columns: 1.25fr 0.85fr; gap: 36px; }
     .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .pkg.featured { grid-column: auto; }
@@ -793,269 +859,325 @@ fbq('track', 'ViewContent', {
         <a href="#features">বৈশিষ্ট্য</a>
         <a href="#packages">প্যাকেজসমূহ</a>
         <a href="#how-to-enroll">ভর্তির নিয়ম</a>
+        <a href="#faq">প্রশ্নোত্তর</a>
         <a href="#community">ফ্রি কমিউনিটি</a>
       </div>
-      <div class="nav-right">
+      <div class="nav-actions">
         <div class="cu-pill">
-          <img src="cu-logo.png" alt="Chittagong University Crest" width="22" height="22" draggable="false">
+          <img src="cu-logo.png" alt="CU Logo" width="22" height="22" draggable="false">
           <span>চবি B2 · ২০২৬-২৭</span>
         </div>
         <a class="nav-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Navbar CTA" data-val="399">ভর্তি হও →</a>
+        <button class="menu-btn" type="button" id="openMenu" aria-label="মেনু খুলুন">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
       </div>
     </nav>
   </div>
 </div>
 
-<!-- Hero -->
+<!-- Mobile Side Drawer -->
+<div class="drawer-backdrop" id="drawerBg"></div>
+<aside class="drawer" id="mobileDrawer" aria-label="মোবাইল মেনু">
+  <div class="drawer-head">
+    <strong>Gen Z Theology · চবি B2</strong>
+    <button class="drawer-close" type="button" id="closeMenu" aria-label="বন্ধ করুন">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#top" class="js-drawer-link"><span>হোম</span><span>›</span></a>
+    <a href="#features" class="js-drawer-link"><span>কেন আমরা আলাদা?</span><span>›</span></a>
+    <a href="#packages" class="js-drawer-link"><span>প্যাকেজসমূহ (৳১৯৯ – ৳৮৯৯)</span><span>›</span></a>
+    <a href="#how-to-enroll" class="js-drawer-link"><span>১ মিনিটে ভর্তির নিয়ম</span><span>›</span></a>
+    <a href="#faq" class="js-drawer-link"><span>সাধারণ প্রশ্নোত্তর</span><span>›</span></a>
+    <a href="#community" class="js-drawer-link"><span>ফ্রি কমিউনিটি ও যোগাযোগ</span><span>›</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn-primary js-form-cta" style="width:100%;" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Drawer CTA" data-val="399">এখনই ভর্তি ফর্ম পূরণ করো →</a>
+    <a class="btn-wa-channel js-wa-channel" style="width:100%;" href="https://whatsapp.com/channel/0029VbDIiZ97tkjI0vxK9G0G" target="_blank" rel="noopener noreferrer">ফ্রি এক্সাম চ্যানেলে যুক্ত হও</a>
+    <a class="btn-fb js-fb-page" style="width:100%;" href="https://www.facebook.com/GenZMadrasah/" target="_blank" rel="noopener noreferrer">Gen Z Madrasah ফেসবুক পেইজ</a>
+  </div>
+</aside>
+
+<!-- Flagship Hero -->
 <header class="hero" id="top">
   <div class="container">
-    <div class="hero-body">
-      <div class="live-badge">
-        <span class="dot"></span>
-        <span>এক্সাম ব্যাচ ইতিমধ্যেই শুরু হয়েছে — এখনই ভর্তি ওপেন!</span>
+    <div class="hero-grid">
+      <div>
+        <div class="live-badge">
+          <span class="dot"></span>
+          <span>এক্সাম ব্যাচ ইতিমধ্যেই শুরু হয়েছে — এখনই ভর্তি ওপেন!</span>
+        </div>
+        <h1>চবি <em>B2 ইউনিট</em> স্মার্ট অ্যাডমিশন প্রোগ্রাম</h1>
+        <p class="lead">
+          <strong>আলিম ও এইচএসসি ২০২৫–২৬ শিক্ষার্থীদের জন্য</strong> চট্টগ্রাম বিশ্ববিদ্যালয়ের <strong>আরবি ও ইসলামিক স্টাডিজ</strong> বিভাগে চান্স পাওয়ার সবচেয়ে স্মার্ট, গোছানো ও প্রিমিয়াম ভর্তি প্রস্তুতি।
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Hero Primary CTA" data-val="399">
+            <span>এখনই ভর্তি ফর্ম পূরণ করো</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn-ghost js-free-exam" href="https://genz-theology-free-exam.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <span>ফ্রি এক্সাম দিয়ে মান যাচাই করো ↗</span>
+          </a>
+        </div>
       </div>
-      <h1>চবি <em>B2 ইউনিট</em> স্মার্ট অ্যাডমিশন প্রোগ্রাম</h1>
-      <p class="lead">
-        মাদ্রাসা ও আলিম শিক্ষার্থীদের জন্য চট্টগ্রাম বিশ্ববিদ্যালয়ের <strong>আরবি ও ইসলামিক স্টাডিজ</strong> বিভাগে চান্স পাওয়ার সবচেয়ে স্মার্ট, গোছানো ও প্রিমিয়াম প্রস্তুতি।
-      </p>
 
-      <div class="hero-actions">
-        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Hero Primary CTA" data-val="399">
-          <span>এখনই ভর্তি ফর্ম পূরণ করো</span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <a class="btn-ghost js-free-exam" href="https://genz-theology-free-exam.pages.dev/" target="_blank" rel="noopener noreferrer">
-          <span>ফ্রি এক্সাম দিয়ে মান যাচাই করো</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
-      </div>
-
-      <div class="metrics-bar">
-        <div class="metric"><strong>৫০টি</strong><span>প্রিমিয়াম এক্সাম মডিউল</span></div>
-        <div class="metric"><strong>৩৫+</strong><span>অধ্যায়ভিত্তিক স্মার্ট শিট</span></div>
-        <div class="metric"><strong>২০০৭–২৬</strong><span>সব সালের রিয়েল প্রশ্নব্যাংক</span></div>
-        <div class="metric"><strong>১ মিনিট</strong><span>দ্রুত ভর্তি ও অ্যাপ অ্যাক্সেস</span></div>
+      <!-- Quick Program Summary Card -->
+      <div class="hero-card">
+        <div class="hc-top">
+          <strong>এক নজরে প্রোগ্রাম</strong>
+          <span class="hc-tag">● সেশন ২০২৬-২৭</span>
+        </div>
+        <div class="hc-metrics">
+          <div class="hc-m"><strong>৫০টি</strong><span>প্রিমিয়াম এক্সাম</span></div>
+          <div class="hc-m"><strong>৩৫+</strong><span>স্মার্ট শিট</span></div>
+          <div class="hc-m"><strong>২০০৭–২৬</strong><span>পূর্ণাঙ্গ প্রশ্নব্যাংক</span></div>
+          <div class="hc-m"><strong>৳১৯৯+</strong><span>সাশ্রয়ী প্যাকেজ</span></div>
+        </div>
+        <div class="hc-quick">
+          <div>✓ <span>নিজস্ব <b>Gen Z Theology অ্যাপ</b> ও অফলাইন পড়া</span></div>
+          <div>✓ <span>নেগেটিভ মার্কিং, <b>মেরিট র‍্যাংক</b> ও ভুল অনুশীলন</span></div>
+          <div>✓ <span>পেমেন্ট যাচাইয়ের পর <b>WhatsApp-এ তাৎক্ষণিক অ্যাক্সেস</b></span></div>
+        </div>
+        <a class="pkg-cta" href="#packages" style="border-color:rgba(251,191,36,0.4);color:#fef3c7;">সব প্যাকেজ দেখুন ↓</a>
       </div>
     </div>
   </div>
 </header>
 
-<main class="container">
-  <!-- Why Gen Z Theology -->
-  <section id="features" aria-label="কেন Gen Z Theology">
-    <div class="sec-head">
-      <div class="sec-kicker">WHY GEN Z THEOLOGY</div>
-      <h2>কেন আমাদের প্রস্তুতি সবার চেয়ে আলাদা?</h2>
-      <p>শুধু বই বা পিডিএফ নয় — চবি B2-এর জন্য তৈরি পূর্ণাঙ্গ স্মার্ট এক্সাম ও রিভিশন ইকোসিস্টেম</p>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="trust-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        </div>
-        <div>
-          <strong>২০০৭–০৮ থেকে ২০২৫–২৬ রিয়েল প্রশ্নব্যাংক</strong>
-          <span>শুধু পড়ে দেখা নয় — প্রতিটি সালের প্রশ্নসেটে আলাদাভাবে টাইমার, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ যতবার খুশি রিয়েল এক্সাম।</span>
-        </div>
+<main>
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">WHY GEN Z THEOLOGY</div>
+        <h2>কেন আমাদের প্রস্তুতি সবার চেয়ে আলাদা?</h2>
+        <p>শুধু বই বা পিডিএফ নয় — চবি B2-এর জন্য তৈরি পূর্ণাঙ্গ স্মার্ট এক্সাম ও রিভিশন সিস্টেম</p>
       </div>
-      <div class="trust-item">
-        <div class="trust-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <div>
+            <strong>২০০৭–০৮ থেকে ২০২৫–২৬ রিয়েল প্রশ্নব্যাংক</strong>
+            <span>শুধু পড়ে দেখা নয় — প্রতিটি সালের প্রশ্নসেটে আলাদাভাবে টাইমার, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ যতবার খুশি রিয়েল এক্সাম।</span>
+          </div>
         </div>
-        <div>
-          <strong>অটো মেরিট র‍্যাংক ও ভুল অনুশীলন</strong>
-          <span>পরীক্ষার সাথে সাথেই রেজাল্ট, লিডারবোর্ড, বিষয়ভিত্তিক দুর্বলতা বিশ্লেষণ ও ভুল প্রশ্নের আলাদা রিভিশন বক্স।</span>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <strong>অটো মেরিট র‍্যাংক ও ভুল অনুশীলন</strong>
+            <span>পরীক্ষার সাথে সাথেই রেজাল্ট, লিডারবোর্ড, বিষয়ভিত্তিক দুর্বলতা বিশ্লেষণ ও ভুল প্রশ্নের আলাদা রিভিশন বক্স।</span>
+          </div>
         </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-        </div>
-        <div>
-          <strong>নিজস্ব স্মার্ট অ্যাপ ও অফলাইন পড়া</strong>
-          <span>ডার্ক/লাইট থিম, স্মার্ট টাইমার ও ইন্টারনেট ছাড়াই মোবাইলে স্মার্ট শিট রিভিশন করার প্রিমিয়াম অভিজ্ঞতা।</span>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div>
+            <strong>নিজস্ব স্মার্ট অ্যাপ ও অফলাইন পড়া</strong>
+            <span>ডার্ক/লাইট থিম, স্মার্ট টাইমার ও ইন্টারনেট ছাড়াই মোবাইলে স্মার্ট শিট রিভিশন করার প্রিমিয়াম অভিজ্ঞতা।</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Packages Section -->
-  <section id="packages">
-    <div class="sec-head">
-      <div class="sec-kicker">ADMISSION PACKAGES · 2026–27</div>
-      <h2>তোমার পছন্দের চবি B2 প্যাকেজ বেছে নাও</h2>
-      <p>প্রতিটি প্যাকেজেই থাকছে নিজস্ব Gen Z Theology স্মার্ট অ্যাপ, মেরিট র‍্যাংক ও ভুল-প্রশ্ন রিভিশন সুবিধা</p>
-    </div>
+  <!-- Packages -->
+  <section class="section alt" id="packages">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">ADMISSION PACKAGES · 2026–27</div>
+        <h2>তোমার পছন্দের চবি B2 প্যাকেজ বেছে নাও</h2>
+        <p>প্রতিটি প্যাকেজেই থাকছে নিজস্ব Gen Z Theology স্মার্ট অ্যাপ, মেরিট র‍্যাংক ও ভুল-প্রশ্ন রিভিশন সুবিধা</p>
+      </div>
 
-    <div class="pkg-grid">
-      <!-- Featured Package: 399 -->
-      <article class="pkg featured">
-        <div class="pop-tag">★ সবচেয়ে জনপ্রিয় · ৮০%+ শিক্ষার্থীর পছন্দ</div>
-        <div class="pkg-code">PACKAGE E · BEST VALUE</div>
-        <h3>CU SMART SHEET &amp; EXAM</h3>
-        <div class="price-row">
-          <span class="price">৳৩৯৯</span>
-          <span class="price-note">এককালীন · পূর্ণ সেশন</span>
-        </div>
-        <ul class="feat-list">
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি ও GK — পুরো সিলেবাস)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>অধ্যায়ভিত্তিক প্র্যাকটিস MCQ + ক্লাসের এক্সক্লুসিভ নতুন MCQ</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> (১৬ টপিক + ৪ সাপ্তাহিক + ৪ হাফ + ৫ সাবজেক্ট ফাইনাল + ১০ মডেল + ৩ গ্র্যান্ড ফাইনাল + ৭ PYQ মক)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (টাইমার, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ যতবার খুশি রিয়েল এক্সাম)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>স্মার্ট অ্যাপে ভুল-প্রশ্ন রিভিশন বক্স, অগ্রগতি গ্রাফ ও ডার্ক/লাইট থিম</span></li>
-          <li class="no"><span class="ic">–</span><span>লাইভ/রেকর্ডেড ক্লাস ও স্লাইড এতে থাকছে না</span></li>
-        </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU SMART SHEET & EXAM" data-val="399">
-          <span>৳৩৯৯ প্যাকেজে ভর্তি হও →</span>
-        </a>
-      </article>
+      <div class="pkg-grid">
+        <article class="pkg featured">
+          <div class="pop-tag">★ সবচেয়ে জনপ্রিয় · ৮০%+ শিক্ষার্থীর পছন্দ</div>
+          <div class="pkg-code">PACKAGE E · BEST VALUE</div>
+          <h3>CU SMART SHEET &amp; EXAM</h3>
+          <div class="price-row">
+            <span class="price">৳৩৯৯</span>
+            <span class="price-note">এককালীন · পূর্ণ সেশন</span>
+          </div>
+          <ul class="feat-list">
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি ও GK — পুরো সিলেবাস)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>অধ্যায়ভিত্তিক প্র্যাকটিস MCQ + ক্লাসের এক্সক্লুসিভ নতুন MCQ</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> (১৬ টপিক + ৪ সাপ্তাহিক + ৪ হাফ + ৫ সাবজেক্ট ফাইনাল + ১০ মডেল + ৩ গ্র্যান্ড ফাইনাল + ৭ PYQ মক)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (টাইমার, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ যতবার খুশি রিয়েল এক্সাম)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>স্মার্ট অ্যাপে ভুল-প্রশ্ন রিভিশন বক্স, অগ্রগতি গ্রাফ ও ডার্ক/লাইট থিম</span></li>
+            <li class="no"><span class="ic">–</span><span>লাইভ/রেকর্ডেড ক্লাস ও স্লাইড এতে থাকছে না</span></li>
+          </ul>
+          <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU SMART SHEET & EXAM" data-val="399">৳৩৯৯ প্যাকেজে ভর্তি হও →</a>
+        </article>
 
-      <!-- Budget Package: 199 -->
-      <article class="pkg">
-        <div class="pkg-code">PACKAGE F · BUDGET FRIENDLY</div>
-        <h3>CU STRIKER — EXAM BATCH</h3>
-        <div class="price-row">
-          <span class="price">৳১৯৯</span>
-          <span class="price-note">এককালীন · সাশ্রয়ী এক্সাম ব্যাচ</span>
-        </div>
-        <ul class="feat-list">
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউলের</strong> পূর্ণ অ্যাক্সেস (১৬ টপিক, ৪ সাপ্তাহিক, নাইট, ৪ হাফ মডেল, ৫ সাবজেক্ট ফাইনাল, ১০ পূর্ণাঙ্গ মডেল ও ৩ গ্র্যান্ড ফাইনাল)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>৭টি বিগত বছরের স্পেশাল লাইভ মক এক্সাম</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (আলাদাভাবে রিয়েল এক্সাম ও ব্যাখ্যাসহ সমাধান)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>তাৎক্ষণিক রেজাল্ট, মেরিট র‍্যাংক, লিডারবোর্ড ও ভুল-প্রশ্ন অনুশীলন</span></li>
-          <li class="no"><span class="ic">–</span><span>স্মার্ট শিট, ক্লাস ও স্লাইড থাকছে না</span></li>
-        </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU STRIKER EXAM BATCH" data-val="199">
-          <span>৳১৯৯ প্যাকেজে ভর্তি হও →</span>
-        </a>
-      </article>
+        <article class="pkg">
+          <div class="pkg-code">PACKAGE F · BUDGET FRIENDLY</div>
+          <h3>CU STRIKER — EXAM BATCH</h3>
+          <div class="price-row">
+            <span class="price">৳১৯৯</span>
+            <span class="price-note">এককালীন · সাশ্রয়ী এক্সাম ব্যাচ</span>
+          </div>
+          <ul class="feat-list">
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউলের</strong> পূর্ণ অ্যাক্সেস (১৬ টপিক, ৪ সাপ্তাহিক, নাইট, ৪ হাফ মডেল, ৫ সাবজেক্ট ফাইনাল, ১০ পূর্ণাঙ্গ মডেল ও ৩ গ্র্যান্ড ফাইনাল)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>৭টি বিগত বছরের স্পেশাল লাইভ মক এক্সাম</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>২০০৭–০৮ থেকে ২০২৫–২৬</strong> চবি B2 পূর্ণাঙ্গ প্রশ্নব্যাংক (আলাদাভাবে রিয়েল এক্সাম ও ব্যাখ্যাসহ সমাধান)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>তাৎক্ষণিক রেজাল্ট, মেরিট র‍্যাংক, লিডারবোর্ড ও ভুল-প্রশ্ন অনুশীলন</span></li>
+            <li class="no"><span class="ic">–</span><span>স্মার্ট শিট, ক্লাস ও স্লাইড থাকছে না</span></li>
+          </ul>
+          <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU STRIKER EXAM BATCH" data-val="199">৳১৯৯ প্যাকেজে ভর্তি হও →</a>
+        </article>
 
-      <!-- Full Batch: 899 -->
-      <article class="pkg">
-        <div class="pkg-code">PACKAGE D · COMPLETE PROGRAM</div>
-        <h3>CU ALPHA — FULL BATCH</h3>
-        <div class="price-row">
-          <span class="price">৳৮৯৯</span>
-          <span class="price-note">এককালীন · পূর্ণাঙ্গ ক্লাসসহ</span>
-        </div>
-        <ul class="feat-list">
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫টি পূর্ণাঙ্গ লাইভ ও রেকর্ডেড ক্লাস</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি, GK)</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>প্রতিটি ক্লাসের প্রিমিয়াম স্লাইড ও এক্সাম সলিউশন ক্লাস</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> + অধ্যায়ভিত্তিক ও ক্লাস MCQ</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> ও ২০০৭–২৬ সব সালের রিয়েল প্রশ্নব্যাংক</span></li>
-          <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Gen Z Theology স্মার্ট অ্যাপের সব প্রিমিয়াম ফিচারের পূর্ণ অ্যাক্সেস</span></li>
-        </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU ALPHA FULL BATCH" data-val="899">
-          <span>৳৮৯৯ ফুল ব্যাচে ভর্তি হও →</span>
-        </a>
-      </article>
-    </div>
+        <article class="pkg">
+          <div class="pkg-code">PACKAGE D · COMPLETE PROGRAM</div>
+          <h3>CU ALPHA — FULL BATCH</h3>
+          <div class="price-row">
+            <span class="price">৳৮৯৯</span>
+            <span class="price-note">এককালীন · পূর্ণাঙ্গ ক্লাসসহ</span>
+          </div>
+          <ul class="feat-list">
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫টি পূর্ণাঙ্গ লাইভ ও রেকর্ডেড ক্লাস</strong> (আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি, GK)</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>প্রতিটি ক্লাসের প্রিমিয়াম স্লাইড ও এক্সাম সলিউশন ক্লাস</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৩৫+ প্রিমিয়াম স্মার্ট শিট</strong> + অধ্যায়ভিত্তিক ও ক্লাস MCQ</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> ও ২০০৭–২৬ সব সালের রিয়েল প্রশ্নব্যাংক</span></li>
+            <li><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Gen Z Theology স্মার্ট অ্যাপের সব প্রিমিয়াম ফিচারের পূর্ণ অ্যাক্সেস</span></li>
+          </ul>
+          <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU ALPHA FULL BATCH" data-val="899">৳৮৯৯ ফুল ব্যাচে ভর্তি হও →</a>
+        </article>
+      </div>
 
-    <div class="tip-banner">
-      <strong>স্মার্ট পরামর্শ:</strong> দ্রুত ও গোছানো প্রস্তুতির জন্য <strong>“CU SMART SHEET &amp; EXAM (৳৩৯৯)”</strong> সবচেয়ে কার্যকর। আর বাজেট কম থাকলে <strong>“CU STRIKER (৳১৯৯)”</strong> দিয়েও আজই শুরু করতে পারো!
+      <div class="tip-banner">
+        <strong>স্মার্ট পরামর্শ:</strong> দ্রুত ও গোছানো প্রস্তুতির জন্য <strong>“CU SMART SHEET &amp; EXAM (৳৩৯৯)”</strong> সবচেয়ে কার্যকর। আর বাজেট কম থাকলে <strong>“CU STRIKER (৳১৯৯)”</strong> দিয়েও আজই শুরু করতে পারো!
+      </div>
     </div>
   </section>
 
-  <!-- 3-Step Payment Guide -->
-  <section id="how-to-enroll">
-    <div class="pay-panel">
-      <div class="sec-head" style="margin-bottom:24px;">
-        <div class="sec-kicker">FAST ENROLLMENT</div>
-        <h2>মাত্র ১ মিনিটে ভর্তি হওয়ার সহজ নিয়ম</h2>
-        <p>পেমেন্ট যাচাইয়ের পর তোমার WhatsApp নম্বরে স্টুডেন্ট আইডি ও অ্যাপ অ্যাক্সেস পাঠানো হবে, ইনশাআল্লাহ</p>
-      </div>
+  <!-- Enrollment Steps -->
+  <section class="section" id="how-to-enroll">
+    <div class="container">
+      <div class="pay-panel">
+        <div class="sec-head" style="margin-bottom:24px;">
+          <div class="sec-kicker">FAST ENROLLMENT</div>
+          <h2>মাত্র ১ মিনিটে ভর্তি হওয়ার সহজ নিয়ম</h2>
+          <p>পেমেন্ট যাচাইয়ের পর তোমার WhatsApp নম্বরে স্টুডেন্ট আইডি ও অ্যাপ অ্যাক্সেস পাঠানো হবে, ইনশাআল্লাহ</p>
+        </div>
 
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">১</span>
-          <div>
-            <strong>Send Money করুন</strong>
-            <span>প্যাকেজ অনুযায়ী নির্ধারিত ফি নিচের নম্বরে bKash / Nagad / Rocket (Personal) Send Money করুন।</span>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">১</span>
+            <div>
+              <strong>Send Money করুন</strong>
+              <span>প্যাকেজ অনুযায়ী নির্ধারিত ফি নিচের নম্বরে bKash / Nagad / Rocket (Personal) Send Money করুন।</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">২</span>
+            <div>
+              <strong>গুগল ফর্ম পূরণ করুন</strong>
+              <span>“ভর্তি ফর্ম পূরণ করো” বাটনে গিয়ে তোমার নাম, WhatsApp নম্বর ও TrxID দিয়ে সাবমিট করো।</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">৩</span>
+            <div>
+              <strong>অ্যাপে পড়া শুরু করো</strong>
+              <span>ভেরিফিকেশন শেষ হলেই WhatsApp-এ তোমার স্টুডেন্ট আইডি ও স্মার্ট অ্যাপের অ্যাক্সেস পেয়ে যাবে।</span>
+            </div>
           </div>
         </div>
-        <div class="step">
-          <span class="step-num">২</span>
+
+        <div class="pay-num-box">
           <div>
-            <strong>গুগল ফর্ম পূরণ করুন</strong>
-            <span>“ভর্তি ফর্ম পূরণ করো” বাটনে গিয়ে তোমার নাম, WhatsApp নম্বর ও TrxID দিয়ে সাবমিট করো।</span>
+            <div class="label">bKash / Nagad / Rocket (Send Money · Personal)</div>
+            <div class="num" id="payNum">01886262313</div>
           </div>
+          <button class="copy-btn" type="button" id="copyBtn">নম্বর কপি করুন</button>
         </div>
-        <div class="step">
-          <span class="step-num">৩</span>
-          <div>
-            <strong>অ্যাপে পড়া শুরু করো</strong>
-            <span>ভেরিফিকেশন শেষ হলেই WhatsApp-এ তোমার স্টুডেন্ট আইডি ও স্মার্ট অ্যাপের অ্যাক্সেস পেয়ে যাবে।</span>
-          </div>
+
+        <div style="text-align:center;margin-top:22px;">
+          <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Payment Section CTA" data-val="399">পেমেন্ট করেছি — এখন ফর্ম পূরণ করব →</a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="pay-num-box">
-        <div>
-          <div class="label">bKash / Nagad / Rocket (Send Money · Personal)</div>
-          <div class="num" id="payNum">01886262313</div>
-        </div>
-        <button class="copy-btn" type="button" id="copyBtn">নম্বর কপি করুন</button>
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2>শিক্ষার্থীদের সাধারণ কিছু প্রশ্নোত্তর</h2>
+        <p>ভর্তি হওয়ার আগে তোমার মনের সব প্রশ্নের দ্রুত উত্তর এখানেই</p>
       </div>
-
-      <div style="text-align:center;margin-top:22px;">
-        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Payment Section CTA" data-val="399">
-          <span>পেমেন্ট করেছি — এখন ফর্ম পূরণ করব →</span>
-        </a>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>আমার জন্য কোন প্যাকেজটি সবচেয়ে ভালো হবে?</summary>
+          <div class="ans">৮০%+ শিক্ষার্থী <strong>CU SMART SHEET &amp; EXAM (৳৩৯৯)</strong> বেছে নেয় — এতে ৩৫+ স্মার্ট শিট, ৫০টি এক্সাম ও ২০০৭–২৬ পূর্ণাঙ্গ প্রশ্নব্যাংক সবই আছে। বাজেট কম থাকলে <strong>৳১৯৯ (CU STRIKER)</strong> এবং লাইভ/রেকর্ডেড ক্লাসসহ চাইলে <strong>৳৮৯৯ (CU ALPHA)</strong> নিতে পারো।</div>
+        </details>
+        <details class="faq">
+          <summary>ব্যাচ তো শুরু হয়ে গেছে — এখন ভর্তি হলে আগের এক্সাম কি দিতে পারব?</summary>
+          <div class="ans">হ্যাঁ, অবশ্যই! এখন ভর্তি হলেও আগের সব এক্সাম, স্মার্ট শিট এবং ২০০৭–০৮ থেকে ২০২৫–২৬ সালের সব প্রশ্নব্যাংক অ্যাপে যেকোনো সময় নিজে নিজে যতবার খুশি দিতে পারবে।</div>
+        </details>
+        <details class="faq">
+          <summary>পেমেন্ট করার কতক্ষণ পর অ্যাপের অ্যাক্সেস পাব?</summary>
+          <div class="ans">গুগল ফর্ম সাবমিট করার পর পেমেন্ট যাচাই করেই খুব দ্রুত তোমার WhatsApp নম্বরে স্টুডেন্ট আইডি, পিন ও অ্যাপের লিংক পাঠিয়ে দেওয়া হবে, ইনশাআল্লাহ।</div>
+        </details>
+        <details class="faq">
+          <summary>ভর্তি হওয়ার আগে কি কোয়ালিটি যাচাই করতে পারব?</summary>
+          <div class="ans">অবশ্যই! উপরের <strong>“ফ্রি এক্সাম দিয়ে মান যাচাই করো”</strong> বাটনে ক্লিক করে এখনই সম্পূর্ণ ফ্রিতে ডেমো এক্সাম দিয়ে আমাদের সিস্টেম যাচাই করতে পারো।</div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- Community & Official Channels -->
-  <section id="community">
-    <div class="sec-head">
-      <div class="sec-kicker">FREE COMMUNITY &amp; OFFICIAL LINKS</div>
-      <h2>আমাদের ফ্রি কমিউনিটি ও অফিশিয়াল পেইজে যুক্ত হোন</h2>
-      <p>নিয়মিত ফ্রি এক্সাম লিংক, চবি B2 সাজেশন ও সব আপডেট সবার আগে পেতে যুক্ত থাকুন</p>
-    </div>
-
-    <div class="comm-grid">
-      <div class="comm-card channel">
-        <div>
-          <div class="comm-head">
-            <span class="comm-badge-ic" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.97 9.97 0 0 0 12.03 2Zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.68.52.25.61.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
-            </span>
-            <h3>ফ্রি এক্সাম WhatsApp চ্যানেল</h3>
-          </div>
-          <p>আমাদের সব ফ্রি মডেল টেস্ট, ডেমো এক্সামের লিংক ও জরুরি ভর্তি আপডেট নিয়মিত এই চ্যানেলে দেওয়া হয়।</p>
-        </div>
-        <a class="btn-wa-channel js-wa-channel" href="https://whatsapp.com/channel/0029VbDIiZ97tkjI0vxK9G0G" target="_blank" rel="noopener noreferrer">
-          <span>ফ্রি গ্রুপ/চ্যানেলে যুক্ত হোন →</span>
-        </a>
+  <section class="section" id="community">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">FREE COMMUNITY &amp; OFFICIAL LINKS</div>
+        <h2>আমাদের ফ্রি কমিউনিটি ও অফিশিয়াল পেইজে যুক্ত হোন</h2>
+        <p>নিয়মিত ফ্রি এক্সাম লিংক, চবি B2 সাজেশন ও সব আপডেট সবার আগে পেতে যুক্ত থাকুন</p>
       </div>
 
-      <div class="comm-card fb">
-        <div>
-          <div class="comm-head">
-            <span class="comm-badge-ic" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.77-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>
-            </span>
-            <h3>Gen Z Madrasah ফেসবুক পেইজ</h3>
+      <div class="comm-grid">
+        <div class="comm-card channel">
+          <div>
+            <div class="comm-head">
+              <span class="comm-badge-ic" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.25h.01c5.52 0 9.99-4.47 9.99-9.99A9.97 9.97 0 0 0 12.03 2Zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.68.52.25.61.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
+              </span>
+              <h3>ফ্রি এক্সাম WhatsApp চ্যানেল</h3>
+            </div>
+            <p>আমাদের সব ফ্রি মডেল টেস্ট, ডেমো এক্সামের লিংক ও জরুরি ভর্তি আপডেট নিয়মিত এই চ্যানেলে দেওয়া হয়।</p>
           </div>
-          <p>চবি B2 ও ইবি D ভর্তি গাইডলাইন, ভিডিও ক্লাস, শিক্ষার্থীদের রিভিউ ও সব ঘোষণা পেতে আমাদের পেইজ ফলো করুন।</p>
+          <a class="btn-wa-channel js-wa-channel" href="https://whatsapp.com/channel/0029VbDIiZ97tkjI0vxK9G0G" target="_blank" rel="noopener noreferrer">ফ্রি গ্রুপ/চ্যানেলে যুক্ত হোন →</a>
         </div>
-        <a class="btn-fb js-fb-page" href="https://www.facebook.com/GenZMadrasah/" target="_blank" rel="noopener noreferrer">
-          <span>ফেসবুক পেইজ ভিজিট করুন ↗</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- Direct WhatsApp Helpline -->
-    <div class="help-bar">
-      <h4>যেকোনো প্রশ্ন বা ভর্তি সহযোগিতায় সরাসরি WhatsApp করুন</h4>
-      <p>নিচের যেকোনো নম্বরে ক্লিক করলেই সরাসরি আমাদের অফিশিয়াল WhatsApp চ্যাটে চলে যাবে</p>
-      <div class="wa-btns">
-        <a class="wa-btn js-wa" href="https://wa.me/8801410800313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp: 01410800313</span>
-        </a>
-        <a class="wa-btn js-wa" href="https://wa.me/8801632299313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp: 01632299313</span>
-        </a>
+        <div class="comm-card fb">
+          <div>
+            <div class="comm-head">
+              <span class="comm-badge-ic" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.77-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94Z"/></svg>
+              </span>
+              <h3>Gen Z Madrasah ফেসবুক পেইজ</h3>
+            </div>
+            <p>চবি B2 ও ইবি D ভর্তি গাইডলাইন, ভিডিও ক্লাস, শিক্ষার্থীদের রিভিউ ও সব ঘোষণা পেতে আমাদের পেইজ ফলো করুন।</p>
+          </div>
+          <a class="btn-fb js-fb-page" href="https://www.facebook.com/GenZMadrasah/" target="_blank" rel="noopener noreferrer">ফেসবুক পেইজ ভিজিট করুন ↗</a>
+        </div>
+      </div>
+
+      <div class="help-bar">
+        <h4>যেকোনো প্রশ্ন বা ভর্তি সহযোগিতায় সরাসরি WhatsApp করুন</h4>
+        <p>নিচের যেকোনো নম্বরে ক্লিক করলেই সরাসরি আমাদের অফিশিয়াল WhatsApp চ্যাটে চলে যাবে</p>
+        <div class="wa-btns">
+          <a class="wa-btn js-wa" href="https://wa.me/8801410800313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">WhatsApp: 01410800313</a>
+          <a class="wa-btn js-wa" href="https://wa.me/8801632299313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">WhatsApp: 01632299313</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1065,43 +1187,52 @@ fbq('track', 'ViewContent', {
   © ২০২৬–২৭ <a href="https://www.facebook.com/GenZMadrasah/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#cbd5e1;font-weight:600;">Gen Z Madrasah</a> · Gen Z Theology — চট্টগ্রাম বিশ্ববিদ্যালয় B2 স্মার্ট অ্যাডমিশন প্রোগ্রাম
 </footer>
 
-<!-- Sticky Mobile Bottom CTA -->
+<!-- Sticky Mobile Bottom Bar -->
 <div class="sticky-cta">
   <div class="info">
     <strong>মাত্র ৳১৯৯ থেকে শুরু</strong>
     <span>চবি B2 স্মার্ট অ্যাডমিশন</span>
   </div>
-  <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Sticky Mobile CTA" data-val="399">
-    <span>ভর্তি ফর্ম →</span>
-  </a>
+  <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Sticky Mobile CTA" data-val="399">ভর্তি ফর্ম →</a>
 </div>
 
 <script>
   (function () {
     'use strict';
 
+    // Mobile Side Drawer Controls
+    var drawer = document.getElementById('mobileDrawer');
+    var bg = document.getElementById('drawerBg');
+    var openBtn = document.getElementById('openMenu');
+    var closeBtn = document.getElementById('closeMenu');
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      bg.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+    if (bg) bg.addEventListener('click', function () { setDrawer(false); });
+    document.querySelectorAll('.js-drawer-link').forEach(function (a) {
+      a.addEventListener('click', function () { setDrawer(false); });
+    });
+
     // Strict Copy & Selection Protection (allows ONLY the payment number copy button)
     var allowCopyOnce = false;
     document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     document.addEventListener('selectstart', function (e) { e.preventDefault(); });
     document.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    document.addEventListener('copy', function (e) {
-      if (!allowCopyOnce) e.preventDefault();
-    });
+    document.addEventListener('copy', function (e) { if (!allowCopyOnce) e.preventDefault(); });
     document.addEventListener('cut', function (e) { e.preventDefault(); });
     document.addEventListener('keydown', function (e) {
       var k = (e.key || '').toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's' || k === 'p')) {
-        e.preventDefault();
-      }
-      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) {
-        e.preventDefault();
-      }
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's' || k === 'p')) e.preventDefault();
+      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) e.preventDefault();
     });
 
     var FORM_URL = 'https://forms.gle/viEEaKzDWb1ugS4D9';
 
-    // Track Google Form clicks with Meta Pixel InitiateCheckout
+    // Meta Pixel Tracking
     document.querySelectorAll('.js-form-cta').forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
@@ -1109,29 +1240,17 @@ fbq('track', 'ViewContent', {
         var val = Number(el.getAttribute('data-val') || 399);
         try {
           if (typeof fbq === 'function') {
-            fbq('track', 'InitiateCheckout', {
-              content_name: pkg,
-              content_category: 'CU B2 Admission',
-              value: val,
-              currency: 'BDT'
-            });
+            fbq('track', 'InitiateCheckout', { content_name: pkg, content_category: 'CU B2 Admission', value: val, currency: 'BDT' });
           }
         } catch (_) {}
-        setTimeout(function () {
-          window.location.href = FORM_URL;
-        }, 160);
+        setTimeout(function () { window.location.href = FORM_URL; }, 160);
       });
     });
 
-    // Track Free Exam, WhatsApp Channel, Facebook Page & Helpline clicks
     function trackClick(selector, eventName, label) {
       document.querySelectorAll(selector).forEach(function (el) {
         el.addEventListener('click', function () {
-          try {
-            if (typeof fbq === 'function') {
-              fbq('track', eventName, { content_name: label });
-            }
-          } catch (_) {}
+          try { if (typeof fbq === 'function') fbq('track', eventName, { content_name: label }); } catch (_) {}
         });
       });
     }
@@ -1140,7 +1259,7 @@ fbq('track', 'ViewContent', {
     trackClick('.js-fb-page', 'ViewContent', 'Gen Z Madrasah Facebook Page');
     trackClick('.js-wa', 'Contact', 'WhatsApp Helpline');
 
-    // 1-click Copy ONLY for Payment Number (01886262313)
+    // 1-click Copy ONLY for Payment Number
     var copyBtn = document.getElementById('copyBtn');
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
@@ -1148,19 +1267,13 @@ fbq('track', 'ViewContent', {
         allowCopyOnce = true;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(num).then(done, fallback);
-        } else {
-          fallback();
-        }
+        } else { fallback(); }
         function fallback() {
           var ta = document.createElement('textarea');
-          ta.value = num;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
+          ta.value = num; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
           try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(ta);
-          done();
+          document.body.removeChild(ta); done();
         }
         function done() {
           allowCopyOnce = false;
