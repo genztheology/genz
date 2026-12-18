@@ -3,15 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1224">
+<meta name="theme-color" content="#050914">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'self'; form-action 'none';">
 <title>চবি B2 স্মার্ট অ্যাডমিশন প্রোগ্রাম (২০২৬-২৭) | Gen Z Theology</title>
 <meta name="description" content="চট্টগ্রাম বিশ্ববিদ্যালয় (CU) B2 ইউনিট (আরবি ও ইসলামিক স্টাডিজ) ২০২৬-২৭ ভর্তি প্রস্তুতি — Gen Z Madrasah। ৩৫+ স্মার্ট শিট, ৫০টি প্রিমিয়াম এক্সাম ও ২০০৭–২৫ পূর্ণাঙ্গ প্রশ্নব্যাংক।">
+<meta property="og:type" content="website">
 <meta property="og:title" content="চবি B2 স্মার্ট অ্যাডমিশন প্রোগ্রাম | Gen Z Theology">
 <meta property="og:description" content="মাত্র ৳১৯৯ থেকে শুরু! ৫০টি এক্সাম, ৩৫+ স্মার্ট শিট ও ২০০৭–২৫ চবি B2 প্রশ্নব্যাংক। মাত্র ১ মিনিটে ভর্তি নিশ্চিত করো।">
 <meta property="og:image" content="icon-512.png">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" as="image" href="icon-192.png">
+<link rel="preload" as="image" href="cu-campus.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -38,170 +43,245 @@ fbq('track', 'ViewContent', {
 
 <style>
   :root {
-    --bg: #070d1b;
-    --bg-elev: #0f172a;
-    --card: rgba(15, 23, 42, 0.86);
+    --bg: #050914;
+    --bg-2: #0a1226;
+    --surface: rgba(13, 21, 41, 0.78);
+    --surface-strong: rgba(15, 23, 42, 0.94);
     --border: rgba(148, 163, 184, 0.16);
+    --border-bright: rgba(251, 191, 36, 0.45);
     --fg: #f8fafc;
     --muted: #cbd5e1;
     --dim: #94a3b8;
-    --blue: #2563eb;
-    --gold: #fbbf24;
-    --gold-deep: #f59e0b;
-    --green: #22c55e;
-    --green-dark: #16a34a;
+    --gold-1: #fef08a;
+    --gold-2: #fbbf24;
+    --gold-3: #d97706;
+    --sapphire: #2563eb;
+    --emerald-1: #34d399;
+    --emerald-2: #10b981;
+    --emerald-3: #059669;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+
+  /* Global Copy & Drag Protection */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+    pointer-events: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 520px at 85% 24%, rgba(37, 99, 235, 0.14), transparent 65%),
+      radial-gradient(800px 460px at 10% 62%, rgba(251, 191, 36, 0.08), transparent 65%),
+      var(--bg);
     color: var(--fg);
     font-family: 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    line-height: 1.55;
-    padding-bottom: 84px;
+    line-height: 1.6;
+    padding-bottom: 92px;
+    overflow-x: hidden;
   }
   a { color: inherit; }
 
-  /* Hero with lightweight CU Shuttle Train backdrop */
+  .container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Cinematic Hero with CU Shuttle Train + Luxury Color Grading */
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 28px 16px 38px;
-    border-bottom: 1px solid var(--border);
+    padding: 22px 0 46px;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.16);
     background:
-      linear-gradient(180deg, rgba(7, 13, 27, 0.78) 0%, rgba(11, 24, 58, 0.88) 55%, #070d1b 100%),
-      url('cu-campus.jpg') center/cover no-repeat;
+      radial-gradient(90% 65% at 50% 0%, rgba(37, 99, 235, 0.34) 0%, transparent 65%),
+      linear-gradient(180deg, rgba(5, 9, 20, 0.72) 0%, rgba(7, 16, 40, 0.84) 50%, #050914 100%),
+      url('cu-campus.jpg') center 38%/cover no-repeat;
   }
-  .container {
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.55), transparent);
   }
+
+  /* Top Brand Bar */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 24px;
+    padding: 10px 14px;
+    margin-bottom: 28px;
+    border-radius: 18px;
+    background: rgba(7, 13, 27, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6);
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
   }
   .brand img.gz {
     width: 44px;
     height: 44px;
     border-radius: 13px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(251, 191, 36, 0.32);
   }
   .brand-text strong {
     display: block;
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
   }
   .brand-text span {
     display: block;
     font-size: 11.5px;
-    color: var(--muted);
+    color: var(--gold-1);
+    opacity: 0.88;
   }
   .cu-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 11px 5px 7px;
+    gap: 8px;
+    padding: 5px 12px 5px 6px;
     border-radius: 99px;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.55), rgba(15, 23, 42, 0.88));
+    border: 1px solid rgba(251, 191, 36, 0.34);
     font-size: 12px;
     font-weight: 700;
-    color: #e2e8f0;
-    backdrop-filter: blur(8px);
+    color: #fef3c7;
+    white-space: nowrap;
   }
   .cu-pill img {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
     background: #fff;
     border-radius: 50%;
     padding: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
+  /* Hero Content */
   .hero-body {
     text-align: center;
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
   }
   .live-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 14px;
+    gap: 9px;
+    padding: 6px 16px;
     border-radius: 99px;
-    background: rgba(251, 191, 36, 0.14);
-    border: 1px solid rgba(251, 191, 36, 0.42);
-    color: #fde68a;
-    font-size: 12.5px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(217, 119, 6, 0.14));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold-1);
+    font-size: 12.8px;
     font-weight: 700;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px -8px rgba(251, 191, 36, 0.35);
   }
   .dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: #4ade80;
-    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.22);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+    animation: pulse 2s infinite;
   }
   .hero h1 {
-    margin: 0 0 10px;
-    font-size: clamp(25px, 5vw, 40px);
+    margin: 0 0 12px;
+    font-size: clamp(27px, 5.2vw, 44px);
     font-weight: 800;
-    line-height: 1.24;
+    line-height: 1.22;
     letter-spacing: -0.015em;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
   }
   .hero h1 em {
     font-style: normal;
-    background: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b);
+    background: linear-gradient(95deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .hero .lead {
-    margin: 0 auto 22px;
-    max-width: 600px;
-    font-size: clamp(14.5px, 2.2vw, 16.5px);
-    color: var(--muted);
+    margin: 0 auto 26px;
+    max-width: 620px;
+    font-size: clamp(14.8px, 2.2vw, 17px);
+    color: #dbeafe;
   }
+  .hero .lead strong {
+    color: #ffffff;
+  }
+
+  /* Premium Buttons */
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 26px;
+    gap: 13px;
+    margin-bottom: 30px;
   }
   .btn-primary {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 52px;
-    padding: 0 26px;
+    gap: 9px;
+    min-height: 54px;
+    padding: 0 28px;
     border: 0;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-    color: #111827;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fde047 0%, #fbbf24 48%, #f59e0b 100%);
+    color: #0b1120;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 800;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 12px 28px -6px rgba(251, 191, 36, 0.55);
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow:
+      0 14px 32px -6px rgba(251, 191, 36, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 34px -6px rgba(251, 191, 36, 0.65); }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    animation: shine 3.8s infinite;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px -6px rgba(251, 191, 36, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
   .btn-primary:active { transform: scale(0.98); }
 
   .btn-ghost {
@@ -209,151 +289,217 @@ fbq('track', 'ViewContent', {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 52px;
+    min-height: 54px;
     padding: 0 22px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 15px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(147, 197, 253, 0.35);
     color: #f8fafc;
     font-family: inherit;
     font-size: 15px;
     font-weight: 700;
     text-decoration: none;
-    backdrop-filter: blur(8px);
-    transition: background 0.14s ease;
+    backdrop-filter: blur(10px);
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
   }
-  .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+  .btn-ghost:hover {
+    background: rgba(30, 58, 138, 0.42);
+    border-color: rgba(251, 191, 36, 0.5);
+    transform: translateY(-1px);
+  }
 
+  /* Glass Stats Strip */
   .stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    max-width: 760px;
+    gap: 11px;
+    max-width: 820px;
     margin: 0 auto;
   }
   .stat {
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 12px 10px;
-    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(7, 13, 27, 0.88));
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 16px;
+    padding: 14px 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
   }
   .stat strong {
     display: block;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
-    color: #fde68a;
+    background: linear-gradient(90deg, #fef08a, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .stat span {
-    font-size: 12.5px;
+    font-size: 12.6px;
     color: var(--muted);
   }
 
-  /* Sections */
+  /* Section Headings */
   section {
-    padding: 36px 16px 0;
+    padding: 44px 0 0;
   }
   .sec-head {
     text-align: center;
-    max-width: 640px;
-    margin: 0 auto 24px;
+    max-width: 680px;
+    margin: 0 auto 28px;
+  }
+  .sec-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    margin-bottom: 6px;
   }
   .sec-head h2 {
-    margin: 0 0 6px;
-    font-size: clamp(21px, 3.6vw, 28px);
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3.8vw, 31px);
     font-weight: 800;
+    line-height: 1.28;
   }
   .sec-head p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 14.8px;
     color: var(--dim);
   }
 
-  /* Packages Grid */
+  /* Why CU B2 Trust Strip */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .trust-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.55));
+    border: 1px solid var(--border);
+  }
+  .trust-icon {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(251, 191, 36, 0.18));
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .trust-card strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+    color: #fff;
+  }
+  .trust-card span {
+    font-size: 13.4px;
+    color: var(--muted);
+  }
+
+  /* Luxury Package Cards */
   .pkg-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
     align-items: stretch;
   }
   .pkg {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--card);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(7, 13, 27, 0.96));
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 22px 18px 20px;
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .pkg:hover {
+    transform: translateY(-3px);
+    border-color: rgba(147, 197, 253, 0.35);
   }
   .pkg.featured {
-    border: 2px solid rgba(251, 191, 36, 0.75);
-    background: linear-gradient(180deg, rgba(30, 58, 138, 0.28) 0%, rgba(15, 23, 42, 0.94) 45%);
-    box-shadow: 0 20px 50px -14px rgba(251, 191, 36, 0.25);
+    border: 2px solid rgba(251, 191, 36, 0.82);
+    background:
+      radial-gradient(120% 55% at 50% 0%, rgba(37, 99, 235, 0.28) 0%, transparent 65%),
+      linear-gradient(180deg, rgba(17, 29, 59, 0.96) 0%, rgba(7, 13, 27, 0.98) 100%);
+    box-shadow: 0 24px 60px -16px rgba(251, 191, 36, 0.28);
   }
   .pop-tag {
     position: absolute;
-    top: -12px;
-    left: 18px;
-    padding: 4px 12px;
+    top: -13px;
+    left: 20px;
+    padding: 5px 14px;
     border-radius: 99px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-    color: #111827;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #0b1120;
     font-size: 12px;
     font-weight: 800;
-    box-shadow: 0 6px 16px rgba(251, 191, 36, 0.4);
+    box-shadow: 0 8px 20px rgba(251, 191, 36, 0.45);
   }
   .pkg-code {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.8px;
+    font-weight: 800;
     color: #93c5fd;
-    letter-spacing: 0.03em;
-    margin-bottom: 4px;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
   }
   .pkg h3 {
-    margin: 0 0 8px;
-    font-size: 19px;
+    margin: 0 0 10px;
+    font-size: 20px;
     font-weight: 800;
   }
   .price-row {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 9px;
+    margin-bottom: 16px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   }
   .price {
-    font-size: 30px;
+    font-size: 33px;
     font-weight: 800;
-    color: #fde68a;
+    background: linear-gradient(90deg, #fef08a, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     line-height: 1;
   }
   .price-note {
-    font-size: 12.5px;
+    font-size: 12.8px;
     color: var(--dim);
   }
   .feat-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 18px;
+    margin: 0 0 20px;
     display: grid;
-    gap: 9px;
+    gap: 10px;
     flex: 1;
   }
   .feat-list li {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
+    gap: 10px;
     font-size: 13.8px;
     color: #e2e8f0;
   }
   .feat-list .ic {
-    flex: 0 0 18px;
-    height: 18px;
+    flex: 0 0 19px;
+    height: 19px;
     border-radius: 50%;
-    background: rgba(34, 197, 94, 0.18);
-    color: #4ade80;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -375,138 +521,153 @@ fbq('track', 'ViewContent', {
     justify-content: center;
     gap: 8px;
     width: 100%;
-    min-height: 48px;
-    border-radius: 13px;
-    font-size: 15px;
+    min-height: 50px;
+    border-radius: 14px;
+    font-size: 15.2px;
     font-weight: 800;
     text-decoration: none;
-    background: rgba(37, 99, 235, 0.22);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(29, 78, 216, 0.24));
     border: 1px solid rgba(96, 165, 250, 0.45);
     color: #eff6ff;
-    transition: background 0.14s ease, transform 0.12s ease;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   }
-  .pkg-cta:hover { background: rgba(37, 99, 235, 0.36); }
+  .pkg-cta:hover {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.55), rgba(29, 78, 216, 0.42));
+    transform: translateY(-1px);
+  }
   .pkg.featured .pkg-cta {
-    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    background: linear-gradient(135deg, #fde047, #fbbf24 50%, #f59e0b);
     border: 0;
-    color: #111827;
-    box-shadow: 0 10px 24px -6px rgba(251, 191, 36, 0.5);
+    color: #0b1120;
+    box-shadow: 0 12px 26px -6px rgba(251, 191, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
   /* 3-Step Payment Card */
   .pay-card {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 37, 84, 0.55));
-    border: 1px solid rgba(147, 197, 253, 0.22);
-    border-radius: 22px;
-    padding: 24px 18px;
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgba(37, 99, 235, 0.22), transparent 60%),
+      linear-gradient(145deg, rgba(13, 21, 41, 0.96), rgba(7, 13, 27, 0.96));
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    border-radius: 24px;
+    padding: 28px 20px;
+    box-shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.7);
   }
   .steps {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 13px;
+    margin-bottom: 20px;
   }
   .step {
     display: flex;
-    gap: 12px;
+    gap: 13px;
     align-items: flex-start;
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 13px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 15px;
   }
   .step-num {
-    flex: 0 0 28px;
-    height: 28px;
-    border-radius: 9px;
-    background: rgba(251, 191, 36, 0.18);
-    color: #fde68a;
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(217, 119, 6, 0.2));
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    color: var(--gold-1);
     font-weight: 800;
-    font-size: 14px;
+    font-size: 14.5px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .step strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .step span { font-size: 13.3px; color: var(--muted); }
+  .step strong { display: block; font-size: 15px; margin-bottom: 3px; color: #fff; }
+  .step span { font-size: 13.4px; color: var(--muted); }
 
   .pay-num-box {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    background: rgba(7, 13, 27, 0.72);
-    border: 1px dashed rgba(251, 191, 36, 0.5);
-    border-radius: 15px;
-    padding: 14px 16px;
+    gap: 14px;
+    background: rgba(5, 9, 20, 0.85);
+    border: 1px dashed rgba(251, 191, 36, 0.55);
+    border-radius: 17px;
+    padding: 16px 18px;
   }
   .pay-num-box .label {
-    font-size: 12.5px;
-    color: #fde68a;
+    font-size: 12.8px;
+    color: var(--gold-1);
     font-weight: 700;
+    margin-bottom: 2px;
   }
   .pay-num-box .num {
-    font-size: 21px;
+    font-size: 23px;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #fff;
+    letter-spacing: 0.05em;
+    color: #ffffff;
   }
   .copy-btn {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 10px;
-    background: rgba(251, 191, 36, 0.2);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: #fde68a;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.2));
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: var(--gold-1);
     font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease;
   }
+  .copy-btn:hover { background: rgba(251, 191, 36, 0.3); }
+  .copy-btn:active { transform: scale(0.97); }
   .copy-btn.copied {
-    background: rgba(34, 197, 94, 0.22);
-    border-color: rgba(74, 222, 128, 0.5);
-    color: #86efac;
+    background: rgba(16, 185, 129, 0.24);
+    border-color: rgba(52, 211, 153, 0.6);
+    color: #a7f3d0;
   }
 
   /* WhatsApp Support Box */
   .wa-box {
-    background: rgba(22, 163, 74, 0.1);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-    border-radius: 20px;
-    padding: 20px 18px;
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.16), rgba(15, 23, 42, 0.88));
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    border-radius: 22px;
+    padding: 24px 18px;
     text-align: center;
   }
-  .wa-box h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
-  .wa-box p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .wa-box h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .wa-box p { margin: 0 0 16px; font-size: 14.2px; color: var(--muted); }
   .wa-btns {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
   }
   .wa-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    color: #052e16;
-    font-size: 14.5px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    color: #022c22;
+    font-size: 14.8px;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.5);
+    box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.55);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .wa-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -6px rgba(16, 185, 129, 0.68);
   }
 
   footer {
     text-align: center;
-    padding: 28px 16px 12px;
-    font-size: 12.5px;
+    padding: 32px 16px 14px;
+    font-size: 12.6px;
     color: var(--dim);
   }
 
@@ -518,49 +679,63 @@ fbq('track', 'ViewContent', {
     bottom: 0;
     z-index: 50;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(7, 13, 27, 0.92);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
+    background: rgba(5, 9, 20, 0.94);
+    border-top: 1px solid rgba(251, 191, 36, 0.22);
+    backdrop-filter: blur(14px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
-  .sticky-cta .info strong { display: block; font-size: 14px; color: #fde68a; }
-  .sticky-cta .info span { font-size: 11.5px; color: var(--muted); }
+  .sticky-cta .info strong { display: block; font-size: 14.5px; color: var(--gold-1); }
+  .sticky-cta .info span { font-size: 11.8px; color: var(--muted); }
   .sticky-cta .btn-primary {
-    min-height: 44px;
+    min-height: 46px;
     padding: 0 18px;
     font-size: 14.5px;
     border-radius: 12px;
     white-space: nowrap;
   }
 
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+  @keyframes shine {
+    0%, 72% { left: -75%; }
+    100% { left: 135%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .btn-primary::after { animation: none; }
+  }
+
   /* Desktop Responsive Enhancements */
   @media (min-width: 768px) {
-    body { padding-bottom: 24px; }
-    .hero { padding: 34px 24px 52px; }
+    body { padding-bottom: 28px; }
+    .hero { padding: 28px 0 60px; }
     .stats { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .steps { grid-template-columns: repeat(3, 1fr); }
+    .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pkg-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .sticky-cta { display: none; }
   }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
 
 <header class="hero">
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <img class="gz" src="icon-192.png" alt="Gen Z Theology Logo" width="44" height="44">
+        <img class="gz" src="icon-192.png" alt="Gen Z Theology Logo" width="44" height="44" draggable="false">
         <div class="brand-text">
           <strong>Gen Z Theology</strong>
           <span>by Gen Z Madrasah</span>
         </div>
       </div>
       <div class="cu-pill">
-        <img src="cu-logo.png" alt="CU Logo" width="24" height="24">
+        <img src="cu-logo.png" alt="Chittagong University Crest" width="26" height="26" draggable="false">
         <span>চবি B2 · ২০২৬-২৭</span>
       </div>
     </div>
@@ -572,15 +747,15 @@ fbq('track', 'ViewContent', {
       </div>
       <h1>চবি <em>B2 ইউনিট</em> স্মার্ট অ্যাডমিশন প্রোগ্রাম</h1>
       <p class="lead">
-        মাদ্রাসা ও আলিম শিক্ষার্থীদের জন্য চট্টগ্রাম বিশ্ববিদ্যালয়ের <strong>আরবি ও ইসলামিক স্টাডিজ</strong> বিভাগে চান্স পাওয়ার সবচেয়ে স্মার্ট, গোছানো ও কার্যকর ভর্তি প্রস্তুতি।
+        মাদ্রাসা ও আলিম শিক্ষার্থীদের জন্য চট্টগ্রাম বিশ্ববিদ্যালয়ের <strong>আরবি ও ইসলামিক স্টাডিজ</strong> বিভাগে চান্স পাওয়ার সবচেয়ে স্মার্ট, গোছানো ও প্রিমিয়াম প্রস্তুতি।
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="Hero Primary CTA" data-val="399">
+        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Hero Primary CTA" data-val="399">
           <span>এখনই ভর্তি ফর্ম পূরণ করো</span>
           <span aria-hidden="true">→</span>
         </a>
-        <a class="btn-ghost js-free-exam" href="https://genz-theology-free-exam.pages.dev/" target="_blank" rel="noopener">
+        <a class="btn-ghost js-free-exam" href="https://genz-theology-free-exam.pages.dev/" target="_blank" rel="noopener noreferrer">
           <span>ফ্রি এক্সাম দিয়ে মান যাচাই করো ↗</span>
         </a>
       </div>
@@ -596,11 +771,39 @@ fbq('track', 'ViewContent', {
 </header>
 
 <main class="container">
+  <!-- Why Gen Z Theology -->
+  <section aria-label="কেন Gen Z Theology">
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon" aria-hidden="true">🎯</div>
+        <div>
+          <strong>চবি B2 এক্সক্লুসিভ সিলেবাস</strong>
+          <span>আরবি, ইসলামিক স্টাডিজ, বাংলা, ইংরেজি ও GK — প্রতিটি টপিক চবির আসল প্রশ্নধারা অনুযায়ী সাজানো।</span>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon" aria-hidden="true">⚡</div>
+        <div>
+          <strong>স্মার্ট অ্যাপ ও ভুল অনুশীলন</strong>
+          <span>পরীক্ষার সাথে সাথেই নেগেটিভ মার্কিংসহ রেজাল্ট, মেরিট র‍্যাংক ও ভুল প্রশ্নের আলাদা রিভিশন বক্স।</span>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon" aria-hidden="true">📱</div>
+        <div>
+          <strong>অফলাইনেও পড়াশোনা</strong>
+          <span>নিজস্ব Gen Z Theology অ্যাপে ইন্টারনেট ছাড়াই স্মার্ট শিট রিভিশন ও প্রগ্রেস অ্যানালাইসিস।</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Packages Section -->
   <section id="packages">
     <div class="sec-head">
+      <div class="sec-kicker">ADMISSION PACKAGES · 2026–27</div>
       <h2>তোমার পছন্দের চবি B2 প্যাকেজ বেছে নাও</h2>
-      <p>প্রতিটি প্যাকেজেই পাচ্ছো নিজস্ব Gen Z Theology স্মার্ট অ্যাপ, অটো মেরিট র‍্যাংক ও ভুল-প্রশ্ন রিভিশন সুবিধা</p>
+      <p>প্রতিটি প্যাকেজেই থাকছে নিজস্ব Gen Z Theology স্মার্ট অ্যাপ, মেরিট র‍্যাংক ও ভুল-প্রশ্ন রিভিশন সুবিধা</p>
     </div>
 
     <div class="pkg-grid">
@@ -621,7 +824,7 @@ fbq('track', 'ViewContent', {
           <li><span class="ic">✓</span><span>স্মার্ট অ্যাপে ভুল-প্রশ্ন রিভিশন বক্স, অগ্রগতি গ্রাফ ও ডার্ক/লাইট থিম</span></li>
           <li class="no"><span class="ic">–</span><span>লাইভ/রেকর্ডেড ক্লাস ও স্লাইড এতে থাকছে না</span></li>
         </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="CU SMART SHEET & EXAM" data-val="399">
+        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU SMART SHEET & EXAM" data-val="399">
           <span>৳৩৯৯ প্যাকেজে ভর্তি হও →</span>
         </a>
       </article>
@@ -641,7 +844,7 @@ fbq('track', 'ViewContent', {
           <li><span class="ic">✓</span><span>তাৎক্ষণিক রেজাল্ট, মেরিট র‍্যাংক, লিডারবোর্ড ও ভুল-প্রশ্ন অনুশীলন</span></li>
           <li class="no"><span class="ic">–</span><span>স্মার্ট শিট, ক্লাস ও স্লাইড থাকছে না</span></li>
         </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="CU STRIKER EXAM BATCH" data-val="199">
+        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU STRIKER EXAM BATCH" data-val="199">
           <span>৳১৯৯ প্যাকেজে ভর্তি হও →</span>
         </a>
       </article>
@@ -661,7 +864,7 @@ fbq('track', 'ViewContent', {
           <li><span class="ic">✓</span><span><strong>৫০টি প্রিমিয়াম এক্সাম মডিউল</strong> ও ২০০৭–২৫ পূর্ণাঙ্গ প্রশ্নব্যাংক</span></li>
           <li><span class="ic">✓</span><span>Gen Z Theology স্মার্ট অ্যাপের সব প্রিমিয়াম ফিচারের পূর্ণ অ্যাক্সেস</span></li>
         </ul>
-        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="CU ALPHA FULL BATCH" data-val="899">
+        <a class="pkg-cta js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="CU ALPHA FULL BATCH" data-val="899">
           <span>৳৮৯৯ ফুল ব্যাচে ভর্তি হও →</span>
         </a>
       </article>
@@ -671,7 +874,8 @@ fbq('track', 'ViewContent', {
   <!-- 3-Step Payment Guide -->
   <section id="how-to-enroll">
     <div class="pay-card">
-      <div class="sec-head" style="margin-bottom:18px;">
+      <div class="sec-head" style="margin-bottom:20px;">
+        <div class="sec-kicker">FAST ENROLLMENT</div>
         <h2>মাত্র ১ মিনিটে ভর্তি হওয়ার সহজ নিয়ম</h2>
         <p>পেমেন্ট যাচাইয়ের পর তোমার WhatsApp নম্বরে স্টুডেন্ট আইডি ও অ্যাপ অ্যাক্সেস পাঠানো হবে, ইনশাআল্লাহ</p>
       </div>
@@ -708,8 +912,8 @@ fbq('track', 'ViewContent', {
         <button class="copy-btn" type="button" id="copyBtn">নম্বর কপি করুন</button>
       </div>
 
-      <div style="text-align:center;margin-top:18px;">
-        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="Payment Section CTA" data-val="399">
+      <div style="text-align:center;margin-top:20px;">
+        <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Payment Section CTA" data-val="399">
           <span>পেমেন্ট করেছি — এখন ফর্ম পূরণ করব →</span>
         </a>
       </div>
@@ -722,10 +926,10 @@ fbq('track', 'ViewContent', {
       <h3>যেকোনো প্রশ্ন বা সহযোগিতায় সরাসরি WhatsApp করুন</h3>
       <p>নিচের যেকোনো বাটনে ক্লিক করলেই সরাসরি আমাদের অফিশিয়াল WhatsApp চ্যাটে চলে যাবে</p>
       <div class="wa-btns">
-        <a class="wa-btn js-wa" href="https://wa.me/8801410800313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+        <a class="wa-btn js-wa" href="https://wa.me/8801410800313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
           <span>WhatsApp: 01410800313</span>
         </a>
-        <a class="wa-btn js-wa" href="https://wa.me/8801632299313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+        <a class="wa-btn js-wa" href="https://wa.me/8801632299313?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20CU%20B2%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9A%E0%A7%87%20%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
           <span>WhatsApp: 01632299313</span>
         </a>
       </div>
@@ -743,13 +947,34 @@ fbq('track', 'ViewContent', {
     <strong>মাত্র ৳১৯৯ থেকে শুরু</strong>
     <span>চবি B2 স্মার্ট অ্যাডমিশন</span>
   </div>
-  <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" data-pkg="Sticky Mobile CTA" data-val="399">
+  <a class="btn-primary js-form-cta" href="https://forms.gle/viEEaKzDWb1ugS4D9" rel="noopener noreferrer" data-pkg="Sticky Mobile CTA" data-val="399">
     <span>ভর্তি ফর্ম →</span>
   </a>
 </div>
 
 <script>
   (function () {
+    'use strict';
+
+    // Content & Copy Protection (allows ONLY the payment number copy button)
+    var allowCopyOnce = false;
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    document.addEventListener('copy', function (e) {
+      if (!allowCopyOnce) e.preventDefault();
+    });
+    document.addEventListener('cut', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's' || k === 'p')) {
+        e.preventDefault();
+      }
+      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) {
+        e.preventDefault();
+      }
+    });
+
     var FORM_URL = 'https://forms.gle/viEEaKzDWb1ugS4D9';
 
     // Track Google Form clicks with Meta Pixel InitiateCheckout
@@ -796,11 +1021,12 @@ fbq('track', 'ViewContent', {
       });
     });
 
-    // 1-click Copy Payment Number
+    // 1-click Copy ONLY for Payment Number (01886262313)
     var copyBtn = document.getElementById('copyBtn');
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
         var num = '01886262313';
+        allowCopyOnce = true;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(num).then(done, fallback);
         } else {
@@ -818,6 +1044,7 @@ fbq('track', 'ViewContent', {
           done();
         }
         function done() {
+          allowCopyOnce = false;
           copyBtn.textContent = '✓ কপি হয়েছে (01886262313)';
           copyBtn.classList.add('copied');
           setTimeout(function () {
