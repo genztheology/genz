@@ -169,7 +169,7 @@ fbq('track', 'ViewContent', {
     flex-shrink: 0;
   }
   .cu-pill {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 6px;
     padding: 4px 10px 4px 5px;
@@ -181,6 +181,7 @@ fbq('track', 'ViewContent', {
     color: var(--gold-1);
     white-space: nowrap;
   }
+  @media (min-width: 440px) { .cu-pill { display: inline-flex; } }
   .cu-pill img {
     width: 22px;
     height: 22px;
@@ -304,6 +305,7 @@ fbq('track', 'ViewContent', {
     gap: 28px;
     align-items: center;
   }
+  .hero-grid > *, .trial-grid > *, .trust-grid > *, .pkg-grid > *, .contact-grid > * { min-width: 0; }
   .live-badge {
     display: inline-flex;
     align-items: center;
@@ -813,7 +815,7 @@ fbq('track', 'ViewContent', {
     font-size: 15.2px;
     font-weight: 700;
     text-decoration: none;
-    white-space: nowrap;
+    text-align: center;
     box-shadow: 0 12px 26px -6px rgba(16, 185, 129, 0.5);
     transition: transform 0.15s ease;
   }
@@ -1430,7 +1432,7 @@ fbq('track', 'ViewContent', {
             fbq('track', 'InitiateCheckout', { content_name: pkg, content_category: 'CU B2 Admission', value: val, currency: 'BDT' });
           }
         } catch (_) {}
-        setTimeout(function () { window.location.href = FORM_URL; }, 160);
+        setTimeout(() => { window.location.href = FORM_URL; }, 160);
       });
     });
 
