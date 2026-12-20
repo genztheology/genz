@@ -523,32 +523,51 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   .y { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; background: #dcfce7; color: #15803d; font-weight: 800; font-size: 12px; }
   .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; background: #fee2e2; color: #dc2626; font-weight: 800; font-size: 12px; }
 
-  /* Official Flyers Gallery + Lightbox */
+  /* Official Flyers Gallery + Lightbox + 1-Click Download */
   .flyer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .flyer-card {
     background: #ffffff;
     border: 1.5px solid var(--line);
-    border-radius: 18px;
-    padding: 8px;
-    cursor: pointer;
+    border-radius: 20px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
     box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.12);
   }
-  .flyer-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.2); }
-  .flyer-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; }
-  .flyer-cap { padding: 8px 6px 2px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: center; }
+  .flyer-card:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.2); }
+  .flyer-thumb { cursor: pointer; position: relative; border-radius: 13px; overflow: hidden; }
+  .flyer-thumb img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 13px; }
+  .flyer-zoom-tag {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(15, 23, 42, 0.78); color: #ffffff;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .flyer-cap { padding: 2px 4px 0; font-size: 13.5px; font-weight: 700; color: var(--ink); text-align: center; }
+  .flyer-dl {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 38px; padding: 0 12px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fde68a; font-size: 12.8px; font-weight: 700;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .flyer-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
   .lightbox {
     position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.9);
     backdrop-filter: blur(8px);
     display: flex; align-items: center; justify-content: center;
     padding: 18px;
     opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
   }
   .lightbox.open { opacity: 1; pointer-events: auto; }
-  .lb-inner { position: relative; max-width: 720px; width: 100%; }
-  .lb-inner img { width: 100%; border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  .lb-inner { position: relative; max-width: 680px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .lb-inner img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
   .lb-close {
     position: absolute; top: -14px; right: -10px;
     width: 38px; height: 38px; border-radius: 50%;
@@ -556,6 +575,15 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
     font-size: 18px; font-weight: 800; cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   }
+  .lb-dl { min-height: 44px; padding: 0 24px; }
+
+  .pay-qr {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    background: #ffffff; border: 1.8px solid #f59e0b; border-radius: 16px;
+    padding: 8px; box-shadow: 0 8px 20px -10px rgba(180, 83, 9, 0.22);
+  }
+  .pay-qr img { width: 96px; height: 96px; border-radius: 8px; }
+  .pay-qr span { font-size: 11px; font-weight: 700; color: var(--navy); }
 
   /* Free Trial Cards */
   .trial-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -1076,25 +1104,45 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   <section id="flyers">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">অফিশিয়াল ফ্লায়ার</span>
-        <h2>সব প্যাকেজ এক নজরে (ট্যাপ করে বড় করে দেখো)</h2>
+        <span class="sec-kicker">অফিশিয়াল ফ্লায়ার · HD ডাউনলোড</span>
+        <h2>সব প্যাকেজ এক নজরে দেখো ও ডাউনলোড করো</h2>
+        <p>যেকোনো পোস্টার ট্যাপ করে বড় করে দেখো অথবা এক ক্লিকেই ফোনে সেভ করে রাখো।</p>
       </div>
       <div class="flyer-grid">
-        <div class="flyer-card js-flyer" data-src="assets/poster-combo.webp" data-alt="Master Mind Combo Flyer">
-          <img src="assets/poster-combo.webp" alt="Master Mind Combo" loading="lazy" decoding="async">
+        <div class="flyer-card">
+          <div class="flyer-thumb js-flyer" data-src="assets/poster-combo.webp" data-dl="assets/downloads/GenZ-Master-Mind-Combo-2026-27.jpg" data-name="GenZ-Master-Mind-Combo-2026-27.jpg" data-alt="Master Mind Combo Flyer">
+            <img src="assets/poster-combo.webp" alt="Master Mind Combo" loading="lazy" decoding="async">
+            <span class="flyer-zoom-tag">বড় করে দেখো</span>
+          </div>
           <div class="flyer-cap">মাস্টার মাইন্ড কম্বো</div>
+          <a href="assets/downloads/GenZ-Master-Mind-Combo-2026-27.jpg" download="GenZ-Master-Mind-Combo-2026-27.jpg" class="flyer-dl js-dl" data-pkg="Master Mind Combo Flyer">↓ HD ডাউনলোড</a>
         </div>
-        <div class="flyer-card js-flyer" data-src="assets/poster-cu.webp" data-alt="CU B2 Specialist Flyer">
-          <img src="assets/poster-cu.webp" alt="CU B2 Specialist" loading="lazy" decoding="async">
+
+        <div class="flyer-card">
+          <div class="flyer-thumb js-flyer" data-src="assets/poster-cu.webp" data-dl="assets/downloads/GenZ-CU-B2-Specialist-2026-27.jpg" data-name="GenZ-CU-B2-Specialist-2026-27.jpg" data-alt="CU B2 Specialist Flyer">
+            <img src="assets/poster-cu.webp" alt="CU B2 Specialist" loading="lazy" decoding="async">
+            <span class="flyer-zoom-tag">বড় করে দেখো</span>
+          </div>
           <div class="flyer-cap">চবি B2 স্পেশালিস্ট</div>
+          <a href="assets/downloads/GenZ-CU-B2-Specialist-2026-27.jpg" download="GenZ-CU-B2-Specialist-2026-27.jpg" class="flyer-dl js-dl" data-pkg="CU B2 Specialist Flyer">↓ HD ডাউনলোড</a>
         </div>
-        <div class="flyer-card js-flyer" data-src="assets/poster-iu.webp" data-alt="IU D Specialist Flyer">
-          <img src="assets/poster-iu.webp" alt="IU D Specialist" loading="lazy" decoding="async">
+
+        <div class="flyer-card">
+          <div class="flyer-thumb js-flyer" data-src="assets/poster-iu.webp" data-dl="assets/downloads/GenZ-IU-D-Specialist-2026-27.jpg" data-name="GenZ-IU-D-Specialist-2026-27.jpg" data-alt="IU D Specialist Flyer">
+            <img src="assets/poster-iu.webp" alt="IU D Specialist" loading="lazy" decoding="async">
+            <span class="flyer-zoom-tag">বড় করে দেখো</span>
+          </div>
           <div class="flyer-cap">ইবি D স্পেশালিস্ট</div>
+          <a href="assets/downloads/GenZ-IU-D-Specialist-2026-27.jpg" download="GenZ-IU-D-Specialist-2026-27.jpg" class="flyer-dl js-dl" data-pkg="IU D Specialist Flyer">↓ HD ডাউনলোড</a>
         </div>
-        <div class="flyer-card js-flyer" data-src="assets/poster-compare.webp" data-alt="Compare All Packages Flyer">
-          <img src="assets/poster-compare.webp" alt="Compare All Packages" loading="lazy" decoding="async">
+
+        <div class="flyer-card">
+          <div class="flyer-thumb js-flyer" data-src="assets/poster-compare.webp" data-dl="assets/downloads/GenZ-All-Packages-Compare-2026-27.jpg" data-name="GenZ-All-Packages-Compare-2026-27.jpg" data-alt="Compare All Packages Flyer">
+            <img src="assets/poster-compare.webp" alt="Compare All Packages" loading="lazy" decoding="async">
+            <span class="flyer-zoom-tag">বড় করে দেখো</span>
+          </div>
           <div class="flyer-cap">সব প্যাকেজের তুলনা</div>
+          <a href="assets/downloads/GenZ-All-Packages-Compare-2026-27.jpg" download="GenZ-All-Packages-Compare-2026-27.jpg" class="flyer-dl js-dl" data-pkg="Compare Packages Flyer">↓ HD ডাউনলোড</a>
         </div>
       </div>
     </div>
@@ -1104,6 +1152,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
     <div class="lb-inner">
       <button type="button" class="lb-close" id="lbClose" aria-label="বন্ধ করো">✕</button>
       <img id="lbImg" src="" alt="">
+      <a id="lbDl" href="#" download class="btn btn-gold lb-dl">↓ HD পোস্টার ডাউনলোড করো</a>
     </div>
   </div>
 
@@ -1170,9 +1219,13 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
           <div style="font-size:13.5px;font-weight:700;color:#475569;">পার্সোনাল নম্বর (Send Money)</div>
           <div class="pay-num" id="payNum">01886262313</div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
           <button type="button" class="btn btn-outline copy-btn" id="copyBtn">নম্বর কপি করো</button>
           <a href="https://forms.gle/viEEaKzDWb1ugS4D9" class="btn btn-gold js-form-cta" data-pkg="Payment Box Admission" data-val="590" rel="noopener noreferrer">ভর্তি ফর্ম পূরণ করো →</a>
+          <div class="pay-qr">
+            <img src="assets/qr-code.webp" alt="Admission Page QR Code" loading="lazy" decoding="async">
+            <span>স্ক্যান ও শেয়ার করো</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1383,18 +1436,28 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
 
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
+  const lbDl = document.getElementById('lbDl');
   const lbClose = document.getElementById('lbClose');
   const closeLb = () => { if (lb) lb.classList.remove('open'); };
-  document.querySelectorAll('.js-flyer').forEach((card) => {
-    card.addEventListener('click', () => {
+  document.querySelectorAll('.js-flyer').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
       if (!lb || !lbImg) return;
-      lbImg.src = card.getAttribute('data-src') || '';
-      lbImg.alt = card.getAttribute('data-alt') || '';
+      lbImg.src = thumb.getAttribute('data-src') || '';
+      lbImg.alt = thumb.getAttribute('data-alt') || '';
+      if (lbDl) {
+        lbDl.href = thumb.getAttribute('data-dl') || '#';
+        lbDl.setAttribute('download', thumb.getAttribute('data-name') || 'GenZ-Poster.jpg');
+      }
       lb.classList.add('open');
     });
   });
   if (lbClose) lbClose.addEventListener('click', closeLb);
   if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.querySelectorAll('.js-dl').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      try { if (typeof fbq === 'function') fbq('track', 'ViewContent', { content_name: btn.getAttribute('data-pkg') || 'Flyer Download' }); } catch (_) {}
+    });
+  });
 })();
 </script>
 </body>
