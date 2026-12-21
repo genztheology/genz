@@ -262,18 +262,19 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   .h-stat strong { display: block; font-size: 20px; color: var(--navy); line-height: 1.1; }
   .h-stat span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
-  /* 4-Phone Showcase */
+  /* 4-Phone Showcase (Mobile-First Responsive) */
   .phones-card {
     background: linear-gradient(145deg, #ffffff 0%, #eff6ff 55%, #fffbeb 100%);
     border: 1.5px solid #dbeafe;
     border-radius: 26px;
-    padding: 22px 16px 18px;
+    padding: 20px 12px 16px;
     text-align: center;
     box-shadow: 0 18px 40px -16px rgba(30, 58, 138, 0.18);
+    overflow: hidden;
   }
   .phones-stage {
     position: relative;
-    height: 215px;
+    height: 184px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -281,19 +282,29 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   }
   .m-phone {
     position: absolute;
-    width: 104px;
-    height: 184px;
-    border-radius: 18px;
+    width: 84px;
+    height: 152px;
+    border-radius: 15px;
     background: #0f172a;
-    padding: 4px;
-    box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.35);
+    padding: 3.5px;
+    box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.34);
   }
-  .m-scr { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #111827; }
+  .m-scr { width: 100%; height: 100%; border-radius: 11.5px; overflow: hidden; background: #111827; }
   .m-scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .m-phone.p1 { transform: translate(-112px, 10px) rotate(-10deg); z-index: 1; }
-  .m-phone.p2 { transform: translate(-38px, -4px) rotate(-3deg) scale(1.05); z-index: 3; }
-  .m-phone.p3 { transform: translate(38px, -2px) rotate(4deg) scale(1.03); z-index: 2; }
-  .m-phone.p4 { transform: translate(112px, 10px) rotate(10deg); z-index: 1; }
+  .m-phone.p1 { transform: translate(-84px, 9px) rotate(-10deg); z-index: 1; }
+  .m-phone.p2 { transform: translate(-29px, -4px) rotate(-3deg) scale(1.05); z-index: 3; }
+  .m-phone.p3 { transform: translate(29px, -2px) rotate(4deg) scale(1.03); z-index: 2; }
+  .m-phone.p4 { transform: translate(84px, 9px) rotate(10deg); z-index: 1; }
+  @media (min-width: 640px) {
+    .phones-card { padding: 22px 16px 18px; }
+    .phones-stage { height: 215px; }
+    .m-phone { width: 104px; height: 184px; border-radius: 18px; padding: 4px; }
+    .m-scr { border-radius: 14px; }
+    .m-phone.p1 { transform: translate(-112px, 10px) rotate(-10deg); }
+    .m-phone.p2 { transform: translate(-38px, -4px) rotate(-3deg) scale(1.05); }
+    .m-phone.p3 { transform: translate(38px, -2px) rotate(4deg) scale(1.03); }
+    .m-phone.p4 { transform: translate(112px, 10px) rotate(10deg); }
+  }
   .phones-cap { font-size: 13px; font-weight: 700; color: var(--navy); }
   .phones-cap span { color: var(--gold-dark); }
 
@@ -345,9 +356,9 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
 
   .cat-block {
     scroll-margin-top: 84px;
-    margin-bottom: 42px;
-    padding: 24px 20px;
-    border-radius: 26px;
+    margin-bottom: 36px;
+    padding: 18px 14px;
+    border-radius: 24px;
     border: 1.6px solid var(--line);
     background: #ffffff;
     box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.12);
@@ -359,25 +370,37 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
 
   .cat-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
     padding-bottom: 14px;
     border-bottom: 1.5px dashed rgba(100, 116, 139, 0.22);
   }
-  .cat-title-wrap { display: flex; align-items: center; gap: 12px; }
-  .cat-logos { display: inline-flex; align-items: center; gap: 6px; }
-  .cat-logos img {
-    width: 40px; height: 40px; object-fit: contain;
-    background: #ffffff; border-radius: 11px; padding: 3px;
-    border: 1px solid var(--line); box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+  .cat-title-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
   }
-  .cat-title-wrap h3 { font-size: clamp(20px, 3vw, 26px); color: var(--ink); line-height: 1.15; }
-  .cat-title-wrap p { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .cat-logos { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .cat-logos img {
+    width: 38px; height: 38px; object-fit: contain;
+    background: #ffffff; border-radius: 10px; padding: 3px;
+    border: 1px solid var(--line); box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+    flex-shrink: 0;
+  }
+  .cat-title-wrap h3 { font-size: clamp(19px, 4.6vw, 26px); color: var(--ink); line-height: 1.22; }
+  .cat-title-wrap p { margin: 3px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
   .cat-badge {
-    padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  @media (min-width: 640px) {
+    .cat-block { padding: 24px 22px; margin-bottom: 42px; border-radius: 26px; }
+    .cat-head { flex-direction: row; align-items: center; justify-content: space-between; }
+    .cat-title-wrap { flex-direction: row; align-items: center; gap: 14px; width: auto; }
+    .cat-logos img { width: 42px; height: 42px; }
   }
   .cb-combo .cat-badge { background: #172554; color: #fde68a; }
   .cb-cu .cat-badge { background: #1d4ed8; color: #ffffff; }
@@ -481,7 +504,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 11.5px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
   }
-  .pkg .btn { width: 100%; }
+  .pkg .btn { width: 100%; padding: 0 14px; font-size: 13.8px; white-space: nowrap; }
 
   /* Unit Highlight Strip inside tabs */
   .unit-meta {
