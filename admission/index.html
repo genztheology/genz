@@ -314,53 +314,76 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   .sec-head h2 { font-size: clamp(24px, 4vw, 34px); color: var(--ink); margin-bottom: 8px; }
   .sec-head p { margin: 0; font-size: 15px; color: var(--muted); }
 
-  /* Package Tabs */
-  .tabs-bar {
+  /* Quick Jump Bar & Open Category Blocks (Zero Hidden Packages) */
+  .jump-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 26px;
+    gap: 9px;
+    margin-bottom: 28px;
   }
-  .tab-btn {
+  .jump-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    border-radius: 16px;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 999px;
     background: #ffffff;
-    border: 1.8px solid var(--line);
+    border: 1.6px solid var(--line);
     font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-    font-size: 15.5px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: var(--ink-2);
-    cursor: pointer;
-    transition: all 0.18s ease;
-    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+    color: var(--ink);
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.1);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .tab-btn:hover { transform: translateY(-1px); }
-  .tab-btn.active[data-tab="combo"] {
-    background: linear-gradient(135deg, #172554, #1e3a8a);
-    color: #fde68a;
-    border-color: #d97706;
-    box-shadow: 0 12px 24px -8px rgba(23, 37, 84, 0.45);
-  }
-  .tab-btn.active[data-tab="cu"] {
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
-    color: #ffffff;
-    border-color: #1d4ed8;
-    box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.45);
-  }
-  .tab-btn.active[data-tab="iu"] {
-    background: linear-gradient(135deg, #065f46, #059669);
-    color: #ffffff;
-    border-color: #059669;
-    box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.45);
-  }
+  .jump-pill:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.18); }
+  .jump-pill.jp-combo { background: linear-gradient(135deg, #172554, #1e3a8a); color: #fde68a; border-color: #d97706; }
+  .jump-pill.jp-cu { background: #eff6ff; color: #1e3a8a; border-color: #93c5fd; }
+  .jump-pill.jp-iu { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+  .jump-pill.jp-cmp { background: #f5f3ff; color: #4c1d95; border-color: #c4b5fd; }
 
-  .tab-panel { display: none; animation: fadeIn 0.24s ease; }
-  .tab-panel.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .cat-block {
+    scroll-margin-top: 84px;
+    margin-bottom: 42px;
+    padding: 24px 20px;
+    border-radius: 26px;
+    border: 1.6px solid var(--line);
+    background: #ffffff;
+    box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.12);
+  }
+  .cat-block:last-child { margin-bottom: 0; }
+  .cat-block.cb-combo { background: linear-gradient(180deg, #fffdf7 0%, #ffffff 40%, #fbf7ee 100%); border-color: #e8cf9b; }
+  .cat-block.cb-cu { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%, #f0f6ff 100%); border-color: #bfdbfe; }
+  .cat-block.cb-iu { background: linear-gradient(180deg, #f6fdf9 0%, #ffffff 45%, #ecf9f2 100%); border-color: #a7f3d0; }
+
+  .cat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed rgba(100, 116, 139, 0.22);
+  }
+  .cat-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .cat-logos { display: inline-flex; align-items: center; gap: 6px; }
+  .cat-logos img {
+    width: 40px; height: 40px; object-fit: contain;
+    background: #ffffff; border-radius: 11px; padding: 3px;
+    border: 1px solid var(--line); box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+  }
+  .cat-title-wrap h3 { font-size: clamp(20px, 3vw, 26px); color: var(--ink); line-height: 1.15; }
+  .cat-title-wrap p { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .cat-badge {
+    padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+  .cb-combo .cat-badge { background: #172554; color: #fde68a; }
+  .cb-cu .cat-badge { background: #1d4ed8; color: #ffffff; }
+  .cb-iu .cat-badge { background: #047857; color: #ffffff; }
+
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: 560px; }
 
   /* Package Cards */
   .pkg-grid {
@@ -827,23 +850,37 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
     </div>
   </header>
 
-  <!-- Packages Section with 3 Interactive Tabs -->
+  <!-- Packages Section: All 3 Categories Openly Visible + Instant Quick-Jump Bar -->
   <section id="packages">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-kicker">সেশন ২০২৬–২৭ · ৯টি প্যাকেজ</span>
+        <span class="sec-kicker">সেশন ২০২৬–২৭ · সব ৯টি প্যাকেজ একসাথে</span>
         <h2>তোমার লক্ষ্য অনুযায়ী সেরা প্যাকেজ বেছে নাও</h2>
-        <p>দুই বিশ্ববিদ্যালয় একসাথে নিলে কম্বোতে পাচ্ছো বড় সাশ্রয় — অথবা আলাদা চবি B2 কিংবা ইবি D স্পেশালিস্ট প্যাকেজ নাও।</p>
+        <p>কোনো লুকানো ট্যাব নেই — নিচে ৩টি ক্যাটাগরির সব ৯টি প্যাকেজই খোলা আছে। চাইলে যেকোনো বাটনে ক্লিক করে সরাসরি সেই অংশে চলে যাও:</p>
       </div>
 
-      <div class="tabs-bar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="combo" role="tab" aria-selected="true">★ মাস্টার মাইন্ড কম্বো (চবি + ইবি)</button>
-        <button type="button" class="tab-btn" data-tab="cu" role="tab" aria-selected="false">চবি B2 স্পেশালিস্ট</button>
-        <button type="button" class="tab-btn" data-tab="iu" role="tab" aria-selected="false">ইবি D স্পেশালিস্ট</button>
+      <div class="jump-bar">
+        <a href="#combo" class="jump-pill jp-combo">★ ১. মাস্টার মাইন্ড কম্বো (চবি + ইবি) ↓</a>
+        <a href="#cu" class="jump-pill jp-cu">২. চবি B2 স্পেশালিস্ট ↓</a>
+        <a href="#iu" class="jump-pill jp-iu">৩. ইবি D স্পেশালিস্ট ↓</a>
+        <a href="#compare" class="jump-pill jp-cmp">সব প্যাকেজের তুলনা ↓</a>
       </div>
 
-      <!-- TAB 1: MASTER MIND COMBO -->
-      <div class="tab-panel active" id="panel-combo">
+      <!-- BLOCK 1: MASTER MIND COMBO -->
+      <div class="cat-block cb-combo" id="combo">
+        <div class="cat-head">
+          <div class="cat-title-wrap">
+            <div class="cat-logos">
+              <img src="assets/cu-logo.webp" alt="CU" width="40" height="40" loading="lazy" decoding="async">
+              <img src="assets/iu-logo.webp" alt="IU" width="40" height="40" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3>১. মাস্টার মাইন্ড কম্বো (চবি B2 + ইবি D)</h3>
+              <p>একসাথে দুই বিশ্ববিদ্যালয়ের প্রস্তুতি — আলাদা নেওয়ার চেয়ে বড় সাশ্রয়</p>
+            </div>
+          </div>
+          <span class="cat-badge">★ সর্বোচ্চ ৳৪০৮ অতিরিক্ত সাশ্রয়</span>
+        </div>
         <div class="pkg-grid">
           <div class="pkg">
             <div>
@@ -915,8 +952,20 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
         </div>
       </div>
 
-      <!-- TAB 2: CU B2 SPECIALIST -->
-      <div class="tab-panel" id="panel-cu">
+      <!-- BLOCK 2: CU B2 SPECIALIST -->
+      <div class="cat-block cb-cu" id="cu">
+        <div class="cat-head">
+          <div class="cat-title-wrap">
+            <div class="cat-logos">
+              <img src="assets/cu-logo.webp" alt="CU" width="40" height="40" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3>২. চট্টগ্রাম বিশ্ববিদ্যালয় (CU B2) স্পেশালিস্ট</h3>
+              <p>শুধুমাত্র চবি B2 ইউনিট (আরবি ও ইসলামিক স্টাডিজ) পূর্ণাঙ্গ প্রস্তুতি</p>
+            </div>
+          </div>
+          <span class="cat-badge">১০০ মার্কস গ্র্যান্ড মডেল টেস্ট</span>
+        </div>
         <div class="pkg-grid">
           <div class="pkg">
             <div>
@@ -983,8 +1032,20 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
         </div>
       </div>
 
-      <!-- TAB 3: IU D SPECIALIST -->
-      <div class="tab-panel" id="panel-iu">
+      <!-- BLOCK 3: IU D SPECIALIST -->
+      <div class="cat-block cb-iu" id="iu">
+        <div class="cat-head">
+          <div class="cat-title-wrap">
+            <div class="cat-logos">
+              <img src="assets/iu-logo.webp" alt="IU" width="40" height="40" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3>৩. ইসলামী বিশ্ববিদ্যালয় (IU D) স্পেশালিস্ট</h3>
+              <p>শুধুমাত্র ইবি D ইউনিট (থিওলজি অ্যান্ড ইসলামিক স্টাডিজ অনুষদ) পূর্ণাঙ্গ প্রস্তুতি</p>
+            </div>
+          </div>
+          <span class="cat-badge">৮০ মার্কস গ্র্যান্ড মডেল টেস্ট</span>
+        </div>
         <div class="pkg-grid">
           <div class="pkg featured-green">
             <div>
@@ -1054,7 +1115,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </section>
 
   <!-- Full Comparison Matrix -->
-  <section class="sec-alt" id="compare">
+  <section class="sec-alt cv-auto" id="compare">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">এক নজরে পার্থক্য</span>
@@ -1101,7 +1162,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </section>
 
   <!-- Official Flyers Gallery -->
-  <section id="flyers">
+  <section class="cv-auto" id="flyers">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">অফিশিয়াল ফ্লায়ার · HD ডাউনলোড</span>
@@ -1157,7 +1218,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </div>
 
   <!-- Free Trial -->
-  <section id="trial">
+  <section class="cv-auto" id="trial">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">১০০% ফ্রি ট্রায়াল</span>
@@ -1184,7 +1245,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </section>
 
   <!-- 3-Step Admission & Payment -->
-  <section class="sec-alt" id="admission">
+  <section class="sec-alt cv-auto" id="admission">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">সহজ ভর্তি প্রক্রিয়া</span>
@@ -1232,7 +1293,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section class="cv-auto" id="faq">
     <div class="container">
       <div class="sec-head">
         <span class="sec-kicker">সাধারণ প্রশ্নোত্তর</span>
@@ -1260,7 +1321,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   </section>
 
   <!-- Community & Contact -->
-  <section class="sec-alt" id="contact">
+  <section class="sec-alt cv-auto" id="contact">
     <div class="container">
       <div class="wa-spot">
         <div>
@@ -1338,29 +1399,11 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
   if (bg) bg.addEventListener('click', () => setDrawer(false));
   document.querySelectorAll('.js-dlink').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
-  const tabs = document.querySelectorAll('.tab-btn');
-  const panels = {
-    combo: document.getElementById('panel-combo'),
-    cu: document.getElementById('panel-cu'),
-    iu: document.getElementById('panel-iu')
-  };
-  const activateTab = (key) => {
-    if (!panels[key]) return;
-    tabs.forEach((b) => {
-      const isAct = b.getAttribute('data-tab') === key;
-      b.classList.toggle('active', isAct);
-      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-    Object.keys(panels).forEach((k) => {
-      if (panels[k]) panels[k].classList.toggle('active', k === key);
-    });
-  };
-  tabs.forEach((b) => b.addEventListener('click', () => activateTab(b.getAttribute('data-tab'))));
-
   try {
     const params = new URLSearchParams(window.location.search);
-    const qTab = (params.get('tab') || window.location.hash.replace('#', '')).toLowerCase();
-    if (qTab === 'cu' || qTab === 'iu' || qTab === 'combo') activateTab(qTab);
+    const qTab = (params.get('tab') || '').toLowerCase();
+    const targetSec = (qTab === 'cu' || qTab === 'iu' || qTab === 'combo') ? document.getElementById(qTab) : null;
+    if (targetSec) setTimeout(() => targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
   } catch (_) {}
 
   let allowCopyOnce = false;
