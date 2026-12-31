@@ -84,10 +84,10 @@
     var APP = String(window.GZ_APP_URL || '');
     var $ = function(id) { return document.getElementById(id); };
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(APP)) { $('splash').innerHTML = '<div>⚠️ কনফিগারেশনে সমস্যা — অ্যাডমিনকে জানান</div>'; return; }
-    /* v5.19 — নির্ভরযোগ্য অ্যান্ড্রয়েড ব্যাক গার্ড + এক্সিট কনফার্মেশন */
-    var exiting = false, guardArmed = false, portalWin = null, portalOrigin = '', backWait = null, frameMounted = false;
+    /* v5.38.9 — নির্ভরযোগ্য অ্যান্ড্রয়েড ব্যাক গার্ড + এক্সিট কনফার্মেশন (রিজিউম-নিরাপদ) */
+    var exiting = false, guardArmed = false, portalWin = null, portalOrigin = '', backWait = null, exitResetTm = null, frameMounted = false;
     function armGuard() {
-      if (exiting) return;
+      if (exiting || $('gzExitDlg').classList.contains('on')) return;
       try {
         if (!history.state || !history.state.gzTopGuard) history.pushState({ gzTopGuard: 1 }, '');
         guardArmed = true;
@@ -95,27 +95,44 @@
     }
     armGuard();
     ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(ev) {
-      window.addEventListener(ev, function() { if (!guardArmed) armGuard(); }, { passive: true });
+      window.addEventListener(ev, function() { if (!guardArmed && !exiting && !$('gzExitDlg').classList.contains('on')) armGuard(); }, { passive: true });
     });
     function openExitDlg(msg) {
       if (msg) $('gzExitMsg').textContent = msg;
       $('gzExitDlg').classList.add('on');
     }
-    function closeExitDlg() { $('gzExitDlg').classList.remove('on'); }
-    function doExit() {
-      exiting = true; closeExitDlg();
-      try { history.go(-2); } catch (e) {}
-      setTimeout(function() { try { window.close(); } catch (e) {} }, 180);
+    function closeExitDlg(rearm) {
+      $('gzExitDlg').classList.remove('on');
+      if (rearm !== false) { exiting = false; guardArmed = false; armGuard(); }
     }
-    $('gzExitNo').onclick = closeExitDlg;
+    function doExit() {
+      exiting = true; clearTimeout(backWait); clearTimeout(exitResetTm);
+      closeExitDlg(false);
+      try { window.close(); } catch (e) {}
+      try { if (history.length > 1) history.back(); } catch (e) {}
+      exitResetTm = setTimeout(function() {
+        if (!document.hidden) { exiting = false; guardArmed = false; }
+      }, 1200);
+    }
+    $('gzExitNo').onclick = function() { closeExitDlg(true); };
     $('gzExitYes').onclick = doExit;
-    $('gzExitDlg').onclick = function(e) { if (e.target === $('gzExitDlg')) closeExitDlg(); };
-    window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && $('gzExitDlg').classList.contains('on')) closeExitDlg(); });
+    $('gzExitDlg').onclick = function(e) { if (e.target === $('gzExitDlg')) closeExitDlg(true); };
+    window.addEventListener('keydown', function(e) { if (e.key === 'Escape' && $('gzExitDlg').classList.contains('on')) closeExitDlg(true); });
+    window.addEventListener('pageshow', function() {
+      clearTimeout(exitResetTm); exiting = false; guardArmed = false;
+      if (!$('gzExitDlg').classList.contains('on')) armGuard();
+    });
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        clearTimeout(exitResetTm); exiting = false; guardArmed = false;
+        if (!$('gzExitDlg').classList.contains('on')) armGuard();
+      }
+    });
     window.addEventListener('popstate', function() {
       if (exiting) return;
-      try { history.pushState({ gzTopGuard: 1 }, ''); } catch (e) {}
-      if (window.GZ_INST_CLOSE_MODAL && window.GZ_INST_CLOSE_MODAL()) return;
-      if ($('gzExitDlg').classList.contains('on')) { closeExitDlg(); return; }
+      guardArmed = false;
+      if (window.GZ_INST_CLOSE_MODAL && window.GZ_INST_CLOSE_MODAL()) { armGuard(); return; }
+      if ($('gzExitDlg').classList.contains('on')) { doExit(); return; }
       if (shown && portalWin && portalOrigin) {
         clearTimeout(backWait);
         try { portalWin.postMessage({ gz: 'back' }, portalOrigin); } catch (e) { openExitDlg(); return; }
@@ -171,7 +188,7 @@
       if (e.source) { portalWin = e.source; portalOrigin = e.origin; }
       if (d.gz === 'ready') { show(); armGuard(); try { e.source.postMessage({ gz: 'pwa_bridge', ok: true }, e.origin); } catch (x) {} }
       if (d.gz === 'arm_back') armGuard();
-      if (d.gz === 'back_handled') { clearTimeout(backWait); return; }
+      if (d.gz === 'back_handled') { clearTimeout(backWait); armGuard(); return; }
       if (d.gz === 'exit_ask') { clearTimeout(backWait); openExitDlg(d.msg || ''); return; }
       if (d.gz === 'exit_confirm') { clearTimeout(backWait); doExit(); return; }
       if (d.gz === 'hiq') hello(e);
