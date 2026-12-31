@@ -1,4 +1,4 @@
-/* Gen Z Theology — প্রিমিয়াম ক্রস-ব্রাউজার PWA ইনস্টল বার (v5.38.9 — অডিট ফিক্সড)
+/* Gen Z Theology — প্রিমিয়াম ক্রস-ব্রাউজার PWA ইনস্টল বার (v5.38.9 — ফাইনাল অডিটেড)
    শুধু pwa/index.html (স্টুডেন্ট অ্যাপ) ও pwa/admin.html (অ্যাডমিন প্যানেল)-এ ব্যবহৃত।
    B2 / IU D ফর্ম বা ল্যান্ডিং পেজে এর কোনো প্রভাব নেই। */
 (function(global) {
@@ -194,27 +194,28 @@
     st.id = 'gzInstStyle';
     st.textContent =
       '#gzInstBar{position:fixed;top:0;left:0;right:0;z-index:9000;' +
-      'padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px 12px;' +
+      'padding:calc(env(safe-area-inset-top,0px) + 7px) 10px 7px 11px;' +
       'background:linear-gradient(135deg,#081126 0%,#142857 52%,#1d4ed8 100%);' +
       'border-bottom:1px solid rgba(251,191,36,.42);' +
       'box-shadow:0 8px 28px rgba(2,6,23,.5);' +
-      'display:flex;align-items:center;gap:9px;' +
+      'display:flex;flex-direction:column;gap:5px;' +
       'font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;' +
       'color:#fff;transform:translateY(-110%);opacity:0;' +
       'transition:transform .34s cubic-bezier(.2,.9,.25,1),opacity .28s ease;}' +
       '#gzInstBar.on{transform:translateY(0);opacity:1;}' +
-      '#gzInstBar .gzi-ico{width:38px;height:38px;border-radius:11px;flex:0 0 38px;' +
-      'box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 1.5px rgba(251,191,36,.58);' +
+      '#gzInstBar .gzi-row{display:flex;align-items:center;gap:8px;min-width:0;}' +
+      '#gzInstBar .gzi-ico{width:34px;height:34px;border-radius:10px;flex:0 0 34px;' +
+      'box-shadow:0 4px 12px rgba(0,0,0,.4),0 0 0 1.5px rgba(251,191,36,.58);' +
       'pointer-events:none;-webkit-user-drag:none;}' +
-      '#gzInstBar .gzi-txt{flex:1;min-width:0;line-height:1.25;}' +
+      '#gzInstBar .gzi-meta{flex:1;min-width:0;line-height:1.2;}' +
       '#gzInstBar .gzi-ttl{font-size:13.5px;font-weight:800;letter-spacing:.01em;color:#fff;' +
       'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px;}' +
       '#gzInstBar .gzi-bdg{display:inline-block;font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:99px;' +
       'background:rgba(251,191,36,.22);color:#fde68a;border:1px solid rgba(251,191,36,.45);flex-shrink:0;}' +
-      '#gzInstBar .gzi-sub{font-size:11.2px;font-weight:500;color:rgba(226,232,240,.92);margin-top:2px;' +
-      'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}' +
+      '#gzInstBar .gzi-sub{font-size:11.3px;font-weight:500;color:rgba(226,232,240,.94);line-height:1.35;' +
+      'padding:3px 8px;border-radius:8px;background:rgba(2,6,23,.26);border:1px solid rgba(255,255,255,.1);}' +
       '#gzInstBar .gzi-btn{position:relative;overflow:hidden;border:0;border-radius:999px;' +
-      'padding:9px 13px;min-height:38px;flex-shrink:0;cursor:pointer;text-decoration:none;' +
+      'padding:8px 13px;min-height:36px;flex-shrink:0;cursor:pointer;text-decoration:none;' +
       'display:inline-flex;align-items:center;justify-content:center;gap:6px;' +
       'font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;' +
       'font-size:12.2px;font-weight:800;letter-spacing:.01em;white-space:nowrap;' +
@@ -231,11 +232,14 @@
       'background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:14px;line-height:1;' +
       'display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;padding:0;}' +
       '#gzInstBar .gzi-x:active{background:rgba(255,255,255,.2);}' +
-      '@keyframes gziShine{0%,62%{left:-75%;}100%{left:135%;}}' +
-      '@media (prefers-reduced-motion:reduce){#gzInstBar .gzi-btn::after{animation:none;}}' +
+      '@media (min-width:560px){#gzInstBar{flex-direction:row;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;}' +
+      '#gzInstBar .gzi-row{flex:1;}#gzInstBar .gzi-sub{padding:0;background:transparent;border:0;font-size:12px;opacity:.9;order:0;margin-right:auto;}}' +
       '@media (max-width:410px){#gzInstBar .gzi-btn .gzi-long{display:none;}#gzInstBar .gzi-btn .gzi-short{display:inline;}}' +
       '@media (min-width:411px){#gzInstBar .gzi-btn .gzi-long{display:inline;}#gzInstBar .gzi-btn .gzi-short{display:none;}}' +
-      '@media (max-width:360px){#gzInstBar{gap:7px;padding-left:8px;padding-right:8px;}#gzInstBar .gzi-ico{width:34px;height:34px;flex-basis:34px;}#gzInstBar .gzi-btn{padding:8px 10px;font-size:11.8px;}}' +
+      '@media (max-width:350px){#gzInstBar{padding-left:8px;padding-right:8px;}#gzInstBar .gzi-ico{width:30px;height:30px;flex-basis:30px;}#gzInstBar .gzi-btn{padding:7px 10px;font-size:11.6px;}}' +
+      '@keyframes gziShine{0%,62%{left:-75%;}100%{left:135%;}}' +
+      '@media (prefers-reduced-motion:reduce){#gzInstBar .gzi-btn::after{animation:none;}}' +
+      'textarea.gzi-copy-ta{-webkit-user-select:text !important;user-select:text !important;}' +
       '#gzInstModal{display:none;position:fixed;inset:0;z-index:9500;align-items:flex-end;justify-content:center;' +
       'padding:14px;background:rgba(2,6,23,.74);backdrop-filter:blur(7px);' +
       'font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;}' +
@@ -279,7 +283,7 @@
   }
 
   function syncHeight() {
-    if (barEl && shown) setOffset(barEl.offsetHeight || 58);
+    if (barEl && shown) setOffset(barEl.offsetHeight || 68);
     else setOffset(0);
   }
 
@@ -314,21 +318,27 @@
   }
 
   function fallbackCopy(text, onOk) {
+    var copied = false;
     try {
       var ta = document.createElement('textarea');
+      ta.className = 'gzi-copy-ta';
       ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
       document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
       window.__gzAllowCopy = true;
-      try { document.execCommand('copy'); } finally { window.__gzAllowCopy = false; }
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        copied = !!document.execCommand('copy');
+      } finally {
+        window.__gzAllowCopy = false;
+      }
       document.body.removeChild(ta);
-      if (onOk) onOk();
-    } catch (e) {
-      showToast('উপরের অ্যাড্রেস বার থেকে লিংক কপি করুন');
-    }
+    } catch (e) {}
+    if (copied && onOk) onOk();
+    else showToast('উপরের অ্যাড্রেস বার থেকে লিংক কপি করুন');
   }
 
   /* Android WebView-এ সবচেয়ে নির্ভরযোগ্য উপায়: আসল <a href="intent://..."> ক্লিক */
@@ -358,31 +368,39 @@
       triggerIntent(anyUrl);
       redirectTimers.push(setTimeout(function() {
         if (!document.hidden) openGuideModal();
-      }, 1000));
+      }, 1200));
       return;
     }
 
     /* ধাপ ১: প্রথমে সরাসরি Google Chrome-এ ওপেন */
     triggerIntent(chromeUrl);
 
-    /* ধাপ ২: Chrome না থাকলে বা না খুললে ৮৫০ms পর স্বয়ংক্রিয়ভাবে ফোনের অন্য ইনস্টলযোগ্য ব্রাউজারে ওপেন */
+    /* ধাপ ২: Chrome না থাকলে বা না খুললে ১.৪ সেকেন্ড পর স্বয়ংক্রিয়ভাবে ফোনের অন্য ইনস্টলযোগ্য ব্রাউজারে ওপেন */
     redirectTimers.push(setTimeout(function() {
       if (document.hidden) return;
       triggerIntent(anyUrl);
-      /* ধাপ ৩: ইন-অ্যাপ ব্রাউজার সব intent ব্লক করলে ৯৫০ms পর পরিষ্কার গাইড ও কপি বাটন */
+      /* ধাপ ৩: ইন-অ্যাপ ব্রাউজার সব intent ব্লক করলে ১.২ সেকেন্ড পর পরিষ্কার গাইড ও কপি বাটন */
       redirectTimers.push(setTimeout(function() {
         if (!document.hidden) openGuideModal();
-      }, 950));
-    }, 850));
+      }, 1200));
+    }, 1400));
   }
 
-  document.addEventListener('visibilitychange', function() {
-    if (document.hidden) clearRedirectTimers();
-  });
+  /* Chrome বা Android OS ডায়ালগ খুললেই (visibilitychange / blur / pagehide) ফলব্যাক টাইমার বাতিল */
+  document.addEventListener('visibilitychange', function() { if (document.hidden) clearRedirectTimers(); });
+  window.addEventListener('blur', clearRedirectTimers);
+  window.addEventListener('pagehide', clearRedirectTimers);
 
   function closeGuideModal() {
-    if (modalEl) modalEl.classList.remove('on');
+    if (modalEl && modalEl.classList.contains('on')) {
+      modalEl.classList.remove('on');
+      return true;
+    }
+    return false;
   }
+
+  /* pwa/index.html ও pwa/admin.html-এর Android Back বাটন হ্যান্ডলারের জন্য হুক */
+  window.GZ_INST_CLOSE_MODAL = closeGuideModal;
 
   function openGuideModal() {
     if (!document.body) return;
@@ -470,7 +488,7 @@
     if (!btnEl || !subEl) return;
 
     if (deferredPrompt) {
-      subEl.textContent = '১-ট্যাপে ইনস্টল করুন — দ্রুত ও স্মুথ অভিজ্ঞতা';
+      subEl.textContent = '১-ট্যাপে ফোনে ইনস্টল করুন — দ্রুত ও স্মুথ অভিজ্ঞতা';
       btnEl.className = 'gzi-btn';
       btnEl.innerHTML = INSTALL_SVG + '<span>ইনস্টল করুন</span>';
     } else if (env.needsChromeRedirect) {
@@ -539,13 +557,13 @@
       barEl.setAttribute('role', 'region');
       barEl.setAttribute('aria-label', 'অ্যাপ ইনস্টল বার');
       barEl.innerHTML =
-        '<img class="gzi-ico" src="' + esc(cfg.icon) + '" alt="" draggable="false">' +
-        '<div class="gzi-txt">' +
-          '<div class="gzi-ttl"><span>' + esc(cfg.name) + '</span><span class="gzi-bdg">অ্যাপ</span></div>' +
-          '<div class="gzi-sub"></div>' +
+        '<div class="gzi-row">' +
+          '<img class="gzi-ico" src="' + esc(cfg.icon) + '" alt="" draggable="false">' +
+          '<div class="gzi-meta"><div class="gzi-ttl"><span>' + esc(cfg.name) + '</span><span class="gzi-bdg">অ্যাপ</span></div></div>' +
+          '<button type="button" class="gzi-btn"></button>' +
+          '<button type="button" class="gzi-x" aria-label="বন্ধ করুন" title="বন্ধ করুন">✕</button>' +
         '</div>' +
-        '<button type="button" class="gzi-btn"></button>' +
-        '<button type="button" class="gzi-x" aria-label="বন্ধ করুন" title="বন্ধ করুন">✕</button>';
+        '<div class="gzi-sub"></div>';
 
       barEl.querySelector('.gzi-btn').onclick = onPrimaryClick;
       barEl.querySelector('.gzi-x').onclick = function() { hideBar(HIDE_DAYS); };

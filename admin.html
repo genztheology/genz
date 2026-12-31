@@ -77,7 +77,7 @@
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
     if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) {} document.documentElement.innerHTML = ''; return; }
     ['contextmenu', 'dragstart', 'copy', 'cut', 'selectstart'].forEach(function(ev) {
-      document.addEventListener(ev, function(e) { if (ev === 'copy' && window.__gzAllowCopy) return; e.preventDefault(); }, { passive: false });
+      document.addEventListener(ev, function(e) { if ((ev === 'copy' || ev === 'selectstart') && window.__gzAllowCopy) return; e.preventDefault(); }, { passive: false });
     });
     /* config.js-এ শুধু আসল Apps Script লিংক চলবে — অন্য কোনো সাইটের লিংক বসালে পেজ খুলবেই না */
     var APP = String(window.GZ_APP_URL || '');
@@ -113,6 +113,7 @@
     window.addEventListener('popstate', function() {
       if (exiting) return;
       try { history.pushState({ gzTopGuard: 1 }, ''); } catch (e) {}
+      if (window.GZ_INST_CLOSE_MODAL && window.GZ_INST_CLOSE_MODAL()) return;
       if ($('admExitDlg').classList.contains('on')) { closeExitDlg(); return; }
       if (shown && portalWin && portalOrigin) {
         clearTimeout(backWait);
