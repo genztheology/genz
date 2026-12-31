@@ -25,7 +25,7 @@
   * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
   /* পোর্টাল পুরো তৈরি না হওয়া পর্যন্ত লুকানো — তাই আর সাদা স্ক্রিন দেখা যায় না */
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .35s ease; }
+  iframe { position: fixed; top: var(--gz-inst-h, 0px); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - var(--gz-inst-h, 0px)); border: 0; background: var(--bg); opacity: 0; transition: opacity .35s ease, top .28s ease, height .28s ease; }
   iframe.on { opacity: 1; }
   #splash { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;
     color: var(--fg); font: 600 15px/1.5 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif; text-align: center;
@@ -65,6 +65,8 @@
   try { var t = JSON.parse(localStorage.getItem('gzw_theme_admin') || 'null'); if (t && /^#[0-9a-f]{3,8}$/i.test(t.bg)) { var r = document.documentElement.style; r.setProperty('--bg', t.bg); if (/^#[0-9a-f]{3,8}$/i.test(t.bg2 || '')) r.setProperty('--bg2', t.bg2); if (/^#[0-9a-f]{3,8}$/i.test(t.fg || '')) r.setProperty('--fg', t.fg); document.documentElement.classList.toggle('gz-dark', gzIsDarkHex(t.bg)); document.getElementById('tc') && document.getElementById('tc').setAttribute('content', t.bg); } } catch (e) {}
 </script>
 <script src="config.js"></script>
+<script>window.GZ_INSTALL_CFG = { key: 'admin', name: 'অ্যাডমিন প্যানেল', sub: '১-ট্যাপে অ্যাডমিন অ্যাপ ইনস্টল করুন', icon: 'admin-192.png' };</script>
+<script src="gzinst.js" defer></script>
 </head>
 <body>
 <div id="splash"><img src="admin-192.png" alt="" draggable="false"><h1>Gen Z Theology</h1><p>অ্যাডমিন প্যানেল</p><div class="bar"><i></i></div><div id="hint"></div><button id="retry" type="button">আবার চেষ্টা করুন</button></div>
@@ -75,7 +77,7 @@
     /* নিরাপত্তা: অন্য কোনো সাইট এই পেজকে নিজের ভেতরে বসিয়ে (ফ্রেম করে) ধোঁকা দিতে পারবে না */
     if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (e) {} document.documentElement.innerHTML = ''; return; }
     ['contextmenu', 'dragstart', 'copy', 'cut', 'selectstart'].forEach(function(ev) {
-      document.addEventListener(ev, function(e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener(ev, function(e) { if (ev === 'copy' && window.__gzAllowCopy) return; e.preventDefault(); }, { passive: false });
     });
     /* config.js-এ শুধু আসল Apps Script লিংক চলবে — অন্য কোনো সাইটের লিংক বসালে পেজ খুলবেই না */
     var APP = String(window.GZ_APP_URL || '');
