@@ -1,4 +1,4 @@
-/* Gen Z Theology — প্রিমিয়াম ক্রস-ব্রাউজার PWA ইনস্টল বার (v5.38.9)
+/* Gen Z Theology — প্রিমিয়াম ক্রস-ব্রাউজার PWA ইনস্টল বার (v5.38.9 — অডিট ফিক্সড)
    শুধু pwa/index.html (স্টুডেন্ট অ্যাপ) ও pwa/admin.html (অ্যাডমিন প্যানেল)-এ ব্যবহৃত।
    B2 / IU D ফর্ম বা ল্যান্ডিং পেজে এর কোনো প্রভাব নেই। */
 (function(global) {
@@ -29,23 +29,43 @@
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>' +
     '</svg>';
 
-  /* ব্রাউজার ও প্ল্যাটফর্ম শনাক্তকরণ (ইউনিট-টেস্টযোগ্য বিশুদ্ধ ফাংশন) */
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ব্রাউজার ও প্ল্যাটফর্ম শনাক্তকরণ (UA + Android Custom Tab referrer উভয়ই যাচাই করে) */
   function detectEnv(uaStr, opts) {
     var ua = String(uaStr || '');
     opts = opts || {};
     var platform = String(opts.platform || '');
     var maxTouch = Number(opts.maxTouchPoints || 0);
+    var ref = String(opts.referrer || '');
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
     var isAndroid = /Android/i.test(ua);
 
     var inAppName = '';
-    if (/Telegram|TGWebApp/i.test(ua) || opts.hasTelegram) inAppName = 'টেলিগ্রাম';
-    else if (/WhatsApp/i.test(ua)) inAppName = 'হোয়াটসঅ্যাপ';
-    else if (/Messenger/i.test(ua)) inAppName = 'মেসেঞ্জার';
-    else if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) inAppName = 'ফেসবুক';
-    else if (/Instagram/i.test(ua)) inAppName = 'ইনস্টাগ্রাম';
-    else if (/Line\/|MicroMessenger|BytedanceWebview|Musical_ly|Snapchat|LinkedInApp|\bimo\b/i.test(ua)) inAppName = 'ইন-অ্যাপ ব্রাউজার';
-    else if (isAndroid && /;\s*wv\)/i.test(ua)) inAppName = 'ইন-অ্যাপ ব্রাউজার';
+    /* ১) Android Chrome Custom Tab / অ্যাপ থেকে এলে document.referrer = android-app://<pkg>/ */
+    if (/^android-app:\/\//i.test(ref)) {
+      if (/telegram|tgweb/i.test(ref)) inAppName = 'টেলিগ্রাম';
+      else if (/whatsapp/i.test(ref)) inAppName = 'হোয়াটসঅ্যাপ';
+      else if (/facebook\.orca|messenger/i.test(ref)) inAppName = 'মেসেঞ্জার';
+      else if (/facebook/i.test(ref)) inAppName = 'ফেসবুক';
+      else if (/instagram/i.test(ref)) inAppName = 'ইনস্টাগ্রাম';
+      else if (/imo/i.test(ref)) inAppName = 'ইমো';
+      else if (!/com\.android\.chrome|com\.sec\.android\.app\.sbrowser|com\.microsoft\.emmx|com\.brave\.browser|com\.opera\./i.test(ref)) {
+        inAppName = 'ইন-অ্যাপ ব্রাউজার';
+      }
+    }
+    /* ২) User-Agent / Telegram WebViewProxy শনাক্তকরণ */
+    if (!inAppName) {
+      if (/Telegram|TGWebApp/i.test(ua) || opts.hasTelegram) inAppName = 'টেলিগ্রাম';
+      else if (/WhatsApp/i.test(ua)) inAppName = 'হোয়াটসঅ্যাপ';
+      else if (/Messenger/i.test(ua)) inAppName = 'মেসেঞ্জার';
+      else if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) inAppName = 'ফেসবুক';
+      else if (/Instagram/i.test(ua)) inAppName = 'ইনস্টাগ্রাম';
+      else if (/Line\/|MicroMessenger|BytedanceWebview|Musical_ly|Snapchat|LinkedInApp|\bimo\b/i.test(ua)) inAppName = 'ইন-অ্যাপ ব্রাউজার';
+      else if (isAndroid && /;\s*wv\)/i.test(ua)) inAppName = 'ইন-অ্যাপ ব্রাউজার';
+    }
 
     var inApp = !!inAppName;
     var isFirefox = /Firefox|FxiOS/i.test(ua);
@@ -73,16 +93,17 @@
     };
   }
 
-  /* Android-এ সরাসরি Google Chrome-এ বর্তমান লিংক (query/ref সহ) খোলার Intent URL */
+  /* Android-এ সরাসরি Google Chrome-এ বর্তমান লিংক (query/ref সহ) খোলার Intent URL
+     (S.browser_fallback_url ইচ্ছে করে দেওয়া হয়নি — যাতে Chrome না থাকলে একই পেজ রিলোড হয়ে Stage-2 ফলব্যাক নষ্ট না করে) */
   function buildChromeIntentUrl(href) {
     var s = String(href || '').trim();
     if (!/^https?:\/\//i.test(s)) return '';
     var scheme = /^http:\/\//i.test(s) ? 'http' : 'https';
     var clean = s.replace(/^https?:\/\//i, '');
-    return 'intent://' + clean + '#Intent;scheme=' + scheme + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(s) + ';end';
+    return 'intent://' + clean + '#Intent;scheme=' + scheme + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end';
   }
 
-  /* Chrome না থাকলে ফোনে থাকা অন্য যেকোনো এক্সটার্নাল ব্রাউজারে (Samsung / Edge / Brave / Opera) খোলার Intent URL */
+  /* Chrome না থাকলে ফোনে থাকা অন্য যেকোনো ইনস্টলযোগ্য ব্রাউজারে (Samsung / Edge / Brave / Opera) খোলার Intent URL */
   function buildAnyBrowserIntentUrl(href) {
     var s = String(href || '').trim();
     if (!/^https?:\/\//i.test(s)) return '';
@@ -91,12 +112,30 @@
     return 'intent://' + clean + '#Intent;scheme=' + scheme + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
   }
 
+  /* শুধুমাত্র সত্যিকারের ইনস্টল করা standalone/fullscreen PWA মোড শনাক্তকরণ
+     (সতর্কতা: document.referrer === android-app:// এখানে ব্যবহার করা যাবে না, কারণ Telegram/WhatsApp-ও android-app:// পাঠায়!) */
+  function checkStandalone(win) {
+    win = win || (typeof window !== 'undefined' ? window : null);
+    if (!win) return false;
+    try {
+      if (win.matchMedia) {
+        if (win.matchMedia('(display-mode: standalone)').matches) return true;
+        if (win.matchMedia('(display-mode: fullscreen)').matches) return true;
+        if (win.matchMedia('(display-mode: minimal-ui)').matches) return true;
+        if (win.matchMedia('(display-mode: window-controls-overlay)').matches) return true;
+      }
+      if (win.navigator && win.navigator.standalone === true) return true;
+    } catch (e) {}
+    return false;
+  }
+
   /* Node-এ ইউনিট টেস্টের জন্য হেল্পার এক্সপোর্ট */
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       detectEnv: detectEnv,
       buildChromeIntentUrl: buildChromeIntentUrl,
-      buildAnyBrowserIntentUrl: buildAnyBrowserIntentUrl
+      buildAnyBrowserIntentUrl: buildAnyBrowserIntentUrl,
+      checkStandalone: checkStandalone
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -110,20 +149,9 @@
 
   var HIDE_KEY = 'gz_inst_hide_' + cfg.key;
   var DONE_KEY = 'gz_inst_done_' + cfg.key;
-  var HIDE_DAYS = 3;
 
   function isStandaloneMode() {
-    try {
-      if (window.matchMedia) {
-        if (window.matchMedia('(display-mode: standalone)').matches) return true;
-        if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
-        if (window.matchMedia('(display-mode: minimal-ui)').matches) return true;
-        if (window.matchMedia('(display-mode: window-controls-overlay)').matches) return true;
-      }
-      if (window.navigator && window.navigator.standalone === true) return true;
-      if (document.referrer && document.referrer.indexOf('android-app://') === 0) return true;
-    } catch (e) {}
-    return false;
+    return checkStandalone(window);
   }
 
   /* অ্যাপ ইতিমধ্যেই ইনস্টল হয়ে থাকলে কিছুই দেখাবে না */
@@ -144,9 +172,11 @@
   var env = detectEnv(navigator.userAgent, {
     platform: navigator.platform,
     maxTouchPoints: navigator.maxTouchPoints,
+    referrer: document.referrer,
     hasTelegram: !!(window.TelegramWebviewProxy || (window.Telegram && window.Telegram.WebView))
   });
 
+  var HIDE_DAYS = env.inApp ? 1 : 3;
   var deferredPrompt = null;
   var barEl = null;
   var modalEl = null;
@@ -184,7 +214,7 @@
       '#gzInstBar .gzi-sub{font-size:11.2px;font-weight:500;color:rgba(226,232,240,.92);margin-top:2px;' +
       'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}' +
       '#gzInstBar .gzi-btn{position:relative;overflow:hidden;border:0;border-radius:999px;' +
-      'padding:9px 13px;min-height:38px;flex-shrink:0;cursor:pointer;' +
+      'padding:9px 13px;min-height:38px;flex-shrink:0;cursor:pointer;text-decoration:none;' +
       'display:inline-flex;align-items:center;justify-content:center;gap:6px;' +
       'font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;' +
       'font-size:12.2px;font-weight:800;letter-spacing:.01em;white-space:nowrap;' +
@@ -225,7 +255,7 @@
       '#gzInstModal .gzi-num{width:21px;height:21px;border-radius:99px;background:#1d4ed8;color:#fff;' +
       'font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 21px;margin-top:2px;}' +
       '#gzInstModal .gzi-acts{display:flex;flex-direction:column;gap:8px;}' +
-      '#gzInstModal .gzi-act{width:100%;min-height:44px;border:0;border-radius:13px;cursor:pointer;' +
+      '#gzInstModal .gzi-act{width:100%;min-height:44px;border:0;border-radius:13px;cursor:pointer;text-decoration:none;box-sizing:border-box;' +
       'font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:13.8px;font-weight:800;' +
       'display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;}' +
       '#gzInstModal .gzi-primary{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;box-shadow:0 8px 20px -6px rgba(37,99,235,.6);}' +
@@ -301,7 +331,23 @@
     }
   }
 
-  /* Android-এ আগে Google Chrome-এ খোলার চেষ্টা; Chrome না থাকলে অটোমেটিক অন্য ইনস্টলযোগ্য ব্রাউজারে নিয়ে যাওয়া; তাও আটকালে গাইড শিট */
+  /* Android WebView-এ সবচেয়ে নির্ভরযোগ্য উপায়: আসল <a href="intent://..."> ক্লিক */
+  function triggerIntent(url) {
+    if (!url) return;
+    try {
+      var a = document.createElement('a');
+      a.href = url;
+      a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { try { document.body.removeChild(a); } catch (e) {} }, 250);
+    } catch (e) {
+      try { window.location.href = url; } catch (x) {}
+    }
+  }
+
+  /* Android-এ আগে Google Chrome-এ খোলার চেষ্টা; Chrome না থাকলে অটোমেটিক অন্য ইনস্টলযোগ্য ব্রাউজারে; তাও আটকালে গাইড শিট */
   function openExternalBrowserAndroid(mode) {
     clearRedirectTimers();
     var chromeUrl = buildChromeIntentUrl(window.location.href);
@@ -309,25 +355,25 @@
     if (!chromeUrl && !anyUrl) { openGuideModal(); return; }
 
     if (mode === 'any') {
-      try { window.location.href = anyUrl; } catch (e) {}
+      triggerIntent(anyUrl);
       redirectTimers.push(setTimeout(function() {
         if (!document.hidden) openGuideModal();
-      }, 1100));
+      }, 1000));
       return;
     }
 
     /* ধাপ ১: প্রথমে সরাসরি Google Chrome-এ ওপেন */
-    try { window.location.href = chromeUrl; } catch (e) {}
+    triggerIntent(chromeUrl);
 
-    /* ধাপ ২: Chrome না থাকলে বা না খুললে ৯০০ms পর স্বয়ংক্রিয়ভাবে ফোনের অন্য ব্রাউজারে ওপেন */
+    /* ধাপ ২: Chrome না থাকলে বা না খুললে ৮৫০ms পর স্বয়ংক্রিয়ভাবে ফোনের অন্য ইনস্টলযোগ্য ব্রাউজারে ওপেন */
     redirectTimers.push(setTimeout(function() {
       if (document.hidden) return;
-      try { window.location.href = anyUrl; } catch (e) {}
-      /* ধাপ ৩: ইন-অ্যাপ ব্রাউজার সব intent ব্লক করলে ১.১ সেকেন্ড পর পরিষ্কার গাইড ও কপি বাটন */
+      triggerIntent(anyUrl);
+      /* ধাপ ৩: ইন-অ্যাপ ব্রাউজার সব intent ব্লক করলে ৯৫০ms পর পরিষ্কার গাইড ও কপি বাটন */
       redirectTimers.push(setTimeout(function() {
         if (!document.hidden) openGuideModal();
-      }, 1100));
-    }, 900));
+      }, 950));
+    }, 850));
   }
 
   document.addEventListener('visibilitychange', function() {
@@ -349,15 +395,20 @@
       document.body.appendChild(modalEl);
     }
 
-    var title = cfg.name + ' অ্যাপ ইনস্টল করুন';
+    var safeName = esc(cfg.name);
+    var safeIcon = esc(cfg.icon);
+    var safeApp = esc(env.inAppName || 'এই ব্রাউজার');
+    var chromeIntent = esc(buildChromeIntentUrl(window.location.href));
+    var anyIntent = esc(buildAnyBrowserIntentUrl(window.location.href));
+
+    var title = safeName + ' অ্যাপ ইনস্টল করুন';
     var sub = 'হোম স্ক্রিনে রাখলে ১ ট্যাপে অ্যাপ খুলবে';
     var stepsHtml = '';
-    var showAndroidButtons = false;
+    var showAndroidButtons = env.isAndroid;
 
     if (env.isAndroid && env.inApp) {
       title = 'Chrome ব্রাউজারে ওপেন করুন';
-      sub = env.inAppName + ' থেকে ডাউনলোড/ইনস্টল না হলে Chrome বা অন্য ব্রাউজারে খুলুন';
-      showAndroidButtons = true;
+      sub = safeApp + ' থেকে ডাউনলোড/ইনস্টল না হলে Chrome বা অন্য ব্রাউজারে খুলুন';
       stepsHtml =
         '<div><span class="gzi-num">১</span><span>নিচের <b>«Chrome ব্রাউজারে ওপেন করুন»</b> বাটনে চাপুন — Chrome না থাকলে <b>«অন্য ব্রাউজারে ওপেন করুন»</b> চাপুন।</span></div>' +
         '<div><span class="gzi-num">২</span><span>না খুললে উপরে ডানদিকের <b>⋮</b> মেনু থেকে <b>Open in Chrome</b> / <b>Open in Browser</b> চাপুন।</span></div>' +
@@ -365,13 +416,18 @@
     } else if (env.isAndroid && !env.isChromiumInstallable) {
       title = 'সহজে ইনস্টল করতে Chrome-এ খুলুন';
       sub = 'এখান থেকে ডাউনলোড না হলে Chrome বা ইনস্টলযোগ্য ব্রাউজারে ওপেন করুন';
-      showAndroidButtons = true;
       stepsHtml =
         '<div><span class="gzi-num">১</span><span>নিচের <b>«Chrome ব্রাউজারে ওপেন করুন»</b> বাটনে চাপুন — Chrome না থাকলে অন্য ব্রাউজারে খুলুন।</span></div>' +
         '<div><span class="gzi-num">২</span><span>অথবা এই ব্রাউজারের মেনু (<b>⋮</b> / <b>≡</b>) থেকে <b>Install</b> / <b>Add to Home screen</b> চাপুন।</span></div>';
+    } else if (env.isAndroid) {
+      title = safeName + ' অ্যাপ ইনস্টল করুন';
+      sub = '২ ধাপে সহজেই ইনস্টল করুন (টেলিগ্রাম/হোয়াটসঅ্যাপ থেকে খুললে আগে Chrome-এ নিন)';
+      stepsHtml =
+        '<div><span class="gzi-num">১</span><span>উপরে ডানদিকের <b>⋮</b> মেনুতে চাপুন → <b>«Install app»</b> বা <b>«Add to Home screen»</b> চাপুন।</span></div>' +
+        '<div><span class="gzi-num">২</span><span>যদি মেনুতে <b>«Open in Chrome»</b> দেখায়, তবে নিচের বাটনে চেপে আগে Google Chrome-এ খুলুন।</span></div>';
     } else if (env.isIOS && env.inApp) {
       title = 'Safari-তে ওপেন করে ইনস্টল করুন';
-      sub = env.inAppName + '-এর ভেতরে অ্যাপ ইনস্টল করা যায় না';
+      sub = safeApp + '-এর ভেতরে অ্যাপ ইনস্টল করা যায় না';
       stepsHtml =
         '<div><span class="gzi-num">১</span><span>নিচে/উপরে থাকা <b>Safari</b> বা <b>Open in Browser</b> আইকনে চাপুন (অথবা নিচ থেকে লিংক কপি করে Safari-তে খুলুন)।</span></div>' +
         '<div><span class="gzi-num">২</span><span>Safari-তে নিচের <b>Share</b> (' + SHARE_SVG + ') → <b>Add to Home Screen</b> চাপুন।</span></div>';
@@ -389,20 +445,16 @@
 
     modalEl.innerHTML =
       '<div class="gzi-card">' +
-        '<div class="gzi-hd"><img src="' + cfg.icon + '" alt="" draggable="false"><div><h3>' + title + '</h3><p>' + sub + '</p></div></div>' +
+        '<div class="gzi-hd"><img src="' + safeIcon + '" alt="" draggable="false"><div><h3>' + title + '</h3><p>' + sub + '</p></div></div>' +
         '<div class="gzi-steps">' + stepsHtml + '</div>' +
         '<div class="gzi-acts">' +
-          (showAndroidButtons ? '<button type="button" class="gzi-act gzi-chrome-act" id="gziGoChrome">' + CHROME_SVG + '<span>Chrome ব্রাউজারে ওপেন করুন</span></button>' : '') +
-          (showAndroidButtons ? '<button type="button" class="gzi-act gzi-alt-act" id="gziGoAny">' + GLOBE_SVG + '<span>Chrome না থাকলে অন্য ব্রাউজারে ওপেন করুন</span></button>' : '') +
+          (showAndroidButtons && chromeIntent ? '<a class="gzi-act gzi-chrome-act" id="gziGoChrome" href="' + chromeIntent + '" rel="noopener noreferrer">' + CHROME_SVG + '<span>Chrome ব্রাউজারে ওপেন করুন</span></a>' : '') +
+          (showAndroidButtons && anyIntent ? '<a class="gzi-act gzi-alt-act" id="gziGoAny" href="' + anyIntent + '" rel="noopener noreferrer">' + GLOBE_SVG + '<span>Chrome না থাকলে অন্য ব্রাউজারে ওপেন করুন</span></a>' : '') +
           '<button type="button" class="gzi-act gzi-primary" id="gziCopyUrl">📋 লিংক কপি করুন</button>' +
           '<button type="button" class="gzi-act gzi-sec" id="gziCloseModal">বুঝেছি, বন্ধ করুন</button>' +
         '</div>' +
       '</div>';
 
-    var goC = modalEl.querySelector('#gziGoChrome');
-    if (goC) goC.onclick = function() { openExternalBrowserAndroid('chrome'); };
-    var goA = modalEl.querySelector('#gziGoAny');
-    if (goA) goA.onclick = function() { openExternalBrowserAndroid('any'); };
     var cpBtn = modalEl.querySelector('#gziCopyUrl');
     if (cpBtn) cpBtn.onclick = function() { copyLink(cpBtn); };
     var clBtn = modalEl.querySelector('#gziCloseModal');
@@ -479,7 +531,7 @@
   }
 
   function mountBar() {
-    if (isStandaloneMode() || !document.body) return;
+    if (isStandaloneMode() || !document.body || navigator.onLine === false) return;
     if (!barEl) {
       injectStyles();
       barEl = document.createElement('div');
@@ -487,9 +539,9 @@
       barEl.setAttribute('role', 'region');
       barEl.setAttribute('aria-label', 'অ্যাপ ইনস্টল বার');
       barEl.innerHTML =
-        '<img class="gzi-ico" src="' + cfg.icon + '" alt="" draggable="false">' +
+        '<img class="gzi-ico" src="' + esc(cfg.icon) + '" alt="" draggable="false">' +
         '<div class="gzi-txt">' +
-          '<div class="gzi-ttl"><span>' + cfg.name + '</span><span class="gzi-bdg">অ্যাপ</span></div>' +
+          '<div class="gzi-ttl"><span>' + esc(cfg.name) + '</span><span class="gzi-bdg">অ্যাপ</span></div>' +
           '<div class="gzi-sub"></div>' +
         '</div>' +
         '<button type="button" class="gzi-btn"></button>' +
@@ -521,12 +573,16 @@
     });
   }
 
+  /* অফলাইনে থাকলে বার লুকানো; অনলাইনে ফিরলে আবার দেখানো */
+  window.addEventListener('offline', function() { if (shown) hideBar(0); });
+  window.addEventListener('online', function() { if (!shown) start(); });
+
   /* Chromium (Chrome / Edge / Brave / Opera / Samsung): ১-ক্লিক নেটিভ ইনস্টল ইভেন্ট */
   window.addEventListener('beforeinstallprompt', function(e) {
     e.preventDefault();
     deferredPrompt = e;
     try { localStorage.removeItem(DONE_KEY); } catch (x) {}
-    if (!isStandaloneMode() && !isDismissed() && document.body) {
+    if (!isStandaloneMode() && !isDismissed() && document.body && navigator.onLine !== false) {
       if (!shown) mountBar();
       else updateBarContent();
     }
@@ -553,7 +609,7 @@
 
   /* ইতিমধ্যেই ইনস্টল করা থাকলে (getInstalledRelatedApps সাপোর্ট করলে) লুকানো */
   function start() {
-    if (isStandaloneMode() || isDismissed()) return;
+    if (isStandaloneMode() || isDismissed() || navigator.onLine === false) return;
     if (isMarkedInstalled() && !deferredPrompt) return;
     if (navigator.getInstalledRelatedApps && !deferredPrompt) {
       navigator.getInstalledRelatedApps().then(function(apps) {
