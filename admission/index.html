@@ -796,6 +796,60 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
     .flyer-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .sticky-cta { display: none; }
   }
+  .glance-box {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  .glance-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .glance-head strong { font-size: 15px; color: #0f172a; }
+  .glance-head span { font-size: 12.5px; color: #475569; }
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .glance-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .g-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    text-decoration: none;
+    color: #0f172a;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .g-chip:hover { transform: translateY(-1px); border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+  .g-chip.best { border-color: #f59e0b; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+  .g-chip .gc-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; color: #475569; font-weight: 600; }
+  .g-chip .gc-price { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .g-chip.best .gc-price { color: #b45309; }
+  .g-chip .gc-tag { font-size: 10.5px; font-weight: 700; color: #92400e; background: rgba(245,158,11,0.22); padding: 1px 6px; border-radius: 99px; }
+  .app-note {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border-left: 3px solid #2563eb;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.55;
+  }
 </style>
 </head>
 <body>
@@ -882,6 +936,27 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
         <p>কোনো লুকানো ট্যাব নেই — নিচে ৩টি ক্যাটাগরির সব ৯টি প্যাকেজই খোলা আছে। চাইলে যেকোনো বাটনে ক্লিক করে সরাসরি সেই অংশে চলে যাও:</p>
       </div>
 
+      <div class="glance-box" aria-label="এক নজরে সব ৯টি প্যাকেজ">
+        <div class="glance-head">
+          <strong>এক নজরে সব ৯টি প্যাকেজ (৳১৯৯ – ৳১,৫৯০)</strong>
+          <span>যেকোনোটিতে ক্লিক করলে সরাসরি ওই প্যাকেজে চলে যাবে</span>
+        </div>
+        <div class="glance-grid">
+          <a href="#pkg-cu-exam" class="g-chip"><span class="gc-top"><span>চবি B2 এক্সাম</span></span><span class="gc-price">৳১৯৯</span></a>
+          <a href="#pkg-iu-exam" class="g-chip"><span class="gc-top"><span>ইবি D এক্সাম</span></span><span class="gc-price">৳২৯৯</span></a>
+          <a href="#pkg-combo-exam" class="g-chip"><span class="gc-top"><span>কম্বো এক্সাম</span></span><span class="gc-price">৳৩৯০</span></a>
+          <a href="#pkg-cu-sheet" class="g-chip best"><span class="gc-top"><span>চবি শিট + এক্সাম</span><span class="gc-tag">সেরা ভ্যালু</span></span><span class="gc-price">৳৩৯৯</span></a>
+          <a href="#pkg-iu-sheet" class="g-chip best"><span class="gc-top"><span>ইবি শিট + এক্সাম</span><span class="gc-tag">সেরা ভ্যালু</span></span><span class="gc-price">৳৪৯৯</span></a>
+          <a href="#pkg-combo-sheet" class="g-chip best"><span class="gc-top"><span>কম্বো শিট + এক্সাম</span><span class="gc-tag">সেরা ভ্যালু</span></span><span class="gc-price">৳৫৯০</span></a>
+          <a href="#pkg-cu-full" class="g-chip"><span class="gc-top"><span>চবি ফুল ব্যাচ</span></span><span class="gc-price">৳৮৯৯</span></a>
+          <a href="#pkg-iu-full" class="g-chip"><span class="gc-top"><span>ইবি ফুল ব্যাচ</span></span><span class="gc-price">৳১,০৯৯</span></a>
+          <a href="#pkg-combo-full" class="g-chip"><span class="gc-top"><span>কম্বো ফুল ব্যাচ</span></span><span class="gc-price">৳১,৫৯০</span></a>
+        </div>
+        <div class="app-note">
+          <strong>অ্যাপ অ্যাক্সেস:</strong> আমাদের নিজস্ব Gen Z Theology স্মার্ট অ্যাপ ইনস্টল করা ফ্রি; যেকোনো প্যাকেজে ভর্তি হওয়ার পর তোমার প্যাকেজ অনুযায়ী অ্যাপের পূর্ণ অ্যাক্সেস চালু করে দেওয়া হবে।
+        </div>
+      </div>
+
       <div class="jump-bar">
         <a href="#combo" class="jump-pill jp-combo">★ ১. মাস্টার মাইন্ড কম্বো (চবি + ইবি) ↓</a>
         <a href="#cu" class="jump-pill jp-cu">২. চবি B2 স্পেশালিস্ট ↓</a>
@@ -905,7 +980,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
           <span class="cat-badge">★ সর্বোচ্চ ৳৪০৮ অতিরিক্ত সাশ্রয়</span>
         </div>
         <div class="pkg-grid">
-          <div class="pkg">
+          <div class="pkg" id="pkg-combo-exam">
             <div>
               <span class="pkg-tag">সাশ্রয়ী এক্সাম ব্যাচ</span>
               <h3>STRIKER COMBO</h3>
@@ -924,7 +999,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-navy js-form-cta" data-pkg="Striker Combo" data-val="390" data-popt="C. STRIKER COMBO — EXAM BATCH — ৳390" rel="noopener noreferrer">Striker Combo-তে ভর্তি হও</a>
           </div>
 
-          <div class="pkg featured-gold span-sm">
+          <div class="pkg featured-gold span-sm" id="pkg-combo-full">
             <div>
               <span class="pkg-tag">★ সবচেয়ে সেরা ভ্যালু · ফুল ব্যাচ</span>
               <h3>ULTIMATE COMBO</h3>
@@ -944,9 +1019,9 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-gold js-form-cta" data-pkg="Ultimate Combo Full Batch" data-val="1590" data-popt="A. ULTIMATE COMBO — FULL BATCH — ৳1,590" rel="noopener noreferrer">Ultimate Combo-তে ভর্তি হও →</a>
           </div>
 
-          <div class="pkg">
+          <div class="pkg featured-gold" id="pkg-combo-sheet">
             <div>
-              <span class="pkg-tag">জনপ্রিয় শিট ও এক্সাম</span>
+              <span class="pkg-tag">★ সবচেয়ে ভ্যালুয়েবল · সেলফ-স্টাডি</span>
               <h3>SMART-CORE COMBO</h3>
               <div class="sub">নিজে নিজে পুরো প্রস্তুতি — সবকিছু নিজস্ব স্মার্ট অ্যাপে</div>
               <div class="price-box">
@@ -990,7 +1065,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
           <span class="cat-badge">১০০ মার্কস গ্র্যান্ড মডেল টেস্ট</span>
         </div>
         <div class="pkg-grid">
-          <div class="pkg">
+          <div class="pkg" id="pkg-cu-exam">
             <div>
               <span class="pkg-tag">সাশ্রয়ী এক্সাম ব্যাচ</span>
               <h3>CU STRIKER</h3>
@@ -1008,7 +1083,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-blue js-form-cta" data-pkg="CU Striker" data-val="199" data-popt="F. CU STRIKER — EXAM BATCH — ৳199" rel="noopener noreferrer">CU Striker-এ ভর্তি হও</a>
           </div>
 
-          <div class="pkg featured-gold span-sm">
+          <div class="pkg featured-gold span-sm" id="pkg-cu-sheet">
             <div>
               <span class="pkg-tag">★ সবচেয়ে জনপ্রিয় · ৮০%+ পছন্দ</span>
               <h3>CU SMART SHEET &amp; EXAM</h3>
@@ -1026,7 +1101,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-gold js-form-cta" data-pkg="CU Smart Sheet & Exam" data-val="399" data-popt="E. CU SMART SHEET &amp; EXAM — ৳399" rel="noopener noreferrer">CU Smart Sheet-এ ভর্তি হও →</a>
           </div>
 
-          <div class="pkg featured-blue">
+          <div class="pkg featured-blue" id="pkg-cu-full">
             <div>
               <span class="pkg-tag">★ পূর্ণাঙ্গ লাইভ ক্লাসসহ</span>
               <h3>CU ALPHA</h3>
@@ -1070,7 +1145,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
           <span class="cat-badge">৮০ মার্কস গ্র্যান্ড মডেল টেস্ট</span>
         </div>
         <div class="pkg-grid">
-          <div class="pkg featured-green">
+          <div class="pkg featured-green" id="pkg-iu-full">
             <div>
               <span class="pkg-tag">★ পূর্ণাঙ্গ লাইভ ক্লাসসহ</span>
               <h3>IU ALPHA</h3>
@@ -1088,7 +1163,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-green js-form-cta" data-pkg="IU Alpha Full Batch" data-val="1099" data-popt="G. IU ALPHA — FULL BATCH — ৳1,099" rel="noopener noreferrer">IU Alpha-তে ভর্তি হও</a>
           </div>
 
-          <div class="pkg featured-gold span-sm">
+          <div class="pkg featured-gold span-sm" id="pkg-iu-sheet">
             <div>
               <span class="pkg-tag">★ সবচেয়ে জনপ্রিয় পছন্দ</span>
               <h3>IU SMART SHEET &amp; EXAM</h3>
@@ -1106,7 +1181,7 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
             <a href="https://forms.gle/WRy5E2Rd8t3irdmx6" class="btn btn-gold js-form-cta" data-pkg="IU Smart Sheet & Exam" data-val="499" data-popt="H. IU SMART SHEET &amp; EXAM — ৳499" rel="noopener noreferrer">IU Smart Sheet-এ ভর্তি হও →</a>
           </div>
 
-          <div class="pkg">
+          <div class="pkg" id="pkg-iu-exam">
             <div>
               <span class="pkg-tag">সাশ্রয়ী এক্সাম ব্যাচ</span>
               <h3>IU STRIKER</h3>
@@ -1339,6 +1414,10 @@ fbq('track','ViewContent',{content_name:'Gen Z Theology All Packages 2026-27',co
         <details class="faq">
           <summary>লাইভ ক্লাস মিস হলে কি পরে দেখতে পারবো?</summary>
           <div class="ans">হ্যাঁ, প্রতিটি লাইভ ক্লাসের রেকর্ডেড ভিডিও ও স্লাইড আমাদের স্মার্ট অ্যাপেই সাজানো থাকবে, যাতে পরীক্ষা পর্যন্ত যতবার খুশি রিভিশন দিতে পারো।</div>
+        </details>
+        <details class="faq">
+          <summary>অ্যাপ ইনস্টল ও লগইন কি ফ্রি?</summary>
+          <div class="ans">আমাদের নিজস্ব Gen Z Theology স্মার্ট অ্যাপ ইনস্টল করা ফ্রি। তবে ভর্তি হওয়ার আগে অ্যাপে লগইন পাওয়া যাবে না—যেকোনো একটি প্যাকেজে (৳১৯৯ থেকে শুরু) ভর্তি হওয়ার পর তোমার প্যাকেজ অনুযায়ী অ্যাপের অ্যাক্সেস চালু করে দেওয়া হবে। ভর্তি হওয়ার আগে মান যাচাইয়ের জন্য উপরের ফ্রি এক্সাম ও ফ্রি স্মার্ট শিট ডেমো দেখতে পারো।</div>
         </details>
         <details class="faq">
           <summary>ভর্তি হওয়ার কতক্ষণের মধ্যে অ্যাপ অ্যাক্সেস পাবো?</summary>

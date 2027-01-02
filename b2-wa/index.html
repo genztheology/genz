@@ -990,6 +990,57 @@ fbq('track', 'ViewContent', {
     .contact-card.wa { grid-column: auto; }
     .sticky-cta { display: none; }
   }
+  .glance-strip {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 22px;
+  }
+  .glance-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+  .glance-strip-head span { font-size: 12px; color: #94a3b8; }
+  .glance-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .glance-row { grid-template-columns: 1fr; }
+  }
+  .g-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(30, 41, 59, 0.7);
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .g-pill:hover { border-color: #60a5fa; }
+  .g-pill.best {
+    border-color: rgba(251, 191, 36, 0.75);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
+  }
+  .g-pill strong { font-size: 15px; color: #fbbf24; }
+  .app-access-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
 </style>
 </head>
 <body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
@@ -1201,8 +1252,23 @@ fbq('track', 'ViewContent', {
         <p>প্রতিটি প্যাকেজেই থাকছে নিজস্ব Gen Z Theology স্মার্ট অ্যাপ, মেরিট র‍্যাংক ও ভুল-প্রশ্ন রিভিশন সুবিধা</p>
       </div>
 
+      <div class="glance-strip" aria-label="এক নজরে চবি B2 প্যাকেজ">
+        <div class="glance-strip-head">
+          <strong>এক নজরে চবি B2 প্যাকেজ (৳১৯৯ – ৳৮৯৯)</strong>
+          <span>যেকোনো প্যাকেজে ক্লিক করে বিস্তারিত দেখো</span>
+        </div>
+        <div class="glance-row">
+          <a href="#pkg-cu-exam" class="g-pill"><span>১) এক্সাম ব্যাচ</span><strong>৳১৯৯</strong></a>
+          <a href="#pkg-cu-sheet" class="g-pill best"><span>২) স্মার্ট শিট + এক্সাম ★ সেরা ভ্যালু</span><strong>৳৩৯৯</strong></a>
+          <a href="#pkg-cu-full" class="g-pill"><span>৩) ফুল ব্যাচ (ক্লাসসহ)</span><strong>৳৮৯৯</strong></a>
+        </div>
+        <div class="app-access-note">
+          <strong>অ্যাপ অ্যাক্সেস:</strong> আমাদের নিজস্ব স্মার্ট অ্যাপ ইনস্টল করা ফ্রি; যেকোনো প্যাকেজে ভর্তি হওয়ার পর তোমার প্যাকেজ অনুযায়ী অ্যাপের পূর্ণ অ্যাক্সেস চালু করে দেওয়া হবে।
+        </div>
+      </div>
+
       <div class="pkg-grid">
-        <article class="pkg featured">
+        <article class="pkg featured" id="pkg-cu-sheet">
           <div class="pop-tag">★ সবচেয়ে জনপ্রিয় · ৮০%+ শিক্ষার্থীর পছন্দ</div>
           <div class="pkg-code">PACKAGE E · BEST VALUE</div>
           <h3>CU SMART SHEET &amp; EXAM</h3>
@@ -1221,7 +1287,7 @@ fbq('track', 'ViewContent', {
           <a class="pkg-cta js-form-cta" href="https://forms.gle/WRy5E2Rd8t3irdmx6" target="_blank" rel="noopener noreferrer" data-pkg="CU SMART SHEET & EXAM" data-val="399" data-popt="E. CU SMART SHEET &amp; EXAM — ৳399">৳৩৯৯ প্যাকেজে ভর্তি হও ↗</a>
         </article>
 
-        <article class="pkg">
+        <article class="pkg" id="pkg-cu-exam">
           <div class="pkg-code">PACKAGE F · BUDGET FRIENDLY</div>
           <h3>CU STRIKER — EXAM BATCH</h3>
           <div class="price-row">
@@ -1238,7 +1304,7 @@ fbq('track', 'ViewContent', {
           <a class="pkg-cta js-form-cta" href="https://forms.gle/WRy5E2Rd8t3irdmx6" target="_blank" rel="noopener noreferrer" data-pkg="CU STRIKER EXAM BATCH" data-val="199" data-popt="F. CU STRIKER — EXAM BATCH — ৳199">৳১৯৯ প্যাকেজে ভর্তি হও ↗</a>
         </article>
 
-        <article class="pkg">
+        <article class="pkg" id="pkg-cu-full">
           <div class="pkg-code">PACKAGE D · COMPLETE PROGRAM</div>
           <h3>CU ALPHA — FULL BATCH</h3>
           <div class="price-row">
@@ -1336,6 +1402,10 @@ fbq('track', 'ViewContent', {
         <details class="faq">
           <summary>ব্যাচ তো শুরু হয়ে গেছে — এখন ভর্তি হলে আগের এক্সাম কি দিতে পারব?</summary>
           <div class="ans">হ্যাঁ, অবশ্যই! এখন ভর্তি হলেও আগের সব এক্সাম, স্মার্ট শিট এবং ২০০৭–০৮ থেকে ২০২৫–২৬ সালের সব প্রশ্নব্যাংক অ্যাপে যেকোনো সময় নিজে নিজে যতবার খুশি দিতে পারবে।</div>
+        </details>
+        <details class="faq">
+          <summary>অ্যাপ ইনস্টল ও লগইন কি ফ্রি?</summary>
+          <div class="ans">আমাদের নিজস্ব Gen Z Theology স্মার্ট অ্যাপ ইনস্টল করা ফ্রি। তবে ভর্তি হওয়ার আগে ফুল অ্যাপে লগইন পাওয়া যাবে না—যেকোনো প্যাকেজে (৳১৯৯ থেকে শুরু) ভর্তি হলেই তোমার প্যাকেজ অনুযায়ী অ্যাপ অ্যাক্সেস চালু করে দেওয়া হবে। ভর্তি হওয়ার আগে ফ্রি এক্সাম ও ফ্রি স্মার্ট শিট দেখে মান যাচাই করতে পারো।</div>
         </details>
         <details class="faq">
           <summary>পেমেন্ট করার কতক্ষণ পর অ্যাপের অ্যাক্সেস পাব?</summary>
